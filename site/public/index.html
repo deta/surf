@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Nitorel Surf · Web'i oku. Nitorel'e bağla.</title>
+<title>Nitorel Surf · Günlük taramayı değiştiriyoruz.</title>
 <meta name="description" content="Nitorel Surf, PKM destekli açık kaynak bir tarayıcı. Okuduğun sayfayı, PDF'i ve videoyu not defterine al; tek tuşla Nitorel Dump ve Marks'a gönder. Veriler yerelde, açık formatta." />
-<meta property="og:title" content="Nitorel Surf · Web'i oku. Nitorel'e bağla." />
-<meta property="og:description" content="PKM destekli açık kaynak tarayıcı. Okuduğunu tek tuşla Nitorel'e gönder." />
+<meta property="og:title" content="Nitorel Surf · Günlük taramayı değiştiriyoruz." />
+<meta property="og:description" content="Sekme yığını yerine tek defter. Okuduğunu tek tuşla Dump, Marks ve Day'e gönderen açık kaynak tarayıcı." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#11131c" />
 <link rel="icon" href="img/nitorel-surf.svg" type="image/svg+xml" />
@@ -106,7 +106,13 @@ h2{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.04;margin-top:16px}
 @media (max-width:760px){.hd-wrap{top:10px;padding-inline:12px}.hd-bar{height:54px}.hd-spacer{height:78px}.wordmark{font-size:1.3rem}}
 @media (max-width:319px){.hd-brand img,.wordmark-long{display:none}}
 
-/* buttons (Dump landing CTA: gradient + shine) */
+
+/* ================= landing v2: "Günlük taramayı değiştiriyoruz" ================= */
+:root{
+  --paper:#f6f0e4;--paper2:#efe6d4;--ink:#1d1b17;--ink2:#4a463e;--ink3:#8d877b;
+  --peach:#fde9d8;--peachB:#e8a675;--pink:#fde3ea;--pinkB:#e394ab;--bluep:#e3ecfd;--blueB:#7f9fe6;
+  --oldA:#2b2d32;--oldB:#1e2024;--oldC:#3a3d44;
+}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:16px;padding:16px 24px;font-weight:500;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn svg{transition:transform .2s}
@@ -117,141 +123,408 @@ h2{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.04;margin-top:16px}
 .btn-ghost{border:1px solid var(--border);color:var(--fg)}
 .btn-ghost:hover{background:color-mix(in oklab,var(--card) 60%,transparent)}
 
-/* hero (Dump landing hero) */
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.rise{animation:rise .9s var(--ease) both;animation-delay:calc(var(--d,0) * 90ms)}
-.hero > *,.two > *,.split > *{min-width:0}
-.hero{position:relative;isolation:isolate;display:grid;gap:56px;align-items:center;padding:40px 0 64px}
-@media (min-width:768px){.hero{padding-top:80px}}
-@media (min-width:1024px){.hero{grid-template-columns:1.05fr 1fr}}
-.hero h1{margin-top:24px;font-family:var(--display);font-weight:420;font-size:3rem;line-height:1.25;letter-spacing:normal}
-@media (min-width:768px){.hero h1{font-size:4.5rem}}
-@media (min-width:1280px){.hero h1{font-size:6rem}}
-.hero h1 em{font-style:italic;color:var(--sky)}
-.rotator{display:inline-grid;vertical-align:bottom;color:var(--amber)}
-.rotator>span{grid-area:1/1;padding-right:.08em;opacity:0;transform:translateY(.45em) rotateX(-70deg);filter:blur(6px);transition:opacity .5s,transform .7s var(--ease),filter .5s}
-.rotator>span[data-on="true"]{opacity:1;transform:none;filter:none}
-.hero .lead{margin-top:32px;max-width:36rem;font-size:1.125rem;line-height:1.625}
-.hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:40px}
-.hero .fine{margin-top:24px;font:400 .75rem/1.5 var(--mono);color:var(--faint)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.rise{animation:rise 1s var(--ease) both;animation-delay:calc(var(--d,0) * 110ms)}
+.reveal{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .9s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.reveal.in{opacity:1;transform:none}
 
-/* browser mock */
-.stage{position:relative}
-.win{border-radius:28px;padding:8px}
-.bar{display:flex;align-items:center;gap:8px;padding:8px 12px 12px}
-.dot{width:10px;height:10px;border-radius:50%}
-.tabs{display:flex;gap:6px;margin-left:12px;overflow:hidden;min-width:0}
-.tab{font:500 .72rem/1 var(--mono);padding:7px 10px;border-radius:9px;color:var(--faint);white-space:nowrap}
-.tab.on{background:oklch(0.25 0.02 265);color:var(--fg)}
-.split{display:grid;grid-template-columns:1.05fr 1fr;gap:8px;border-radius:18px;overflow:hidden}
-.pane{background:oklch(0.17 0.015 265 / 90%);border:1px solid var(--border);border-radius:16px;padding:16px;min-height:330px}
-.url{font:400 .7rem/1 var(--mono);color:var(--faint);padding:8px 10px;border-radius:9px;background:oklch(0.21 0.02 265);margin-bottom:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.article h4{font:500 1.15rem/1.25 var(--display);margin-bottom:10px}
-.line{height:8px;border-radius:4px;background:oklch(0.95 0.012 85 / 10%);margin:9px 0}
-.hl{background:oklch(0.8 0.11 230 / 22%);border-radius:5px;padding:2px 4px;box-shadow:inset 0 -2px 0 var(--sky);font-size:.84rem;line-height:1.7;color:var(--fg)}
-.ctx{position:relative;margin-top:14px;width:max-content;max-width:100%;font-size:.76rem;border-radius:12px;padding:6px;background:oklch(0.23 0.02 265);border:1px solid var(--border);box-shadow:0 16px 40px -14px #000}
-.ctx div{padding:6px 10px;border-radius:8px;display:flex;justify-content:space-between;gap:18px;color:var(--muted)}
-.ctx div.on{background:oklch(0.8 0.11 230 / 18%);color:var(--fg)}
-.note{font-size:.84rem}
-.note .ttl{font:500 1.05rem/1.2 var(--display);margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.note p{color:var(--muted);margin:8px 0;line-height:1.55}
-.note .cite{display:inline-block;font:500 .66rem/1 var(--mono);color:var(--sky);border:1px solid oklch(0.8 0.11 230 / 35%);border-radius:6px;padding:3px 5px;margin-left:3px;vertical-align:1px}
-.ask{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:12px;border:1px solid oklch(0.8 0.11 230 / 40%);background:oklch(0.8 0.11 230 / 6%);font-size:.82rem}
-.ask .caret{color:var(--sky);font-family:var(--mono)}
-#tw::after{content:"▍";color:var(--sky);animation:blink 1s steps(1) infinite}
+/* fixed-size canvases scaled to their box */
+.fit{position:relative;width:100%;aspect-ratio:var(--w)/var(--h)}
+.fit>.cv{position:absolute;left:0;top:0;width:calc(var(--w) * 1px);height:calc(var(--h) * 1px);transform:scale(var(--s,1));transform-origin:0 0}
+.scene:not(.on) *,.scene:not(.on){animation-play-state:paused!important}
+
+.idx{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font:500 .74rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.idx b{color:var(--tone,var(--sky));font-weight:500}
+.big{font:420 clamp(2.6rem,6.4vw,5.4rem)/1 var(--display);letter-spacing:-.035em;margin-top:18px}
+.big em{font-style:italic;color:var(--tone,var(--sky))}
+.sub{color:var(--muted);font-size:1.08rem;margin-top:18px;max-width:34ch}
+.keys-inline{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;isolation:isolate;text-align:center;padding:36px 0 30px}
+.aurora{position:absolute;left:50%;top:-140px;width:1500px;height:1000px;transform:translateX(-50%);z-index:-1;pointer-events:none;filter:blur(90px);opacity:.5}
+.aurora i{position:absolute;border-radius:50%;animation:drift 16s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:560px;height:560px;left:16%;top:40px;background:oklch(0.55 0.16 245)}
+.aurora i:nth-child(2){width:480px;height:480px;right:16%;top:120px;background:oklch(0.55 0.2 300);animation-duration:21s;animation-delay:-6s}
+.aurora i:nth-child(3){width:420px;height:420px;left:42%;top:420px;background:oklch(0.7 0.14 60);opacity:.7;animation-duration:19s;animation-delay:-11s}
+@keyframes drift{to{transform:translate(140px,70px) scale(1.25)}}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;padding:9px 15px;border-radius:999px;border:1px solid var(--border);background:oklch(1 0 0 / 4%);font:500 .76rem/1 var(--mono);color:var(--muted);letter-spacing:.06em;backdrop-filter:blur(8px)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in oklch,var(--teal) 70%,transparent)}70%,100%{box-shadow:0 0 0 10px transparent}}
+.hero h1{margin-top:26px;font:420 clamp(3.1rem,9.4vw,8rem)/.96 var(--display);letter-spacing:-.045em}
+.hero h1 .w{display:inline-block;animation:wordin 1.1s var(--ease) both;animation-delay:calc(var(--d) * 120ms + 150ms)}
+@keyframes wordin{from{opacity:0;transform:translateY(.5em) rotate(4deg);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.shimmer{font-style:italic;padding-right:.08em;background:linear-gradient(100deg,var(--sky),var(--violet) 28%,var(--amber) 52%,var(--sky) 76%,var(--violet));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wordin 1.1s var(--ease) both,sh 7s linear infinite!important;animation-delay:390ms,0s!important}
+@keyframes sh{to{background-position:-250% 0}}
+.swap{position:relative;display:inline-grid;margin:30px auto 0;font:500 clamp(1rem,2.3vw,1.35rem)/1 var(--sans);height:2.2em;min-width:min(100%,460px)}
+.swap>span{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:14px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .7s var(--ease)}
+.swap>span[data-on="true"]{opacity:1;transform:none}
+.swap s{position:relative;text-decoration:none;color:var(--faint)}
+.swap s::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:2px;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .5s .45s var(--ease)}
+.swap>span[data-on="true"] s::after{transform:scaleX(1)}
+.swap b{font-weight:550;color:var(--fg);padding:7px 13px;border-radius:12px;background:color-mix(in oklch,var(--sky) 16%,transparent);border:1px solid color-mix(in oklch,var(--sky) 40%,transparent)}
+.swap i{font-style:normal;color:var(--sky);font-family:var(--mono)}
+.hero .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:28px}
+.hero-stage{width:min(100% - 32px,1240px);margin:54px auto 0;perspective:2200px}
+.tilt{transform:rotateX(22deg) translateY(40px) scale(.94);animation:untilt 1.8s .5s var(--ease) forwards;transform-style:preserve-3d}
+@keyframes untilt{to{transform:none}}
+.hero-glow{position:absolute;inset:8% 6% -4%;z-index:-1;border-radius:40px;background:linear-gradient(90deg,oklch(0.6 0.16 245 / 55%),oklch(0.6 0.2 300 / 45%),oklch(0.75 0.15 60 / 40%));filter:blur(60px);animation:glowp 6s ease-in-out infinite}
+@keyframes glowp{50%{opacity:.6;transform:scale(.97)}}
+.hint{margin-top:16px;font:400 .72rem/1.4 var(--mono);color:var(--faint);display:inline-flex;gap:8px;align-items:center}
+.hint svg{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+
+/* compare */
+.cmp{border-radius:22px;overflow:hidden;box-shadow:0 70px 140px -50px #000,0 0 0 1px oklch(1 0 0 / 14%);cursor:ew-resize;touch-action:pan-y;user-select:none;text-align:left;--x:0}
+.cmp .old,.cmp .new{position:absolute;inset:0;overflow:hidden}
+.cmp .new{clip-path:inset(0 calc(100% - var(--x) * 1%) 0 0)}
+.divider{position:absolute;top:0;bottom:0;left:calc(var(--x) * 1%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 30px 6px oklch(0.8 0.11 230 / 80%);z-index:20;pointer-events:none}
+.grip{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#111;box-shadow:0 10px 30px -6px #000}
+.grip svg{width:26px;height:26px}
+.lab{position:absolute;top:58px;white-space:nowrap;font:600 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 11px;border-radius:9px}
+.lab.l{right:14px;background:var(--ink);color:var(--paper)}
+.lab.r{left:14px;background:#55585f;color:#ddd}
+
+/* old browser */
+.old{background:var(--oldA);color:#9a9ea8;font-family:var(--sans);filter:saturate(.75)}
+.o-bar{height:44px;background:#18191c;display:flex;align-items:flex-end;padding:0 8px;gap:2px}
+.o-tab{flex:none;width:36px;height:32px;background:#2a2c31;border-radius:8px 8px 0 0;display:grid;place-items:center;position:relative}
+.o-tab i{width:13px;height:13px;border-radius:3px;background:var(--c)}
+.o-tab.on{width:120px;background:#33363c;justify-content:start;padding-left:10px;display:flex;gap:7px;font-size:11px;color:#bbb;white-space:nowrap;overflow:hidden}
+.o-tab .sp{width:12px;height:12px;border-radius:50%;border:2px solid #777;border-top-color:transparent;animation:spin 0.8s linear infinite}
+.o-cnt{margin-left:6px;align-self:center;font:700 12px var(--mono);color:#fff;background:#c0392b;border-radius:7px;padding:5px 7px;animation:wob 1.2s ease-in-out infinite}
+@keyframes wob{50%{transform:scale(1.15) rotate(-6deg)}}
+.o-addr{height:40px;background:#26282d;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid #111}
+.o-addr .nb{width:22px;height:22px;border-radius:6px;background:#33363c}
+.o-url{flex:1;height:26px;border-radius:13px;background:#191a1d;font:12px var(--mono);padding:0 12px;display:flex;align-items:center;color:#888;gap:8px}
+.o-url u{text-decoration:none;color:#d35b4c;font-weight:700}
+.o-ext{width:20px;height:20px;border-radius:5px;background:var(--c,#444);position:relative}
+.o-ext b{position:absolute;top:-6px;right:-8px;font:700 9px var(--mono);background:#c0392b;color:#fff;border-radius:6px;padding:2px 3px}
+.o-page{position:absolute;top:84px;left:0;right:0;bottom:0;background:#2f3137;padding:22px 34px}
+.o-nav{display:flex;gap:10px;margin-bottom:16px}
+.o-nav span{height:12px;width:70px;border-radius:6px;background:#44474e}
+.o-ad{height:84px;border-radius:8px;display:grid;place-items:center;font:800 22px var(--sans);letter-spacing:.2em;color:#000;background:#d9b64c;animation:adblink 0.9s steps(2) infinite}
+@keyframes adblink{50%{background:#d9584c;color:#fff}}
+.o-cols{display:grid;grid-template-columns:1fr 330px;gap:26px;margin-top:20px}
+.o-ln{height:10px;border-radius:5px;background:#41444b;margin:12px 0}
+.o-h{height:22px;width:80%;border-radius:6px;background:#50535a;margin-bottom:16px}
+.o-vid{height:190px;border-radius:10px;background:#111;position:relative;overflow:hidden}
+.o-vid::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#1a1a1a 0 10px,#151515 10px 20px);animation:noise .3s steps(3) infinite}
+@keyframes noise{to{background-position:30px 0}}
+.o-vid span{position:absolute;left:10px;bottom:10px;font:600 11px var(--mono);color:#fff;background:#c0392b;padding:5px 7px;border-radius:5px}
+.o-ad2{height:120px;margin-top:14px;border-radius:10px;background:#4c7fd9;display:grid;place-items:center;font:800 18px var(--sans);color:#fff;animation:shake 2.4s infinite}
+@keyframes shake{0%,80%,100%{transform:none}84%{transform:translateX(-6px) rotate(-1deg)}88%{transform:translateX(6px) rotate(1deg)}92%{transform:translateX(-4px)}}
+.o-pop{position:absolute;opacity:0;animation:pop 6s infinite;animation-delay:var(--dl,0s);background:#3d4047;border:1px solid #555;border-radius:12px;box-shadow:0 20px 50px -10px #000;color:#ddd;font-size:13px}
+@keyframes pop{0%,6%{opacity:0;transform:scale(.85) translateY(10px)}12%,82%{opacity:1;transform:none}90%,100%{opacity:0;transform:scale(.92)}}
+.o-modal{left:330px;top:210px;width:340px;padding:18px}
+.o-modal b{display:block;color:#fff;margin-bottom:6px}
+.o-modal .r{display:flex;gap:8px;justify-content:end;margin-top:14px}
+.o-modal .r span{padding:7px 12px;border-radius:8px;background:#555}
+.o-modal .r span+span{background:#2f6fe0;color:#fff}
+.o-cookie{left:20px;right:20px;bottom:16px;padding:14px 18px;display:flex;align-items:center;gap:14px;--dl:.8s}
+.o-cookie p{flex:1}
+.o-cookie span{padding:8px 12px;border-radius:8px;background:#2f6fe0;color:#fff;white-space:nowrap}
+.o-cookie span+span{background:#555}
+.o-news{right:380px;top:110px;width:250px;padding:16px;--dl:2.2s;background:#e9e2d0;color:#333}
+.o-news b{font-size:16px;display:block;color:#111}
+.o-toasts{position:absolute;right:16px;top:96px;display:grid;gap:8px;width:250px}
+.o-toast{position:relative;padding:10px 12px;border-radius:10px;background:#3d4047;border:1px solid #555;font-size:12px;color:#ddd;display:flex;gap:9px;align-items:center;animation:toast 5s infinite;animation-delay:var(--dl);opacity:0}
+.o-toast i{width:22px;height:22px;border-radius:6px;background:var(--c);flex:none}
+@keyframes toast{0%{opacity:0;transform:translateX(40px)}10%,70%{opacity:1;transform:none}80%,100%{opacity:0;transform:translateX(40px)}}
+.o-chat{position:absolute;right:22px;bottom:96px;width:54px;height:54px;border-radius:50%;background:#7a4fd8;animation:bounce 1.4s ease-in-out infinite}
+.o-chat b{position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:#e04a3a;color:#fff;font:700 11px/20px var(--sans);text-align:center}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+.o-cursor{position:absolute;left:0;top:0;width:20px;height:20px;animation:frantic 4s ease-in-out infinite;z-index:3}
+@keyframes frantic{0%{transform:translate(300px,300px)}15%{transform:translate(820px,160px)}30%{transform:translate(520px,520px)}45%{transform:translate(1000px,560px)}60%{transform:translate(200px,180px)}75%{transform:translate(640px,330px)}100%{transform:translate(300px,300px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* new: Nitorel Surf */
+.new{background:var(--paper);color:var(--ink);font-family:var(--sans);background-image:radial-gradient(circle at 1px 1px,#d9cfbc 1px,transparent 1.4px);background-size:18px 18px}
+.n-bar{height:46px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1.5px solid var(--ink);background:var(--paper)}
+.n-dots{display:flex;gap:6px}
+.n-dots i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink)}
+.n-dots i:first-child{background:var(--peachB)}
+.n-tab{display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:9px;font:600 12px var(--sans);color:var(--ink2);white-space:nowrap}
+.n-tab.on{background:#fffdf8;border:1.5px solid var(--ink);color:var(--ink)}
+.n-tab img{width:15px}
+.n-tab i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.n-url{flex:1;height:28px;border-radius:9px;border:1.5px solid var(--ink);background:#fffdf8;display:flex;align-items:center;padding:0 11px;font:12px var(--mono);color:var(--ink3);gap:8px}
+.n-url svg{width:12px;height:12px;color:var(--ink2)}
+.n-mk{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;border:1.5px solid var(--ink);background:var(--pink);font:600 12px var(--sans);box-shadow:2px 2px 0 var(--ink)}
+.n-av{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 11px var(--sans);position:relative}
+.n-av::after{content:"";position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;background:#5cc98f;border:2px solid var(--paper)}
+.n-body{position:absolute;top:46px;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 300px}
+.n-main{display:flex;justify-content:center;padding-top:30px}
+.n-col{width:580px}
+.n-hi{display:flex;align-items:center;gap:9px;font:700 18px var(--display)}
+.n-hi img{width:24px}
+.n-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.n-card{position:relative;border:1.5px solid var(--ink);border-radius:11px;padding:11px 13px;background:var(--bg-c);transition:transform .3s var(--ease)}
+.n-card b{display:block;font:700 15px var(--sans)}
+.n-card small{font-size:11.5px;color:var(--ink2)}
+.n-card .cnt{position:absolute;right:10px;top:10px;min-width:22px;height:22px;border-radius:11px;padding:0 6px;border:1.5px solid var(--ink);background:#fffdf8;font:700 11px/19px var(--mono);text-align:center}
+.n-card.bump{animation:bump .6s var(--ease)}
+@keyframes bump{30%{transform:translateY(-6px) scale(1.04)}}
+.n-cap{margin-top:14px;background:#fffdf8;border:1.5px solid var(--ink);border-radius:13px;box-shadow:6px 6px 0 var(--ink);padding:15px 15px 11px}
+.n-text{height:50px;font:15px/1.5 var(--sans);color:var(--ink)}
+.n-text span::after{content:"";display:inline-block;width:1.5px;height:17px;background:var(--ink);vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.toast{position:absolute;display:flex;align-items:center;gap:10px;border-radius:16px;padding:10px 14px;font-size:.8rem;animation:floaty 5s ease-in-out infinite}
-.toast b{font-weight:550}
-.toast span{color:var(--faint);font:400 .7rem/1.3 var(--mono);display:block}
-@keyframes floaty{50%{transform:translateY(-8px)}}
-.mascot{position:absolute;right:-16px;top:-48px;width:84px;animation:floaty 3.2s ease-in-out infinite}
-@media (max-width:767px){.mascot{display:none}}
-@media (max-width:640px){.split{grid-template-columns:1fr}.pane.right{display:none}.mascot{width:64px;top:-40px;right:0}.toast{display:none}}
+.n-chips{display:flex;gap:8px;align-items:center}
+.chip{display:flex;align-items:center;gap:7px;border:1.5px solid var(--ink);border-radius:8px;padding:6px 9px;font:600 12px var(--sans);background:var(--bg-c);box-shadow:2px 2px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.chip kbd{font:600 9.5px var(--mono);border:1px solid var(--ink3);border-radius:4px;padding:2px 4px;background:#fffdf880}
+.chip.press{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink);outline:2px solid var(--ink);outline-offset:2px}
+.n-go{margin-left:auto;background:var(--ink);color:var(--paper);border-radius:8px;padding:7px 11px;font:600 12px var(--sans)}
+.n-hint{margin-top:9px;font:10.5px var(--mono);color:var(--ink3)}
+.n-lib{margin-top:28px}
+.n-lib h5{font:700 22px var(--display);display:flex;justify-content:space-between;align-items:center}
+.n-lib h5 span{width:150px;height:26px;border-radius:8px;background:var(--paper2)}
+.n-lib p{margin-top:12px;font:600 14px var(--sans);display:flex;gap:7px;align-items:center}
+.covers{display:flex;gap:14px;margin-top:12px}
+.cover{position:relative;width:100px;height:136px;border-radius:5px 10px 10px 5px;border:1.5px solid var(--ink);padding:13px 10px 0 20px;font:700 13px/1.2 var(--display);color:#f6efe3;background:var(--cv);box-shadow:3px 4px 0 var(--ink);animation:bob 4s ease-in-out infinite;animation-delay:calc(var(--i) * -.7s)}
+.cover::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:6px;background:oklch(0 0 0 / 22%)}
+.cover.lt{color:var(--ink)}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-1deg)}}
+.n-side{border-left:1.5px solid var(--ink);background:#fbf7ef;padding:16px 16px}
+.n-seg{display:flex;gap:4px;padding:3px;border:1.5px solid var(--ink);border-radius:9px;background:#fffdf8}
+.n-seg span{flex:1;text-align:center;font:600 11px var(--sans);padding:5px 0;border-radius:6px;color:var(--ink2)}
+.n-seg span.on{background:var(--ink);color:var(--paper)}
+.n-side h6{font:700 17px var(--display);margin:16px 0 4px}
+.n-day{font:600 10px var(--mono);color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;margin-top:12px}
+.task{display:flex;gap:9px;align-items:center;padding:8px 0;border-bottom:1px dashed #d8cfbd;font-size:13px}
+.cb{width:15px;height:15px;flex:none;border:1.5px solid var(--ink);border-radius:4px;display:grid;place-items:center;transition:background .25s}
+.cb svg{width:10px;height:10px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .35s var(--ease)}
+.task span{background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 55%/0% 1.5px;transition:background-size .4s var(--ease),color .3s}
+.task.done .cb{background:var(--peachB)}
+.task.done .cb svg{opacity:1;transform:none}
+.task.done span{background-size:100% 1.5px;color:var(--ink3)}
+.task small{margin-left:auto;font:10px var(--mono);color:var(--ink3);padding:2px 5px;border-radius:5px;background:var(--c)}
+.fly{position:absolute;z-index:9;padding:7px 11px;border:1.5px solid var(--ink);border-radius:9px;background:#fffdf8;font:13px var(--sans);color:var(--ink);box-shadow:3px 3px 0 var(--ink);pointer-events:none;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
 
-/* marquee */
-.marquee{border-block:1px solid var(--border);overflow:hidden;padding:18px 0;background:oklch(0.19 0.02 265 / 40%)}
-.track{display:flex;gap:44px;width:max-content;animation:scroll 40s linear infinite}
-.track span{font:420 1.5rem/1 var(--display);color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:44px}
-.track span::after{content:"✦";font-size:.8rem;color:var(--sky)}
+/* ---------- marquee ---------- */
+.marquee{position:relative;overflow:hidden;padding:26px 0;border-block:1px solid var(--border);background:oklch(0.19 0.02 265 / 50%);transform:rotate(-1.6deg);margin:70px -20px 0}
+.marquee.rev{transform:rotate(1.2deg);margin-top:-8px;background:var(--paper);border-color:var(--ink)}
+.track{display:flex;gap:46px;width:max-content;animation:scroll 34s linear infinite}
+.marquee.rev .track{animation-direction:reverse;animation-duration:44s}
+.track span{display:flex;align-items:center;gap:46px;font:420 2rem/1 var(--display);white-space:nowrap;color:var(--fg)}
+.marquee.rev .track span{color:var(--ink);font-style:italic}
+.track span::after{content:"";width:14px;height:14px;border-radius:4px;background:var(--c,var(--sky));transform:rotate(45deg)}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
-section{padding:110px 0}
-.tinted{position:relative}
-.tinted::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at var(--gx,20%) 30%,color-mix(in oklch,var(--tone) 10%,transparent),transparent 70%)}
-.two{display:grid;gap:56px;align-items:center}
-@media (min-width:960px){.two{grid-template-columns:1fr 1.15fr}}
-.shot{border-radius:22px;padding:8px}
-.shot img{border-radius:16px;border:1px solid var(--border)}
+/* ---------- storm: 40 tabs into one notebook ---------- */
+.storm{position:relative;height:280vh}
+.storm-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.storm-head{position:absolute;top:max(118px,15vh);left:0;right:0;text-align:center;z-index:3;pointer-events:none}
+.storm-head::before{content:"";position:absolute;left:50%;top:50%;width:min(760px,100vw);height:260px;transform:translate(-50%,-50%);z-index:-1;background:radial-gradient(closest-side,var(--bg) 55%,transparent)}
+.storm-head .big{margin:0;display:grid}
+.storm-head .big>span{grid-area:1/1;transition:opacity .5s,transform .7s var(--ease),filter .5s}
+.storm-head .big>span[data-on="false"]{opacity:0;transform:translateY(30px);filter:blur(8px)}
+.counter{margin-top:16px;font:500 .9rem/1 var(--mono);color:var(--muted)}
+.counter b{color:var(--fg);font-size:1.2rem;font-variant-numeric:tabular-nums}
+.tchip{position:absolute;left:50%;top:60%;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;background:color-mix(in oklab,var(--card) 85%,transparent);border:1px solid oklch(1 0 0 / 16%);font:500 .86rem/1 var(--sans);white-space:nowrap;box-shadow:0 14px 30px -12px #000;will-change:transform,opacity}
+.tchip i{width:14px;height:14px;border-radius:4px;background:var(--c);flex:none}
+.tchip em{font-style:normal;color:var(--faint);font-size:.8rem}
+.book{position:absolute;left:50%;top:60%;width:210px;height:280px;margin:-140px 0 0 -105px;border-radius:10px 18px 18px 10px;border:2px solid var(--ink);background:linear-gradient(160deg,#e3c08a,#c99757);box-shadow:8px 10px 0 var(--ink),0 40px 90px -20px oklch(0.8 0.12 70 / calc(var(--g,0) * 80%));padding:26px 20px 0 40px;color:var(--ink);transform:scale(calc(.8 + var(--g,0) * .25)) rotate(calc((1 - var(--g,0)) * -6deg));z-index:2}
+.book::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:12px;background:oklch(0 0 0 / 18%)}
+.book b{font:700 1.6rem/1.1 var(--display);display:block}
+.book small{display:block;margin-top:8px;font:500 .74rem/1.3 var(--mono);color:var(--ink2)}
+.book .pages{position:absolute;left:40px;right:20px;bottom:24px;display:grid;gap:7px}
+.book .pages i{height:7px;border-radius:4px;background:oklch(0 0 0 / 14%);transform-origin:left;transform:scaleX(var(--g,0))}
+.book .pages i:nth-child(2){width:80%}.book .pages i:nth-child(3){width:60%}
+.book .badge2{position:absolute;right:-18px;top:-18px;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:700 1rem var(--mono);border:2px solid var(--paper);transform:scale(var(--g,0))}
 
-/* steps */
-.steps{display:grid;gap:18px;margin-top:56px}
-@media (min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
-.step{position:relative;border-radius:22px;padding:28px;border:1px solid var(--border);background:oklch(0.19 0.02 265 / 55%);overflow:hidden}
-.step .n{font:500 .74rem/1 var(--mono);color:var(--tone)}
-.step h3{font-size:2.1rem;margin:14px 0 10px;color:var(--fg)}
-.step p{color:var(--muted)}
-.step .k{margin-top:18px;display:flex;gap:6px;flex-wrap:wrap}
-.step::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--tone);opacity:.12;filter:blur(30px)}
+/* ---------- feature scenes ---------- */
+.feats{display:grid;gap:150px;padding:140px 0 60px}
+.feat{display:grid;gap:44px;align-items:center}
+@media (min-width:980px){.feat{grid-template-columns:.8fr 1.2fr;gap:70px}.feat.flip{grid-template-columns:1.2fr .8fr}.feat.flip .fcopy{order:2}}
+.feat .fcopy{min-width:0}
+.stagebox{position:relative;min-width:0}
+.stagebox::before{content:"";position:absolute;inset:6%;z-index:-1;border-radius:40px;background:var(--tone);opacity:.28;filter:blur(70px)}
+.paper{border-radius:26px;background:var(--paper);color:var(--ink);overflow:hidden;box-shadow:0 50px 100px -40px #000,0 0 0 1px oklch(1 0 0 / 10%);background-image:radial-gradient(circle at 1px 1px,#d9cfbc 1px,transparent 1.4px);background-size:18px 18px;font-family:var(--sans)}
+.card{position:absolute;background:#fffdf8;border:1.5px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink)}
+.ln{height:8px;border-radius:4px;background:#e6ddcc;margin:10px 0}
+.key{min-width:58px;height:46px;padding:0 12px;border:1.5px solid var(--ink);border-radius:11px;background:#fffdf8;box-shadow:0 5px 0 var(--ink);font:600 15px var(--mono);display:grid;place-items:center}
 
-/* features */
-.grid{display:grid;gap:1px;margin-top:56px;background:var(--border);border:1px solid var(--border);border-radius:24px;overflow:hidden}
-@media (min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
-.feat{background:var(--bg);padding:30px;transition:background .25s}
-.feat:hover{background:oklch(0.18 0.02 265)}
-.ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:color-mix(in oklch,var(--tone) 16%,transparent);color:var(--tone)}
-.ic svg{width:20px;height:20px}
-.feat h3{font:550 1.08rem/1.3 var(--sans);letter-spacing:-.01em;margin:18px 0 8px}
-.feat p{color:var(--muted);font-size:.95rem}
+/* A: select -> Dump */
+.sA-page{left:30px;top:34px;width:340px;height:300px;padding:22px}
+.sA-page h4{font:700 21px/1.2 var(--display);margin-bottom:12px}
+.sA-sent{font:15px/1.75 var(--sans);background:linear-gradient(#ffcfa3,#ffcfa3) no-repeat 0 88%/0% 75%;animation:hlA 6s infinite;padding:0 2px}
+@keyframes hlA{0%,8%{background-size:0% 75%}24%,94%{background-size:100% 75%}100%{background-size:0% 75%}}
+.sA-cur{position:absolute;left:30px;top:150px;width:18px;animation:curA 6s infinite;z-index:4}
+@keyframes curA{0%,6%{transform:translate(0,0)}24%{transform:translate(250px,0)}40%,100%{transform:translate(250px,0);opacity:0}}
+.sA-keys{position:absolute;left:30px;bottom:36px;display:flex;gap:9px;align-items:center}
+.sA-keys .key{animation:keyA 6s infinite}
+.sA-keys .key:nth-child(2){animation-name:keyA2}.sA-keys .key:nth-child(3){animation-name:keyA3}
+@keyframes keyA{0%,28%{transform:none;box-shadow:0 5px 0 var(--ink);background:#fffdf8}30%,44%{transform:translateY(5px);box-shadow:0 0 0 var(--ink);background:var(--peach)}47%,100%{transform:none;box-shadow:0 5px 0 var(--ink);background:#fffdf8}}
+@keyframes keyA2{0%,31%{transform:none;box-shadow:0 5px 0 var(--ink);background:#fffdf8}33%,44%{transform:translateY(5px);box-shadow:0 0 0 var(--ink);background:var(--peach)}47%,100%{transform:none;box-shadow:0 5px 0 var(--ink);background:#fffdf8}}
+@keyframes keyA3{0%,34%{transform:none;box-shadow:0 5px 0 var(--ink);background:#fffdf8}36%,44%{transform:translateY(5px);box-shadow:0 0 0 var(--ink);background:var(--peachB)}47%,100%{transform:none;box-shadow:0 5px 0 var(--ink);background:#fffdf8}}
+.sA-keys em{font:600 13px var(--mono);color:var(--ink3);font-style:normal}
+.sA-fly{position:absolute;left:52px;top:118px;width:270px;padding:11px 13px;background:#fffdf8;border:1.5px solid var(--ink);border-radius:11px;font:13px/1.45 var(--sans);box-shadow:3px 3px 0 var(--ink);opacity:0;animation:flyA 6s infinite;z-index:5}
+@keyframes flyA{0%,38%{opacity:0;transform:none}42%{opacity:1;transform:translate(0,-14px) rotate(-3deg)}58%{opacity:1;transform:translate(356px,-22px) rotate(4deg) scale(.78)}61%,100%{opacity:0;transform:translate(356px,-22px) scale(.76)}}
+.sA-inbox{position:absolute;right:30px;top:34px;width:228px;height:392px;background:var(--peach);border:1.5px solid var(--ink);border-radius:14px;padding:14px;overflow:hidden}
+.sA-inbox h5{font:700 15px var(--sans);display:flex;justify-content:space-between}
+.sA-inbox h5 span{font:600 11px var(--mono);color:var(--ink2)}
+.stack{position:relative;margin-top:12px;animation:pushA 6s infinite}
+@keyframes pushA{0%,58%{transform:none}64%,95%{transform:translateY(74px)}100%{transform:none}}
+.it{background:#fffdf8;border:1.5px solid var(--ink);border-radius:10px;padding:9px 11px;margin-bottom:10px;font-size:12px;line-height:1.4;height:64px}
+.it small{display:block;margin-top:4px;font:10px var(--mono);color:var(--ink3)}
+.it.new{position:absolute;left:0;right:0;top:-74px;opacity:0;animation:newA 6s infinite;box-shadow:3px 3px 0 var(--ink)}
+@keyframes newA{0%,58%{opacity:0}62%,95%{opacity:1}100%{opacity:0}}
+.sA-toast{position:absolute;left:30px;top:350px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:var(--ink);color:var(--paper);font:600 13px var(--sans);opacity:0;animation:toastA 6s infinite}
+.sA-toast svg{color:#7fdcae}
+@keyframes toastA{0%,62%{opacity:0;transform:translateY(10px)}66%,90%{opacity:1;transform:none}96%,100%{opacity:0}}
 
-/* nitorel */
-.nit{border-block:1px solid var(--border);background:oklch(0.19 0.02 265 / 30%)}
-.flow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;margin-top:48px}
-.node{border-radius:20px;padding:20px;text-align:center}
-.node img{width:56px;margin:0 auto 10px}
-.node strong{display:block;font:500 1.2rem/1.2 var(--display)}
-.node span{font:400 .72rem/1.4 var(--mono);color:var(--faint)}
-.pipes{display:flex;flex-direction:column;gap:10px}
-.pipe{display:flex;align-items:center;gap:10px;font:500 .74rem/1 var(--mono);color:var(--muted)}
-.pipe i{flex:1;min-width:40px;height:2px;background:linear-gradient(90deg,var(--tone),transparent);position:relative;overflow:hidden;border-radius:2px}
-.pipe i::after{content:"";position:absolute;inset:0;width:30%;background:linear-gradient(90deg,transparent,#fff,transparent);animation:packet 2.2s linear infinite}
-@keyframes packet{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
-.apps{display:grid;gap:8px}
-.app{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 12px;border:1px solid var(--border);background:oklch(0.17 0.015 265);text-align:left}
-.app b{font-weight:550}
-.app small{display:block;color:var(--faint);font:400 .7rem/1.3 var(--mono)}
-.sw{width:10px;height:10px;border-radius:3px;background:var(--tone);flex:none}
-@media (max-width:760px){.flow{grid-template-columns:1fr}.pipes{flex-direction:row;justify-content:center}.pipe i{display:none}}
+/* B: clipper -> .md */
+.sB-page{left:30px;top:30px;width:290px;height:400px;overflow:hidden;padding:0}
+.sB-page .junk{animation:fallB 7s infinite;animation-delay:var(--dl,0s)}
+@keyframes fallB{0%,30%{transform:none;opacity:1}42%,89%{transform:translateY(180px) rotate(var(--r,10deg));opacity:0}90%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+.b-nav{position:absolute;left:0;right:0;top:0;height:36px;background:#2a2824;display:flex;gap:8px;align-items:center;padding:0 12px}
+.b-nav i{width:40px;height:8px;border-radius:4px;background:#5a564d}
+.b-ad{position:absolute;left:14px;right:14px;top:48px;height:56px;border-radius:8px;background:#f2cd4b;display:grid;place-items:center;font:800 15px var(--sans);letter-spacing:.2em;border:1.5px solid var(--ink)}
+.b-side{position:absolute;right:14px;top:118px;width:70px;height:180px;border-radius:8px;background:#e3c4f2;border:1.5px dashed var(--ink);display:grid;place-items:center;font:700 10px var(--sans);writing-mode:vertical-rl}
+.b-body{position:absolute;left:16px;top:118px;width:178px}
+.b-body h6{font:700 15px/1.2 var(--display);margin-bottom:6px}
+.b-cm{position:absolute;left:14px;right:14px;top:312px;height:74px;border-radius:8px;background:#ebe3d3;padding:10px;font:600 11px var(--sans)}
+.b-pop{position:absolute;left:120px;top:250px;padding:8px 10px;border-radius:9px;background:#e8584a;color:#fff;font:700 12px var(--sans);transform:rotate(-6deg);border:1.5px solid var(--ink)}
+.beam{position:absolute;left:0;right:0;top:0;height:3px;background:var(--sky);box-shadow:0 0 24px 8px oklch(0.8 0.11 230 / 70%);animation:beamB 7s infinite;z-index:3}
+@keyframes beamB{0%,4%{top:0;opacity:0}6%{opacity:1}28%{top:100%;opacity:1}30%,100%{top:100%;opacity:0}}
+.sB-arrow{position:absolute;left:334px;top:200px;width:40px;color:var(--ink);animation:arB 7s infinite}
+@keyframes arB{0%,40%{opacity:.15;transform:none}48%,74%{opacity:1;transform:translateX(6px)}80%,100%{opacity:.15}}
+.sB-md{position:absolute;left:380px;top:42px;width:236px;background:var(--ink);color:#efe7d7;border-radius:14px;padding:16px 16px;font:11.5px/1.7 var(--mono);box-shadow:6px 6px 0 var(--peachB);animation:mdB 7s infinite;opacity:0}
+@keyframes mdB{0%,42%{opacity:0;transform:translateX(-36px) rotate(-4deg)}50%,74%{opacity:1;transform:none}84%{opacity:0;transform:translate(30px,200px) scale(.25)}100%{opacity:0}}
+.sB-md div{white-space:nowrap;overflow:hidden;animation:lineB 7s infinite;animation-delay:calc(var(--i) * .1s)}
+@keyframes lineB{0%,44%{clip-path:inset(0 100% 0 0)}54%,100%{clip-path:inset(0 0 0 0)}}
+.sB-md .k{color:#9fd3f2}.sB-md .t{color:#f2c48d}.sB-md .g{color:#8d877b}
+.sB-folder{position:absolute;right:46px;bottom:30px;display:flex;align-items:center;gap:10px;animation:foldB 7s infinite}
+.sB-folder .fd{width:76px;height:58px;border:1.5px solid var(--ink);border-radius:4px 10px 10px 10px;background:var(--pink);position:relative;box-shadow:4px 4px 0 var(--ink)}
+.sB-folder .fd::before{content:"";position:absolute;left:-1.5px;top:-12px;width:34px;height:12px;border:1.5px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0;background:var(--pink)}
+.sB-folder b{font:700 15px var(--sans);display:block}
+.sB-folder small{font:11px var(--mono);color:var(--ink2)}
+@keyframes foldB{0%,82%{transform:none}86%{transform:scale(1.14) rotate(-4deg)}92%,100%{transform:none}}
+.sB-kbd{position:absolute;right:30px;top:0;display:flex;gap:6px;transform:translateY(-130%)}
 
-.cols{display:grid;gap:22px;margin-top:56px}
-@media (min-width:960px){.cols{grid-template-columns:1fr 1fr}}
-.panel{border-radius:24px;padding:28px;border:1px solid var(--border);background:var(--bg)}
-.panel h3{font-size:1.7rem;display:flex;align-items:center;gap:12px}
-.badge{font:500 .66rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:8px}
-.badge.live{background:oklch(0.8 0.13 175 / 16%);color:var(--teal)}
-.badge.soon{background:oklch(0.84 0.15 72 / 16%);color:var(--amber)}
-.panel > p{color:var(--muted);margin:10px 0 18px}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
-td{padding:12px 6px;border-top:1px solid var(--border);vertical-align:top}
-td:first-child{width:1%;white-space:nowrap;padding-right:14px}
-td small{display:block;color:var(--faint);font:400 .74rem/1.4 var(--mono);margin-top:3px}
-.road{list-style:none;display:grid;gap:4px}
-.road li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--border)}
-.road li::before{content:"";width:12px;height:12px;margin-top:6px;border-radius:50%;border:2px solid var(--tone,var(--amber));box-shadow:0 0 0 4px color-mix(in oklch,var(--tone,var(--amber)) 14%,transparent)}
-.road b{font-weight:550}
-.road span .mono{white-space:nowrap}
-.road span{display:block;color:var(--muted);font-size:.9rem}
-.note-line{margin-top:22px;font:400 .76rem/1.6 var(--mono);color:var(--faint)}
+/* C: side panel + agenda */
+.sC-win{left:24px;top:24px;right:24px;bottom:24px;overflow:hidden}
+.sC-bar{height:40px;border-bottom:1.5px solid var(--ink);display:flex;align-items:center;gap:8px;padding:0 12px}
+.sC-page{position:absolute;top:40px;left:0;bottom:0;right:0;padding:24px;animation:pageC 8s infinite}
+@keyframes pageC{0%,6%{right:0}14%,88%{right:236px}96%,100%{right:0}}
+.sC-page h4{font:700 22px/1.2 var(--display);margin-bottom:10px}
+.sC-img{height:120px;border-radius:12px;border:1.5px solid var(--ink);background:linear-gradient(135deg,#bcd2f7,#f6c9d6);margin:14px 0}
+.sC-panel{position:absolute;top:40px;right:0;bottom:0;width:236px;border-left:1.5px solid var(--ink);background:#fbf7ef;padding:14px;transform:translateX(101%);animation:panelC 8s infinite}
+@keyframes panelC{0%,6%{transform:translateX(101%)}14%,88%{transform:none}96%,100%{transform:translateX(101%)}}
+.sC-panel .task{font-size:12.5px}
+.sC-panel .t1 .cb,.sC-panel .t2 .cb,.sC-panel .t3 .cb{animation:cb1 8s infinite}
+.sC-panel .t2 .cb{animation-name:cb2}.sC-panel .t3 .cb{animation-name:cb3}
+.sC-panel .t1 span{animation:st1 8s infinite}.sC-panel .t2 span{animation:st2 8s infinite}.sC-panel .t3 span{animation:st3 8s infinite}
+@keyframes cb1{0%,24%{background:transparent}26%,92%{background:var(--peachB)}}
+@keyframes cb2{0%,34%{background:transparent}36%,92%{background:var(--peachB)}}
+@keyframes cb3{0%,44%{background:transparent}46%,92%{background:var(--peachB)}}
+@keyframes st1{0%,24%{background-size:0% 1.5px}28%,92%{background-size:100% 1.5px}}
+@keyframes st2{0%,34%{background-size:0% 1.5px}38%,92%{background-size:100% 1.5px}}
+@keyframes st3{0%,44%{background-size:0% 1.5px}48%,92%{background-size:100% 1.5px}}
+.sC-qa{margin-top:10px;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1.5px dashed var(--ink);border-radius:9px;font-size:12.5px;background:#fffdf8}
+.sC-qa span{white-space:nowrap;overflow:hidden;animation:qaC 8s infinite;display:inline-block;max-width:0}
+@keyframes qaC{0%,52%{max-width:0}66%,92%{max-width:170px}100%{max-width:0}}
+.sC-qa b{font:700 15px var(--mono)}
+.sC-kbd{position:absolute;left:24px;top:-4px;display:flex;gap:6px;transform:translateY(-100%)}
+.sC-kbd .key{animation:keyC 8s infinite}
+@keyframes keyC{0%,2%{transform:none;box-shadow:0 5px 0 var(--ink)}4%,9%{transform:translateY(5px);box-shadow:0 0 0 var(--ink);background:var(--bluep)}12%,100%{transform:none;box-shadow:0 5px 0 var(--ink)}}
 
-/* install */
-.code{border-radius:20px;padding:8px;display:grid;gap:4px;font:400 .88rem/1.7 var(--mono)}
-.cmd{position:relative;border-radius:14px;padding:14px 56px 14px 16px;transition:background .2s}
+/* D: library + vault */
+.sD-shelf{position:absolute;left:28px;top:60px;width:330px;height:330px;perspective:900px}
+.sD-row{position:absolute;left:0;right:0;bottom:46px;display:flex;gap:12px;justify-content:center;transform-style:preserve-3d;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .4s var(--ease)}
+.sD-row .cover{width:92px;height:128px;font-size:12.5px}
+.sD-row .cover:nth-child(2){height:150px}
+.sD-shelf .plank{position:absolute;left:0;right:0;bottom:30px;height:16px;border:1.5px solid var(--ink);border-radius:4px;background:#d9bf93;box-shadow:0 6px 0 var(--ink)}
+.sD-shelf h5{font:700 24px var(--display)}
+.sD-shelf p{font:12px var(--mono);color:var(--ink3);margin-top:4px}
+.sD-path{position:absolute;left:330px;top:210px;width:60px;height:2px;border-top:2px dashed var(--ink3)}
+.sD-path i{position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--peachB);border:1.5px solid var(--ink);animation:pathD 1.8s linear infinite}
+@keyframes pathD{to{left:54px}}
+.sD-vault{position:absolute;right:28px;top:40px;width:220px;height:380px;border-radius:16px;background:var(--ink);color:#efe7d7;padding:16px;font:12.5px/1.5 var(--mono)}
+.sD-vault h6{font:700 15px var(--sans);display:flex;align-items:center;gap:8px;color:#fff}
+.sD-vault h6 svg{animation:spin 3s linear infinite;color:var(--peachB)}
+.pro{margin-left:auto;font:700 10px var(--mono);padding:3px 6px;border-radius:6px;background:var(--peachB);color:var(--ink)}
+.tree{margin-top:14px;display:grid;gap:6px}
+.tree div{display:flex;gap:8px;align-items:center;white-space:nowrap}
+.tree .d1{padding-left:14px}.tree .d2{padding-left:28px}
+.tree .f{opacity:0;animation:fileD 6s infinite;animation-delay:calc(var(--i) * .9s)}
+.tree .f::before{content:"";width:9px;height:11px;border:1.5px solid #efe7d7;border-radius:2px;flex:none}
+@keyframes fileD{0%{opacity:0;transform:translateX(-14px)}8%,80%{opacity:1;transform:none;color:#efe7d7}10%{color:#f2c48d}90%,100%{opacity:0}}
+.sD-vault .foot{position:absolute;left:16px;right:16px;bottom:14px;font-size:10.5px;color:#8d877b;line-height:1.5}
+
+/* ---------- ecosystem orbit ---------- */
+.eco{position:relative;padding:140px 0}
+.eco .two{display:grid;gap:60px;align-items:center}
+@media (min-width:980px){.eco .two{grid-template-columns:1.1fr .9fr}}
+.orbit-wrap{position:relative;width:min(100%,560px);aspect-ratio:1;margin-inline:auto}
+.ring{position:absolute;border-radius:50%;border:1.5px dashed oklch(1 0 0 / 26%);animation:spin var(--t,40s) linear infinite}
+.ring.r1{inset:22%;--t:24s}.ring.r2{inset:10%;--t:38s;animation-direction:reverse}.ring.r3{inset:0;--t:56s}
+.planet{position:absolute;left:50%;top:0;transform:translate(-50%,-50%)}
+.planet>span{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--ink);background:var(--bg-c);color:var(--ink);font:700 1.05rem/1 var(--sans);white-space:nowrap;box-shadow:4px 4px 0 #000;animation:spin var(--t,40s) linear infinite reverse}
+.ring.r2 .planet>span{animation-direction:normal}
+.planet.b{top:100%}.planet.l{top:50%;left:0}.planet.r{top:50%;left:100%}
+.core{position:absolute;inset:36%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,oklch(0.8 0.11 230 / 30%),transparent 70%)}
+.core img{width:62%;animation:bob 3.4s ease-in-out infinite}
+.core::before,.core::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--sky);animation:pulse 3s ease-out infinite}
+.core::after{animation-delay:1.5s}
+@keyframes pulse{from{transform:scale(.7);opacity:.8}to{transform:scale(2.1);opacity:0}}
+.links{display:grid;gap:10px;margin-top:30px}
+.lk{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--border);background:oklch(1 0 0 / 3%);transition:transform .3s var(--ease),border-color .3s}
+.lk:hover{transform:translateX(6px);border-color:var(--tone)}
+.lk .sw{width:12px;height:12px;border-radius:4px;background:var(--tone);flex:none;box-shadow:0 0 14px var(--tone)}
+.lk b{font-weight:550}
+.lk .kbd{margin-left:auto}
+
+/* ---------- bento ---------- */
+.bento{display:grid;gap:16px;margin-top:50px}
+@media (min-width:860px){.bento{grid-template-columns:repeat(4,1fr)}.bento .w2{grid-column:span 2}.bento .w4{grid-column:1/-1}}
+.tile{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--border);background:oklch(0.19 0.02 265 / 70%);min-height:260px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end}
+.tile h3{font:500 1.5rem/1.1 var(--display);position:relative;z-index:2}
+.tile p{color:var(--faint);font:400 .76rem/1.4 var(--mono);margin-top:6px;position:relative;z-index:2}
+.tile .vis{position:absolute;inset:0 0 70px;display:grid;place-items:center}
+.codescroll{position:absolute;inset:16px 16px 80px;overflow:hidden;font:12px/1.8 var(--mono);color:var(--muted);mask-image:linear-gradient(transparent,#000 25%,#000 70%,transparent)}
+.codescroll div{animation:up 12s linear infinite}
+.codescroll .k{color:var(--violet)}.codescroll .s{color:var(--teal)}.codescroll .c{color:var(--faint)}
+@keyframes up{to{transform:translateY(-50%)}}
+.files{position:relative;width:150px;height:130px}
+.files i{position:absolute;left:30px;top:20px;width:80px;height:100px;border-radius:8px;background:var(--paper);border:1.5px solid var(--ink);box-shadow:3px 3px 0 #000;display:grid;place-items:center;font:700 13px var(--mono);color:var(--ink);font-style:normal;animation:fan 4s var(--ease) infinite}
+.files i:nth-child(1){--r:-14deg;--x:-30px}.files i:nth-child(2){--r:0deg;--x:0px;animation-delay:.1s}.files i:nth-child(3){--r:14deg;--x:30px;animation-delay:.2s}
+@keyframes fan{0%,15%{transform:none}35%,75%{transform:translateX(var(--x)) rotate(var(--r))}95%,100%{transform:none}}
+.lock{position:absolute;right:16px;top:16px;color:var(--teal);animation:lockp 4s infinite}
+@keyframes lockp{0%,40%{transform:none}45%{transform:scale(1.25)}50%,100%{transform:none}}
+.tiling{width:78%;height:150px;display:grid;gap:8px;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;animation:tileA 8s var(--ease) infinite}
+.tiling i{border-radius:10px;border:1.5px solid oklch(1 0 0 / 30%);background:color-mix(in oklch,var(--c) 30%,transparent);position:relative}
+.tiling i::before{content:"";position:absolute;left:8px;top:8px;width:30%;height:6px;border-radius:3px;background:oklch(1 0 0 / 40%)}
+.tiling i:first-child{grid-row:span 2}
+@keyframes tileA{0%,20%{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}30%,45%{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}55%,70%{grid-template-columns:1fr 2fr;grid-template-rows:2fr 1fr}80%,100%{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}}
+.deny{display:flex;gap:14px}
+.deny span{position:relative;width:62px;height:62px;border-radius:18px;border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);background:oklch(1 0 0 / 4%)}
+.deny span::after{content:"";position:absolute;left:10px;right:10px;top:50%;height:2.5px;border-radius:2px;background:var(--rose);transform:rotate(-45deg) scaleX(0);animation:slash 4.5s var(--ease) infinite;animation-delay:calc(var(--i) * .35s)}
+@keyframes slash{0%,15%{transform:rotate(-45deg) scaleX(0)}28%,85%{transform:rotate(-45deg) scaleX(1)}100%{transform:rotate(-45deg) scaleX(0)}}
+.https{position:absolute;left:50%;top:22px;transform:translateX(-50%);display:flex;gap:7px;align-items:center;padding:7px 11px;border-radius:999px;font:500 .74rem/1 var(--mono);background:oklch(0.8 0.13 175 / 14%);color:var(--teal)}
+
+/* ---------- install ---------- */
+.install .two{display:grid;gap:50px;align-items:center}
+@media (min-width:980px){.install .two{grid-template-columns:.9fr 1.1fr}}
+.term{border-radius:20px;overflow:hidden;background:#0b0d12;border:1px solid var(--border);box-shadow:0 40px 90px -40px #000}
+.term-bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--border)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#333a48}
+.term-bar span{margin-left:auto;font:400 .7rem var(--mono);color:var(--faint)}
+.term-body{padding:18px 18px 22px;font:400 .84rem/1.8 var(--mono);min-height:250px;color:var(--muted)}
+.term-body .p{color:var(--sky)}
+.term-body .ok{color:var(--teal)}
+.term-body .cmdl{color:var(--fg);word-break:break-all}
+.bar2{display:inline-block;width:160px;height:8px;border-radius:4px;background:oklch(1 0 0 / 10%);vertical-align:middle;overflow:hidden;margin-left:6px}
+.bar2 i{display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,var(--sky),var(--violet));transition:width .2s}
+.caret{display:inline-block;width:8px;height:1.1em;background:var(--sky);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+.code{margin-top:16px;border-radius:20px;padding:8px;display:grid;gap:4px;font:400 .86rem/1.7 var(--mono)}
+.cmd{position:relative;border-radius:14px;padding:12px 56px 12px 16px;transition:background .2s}
 .cmd:hover,.cmd:focus-within{background:oklch(1 0 0 / 4%)}
-.cmd .c{display:block;color:var(--faint);margin-bottom:4px}
+.cmd .c{display:block;color:var(--faint);margin-bottom:2px}
 .cmd code{display:block;font:inherit;color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere}
 .cmd code span{display:block;padding-left:1.4em;text-indent:-1.4em}
 .cmd code span::before{content:"$ ";color:var(--sky)}
-.copy{position:absolute;top:10px;right:10px;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;border:1px solid var(--border);background:color-mix(in oklab,var(--card) 80%,transparent);color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.copy{position:absolute;top:10px;right:10px;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;border:1px solid var(--border);background:color-mix(in oklab,var(--card) 80%,transparent);color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s}
 .copy:hover{color:var(--fg);border-color:color-mix(in oklab,var(--fg) 25%,transparent)}
 .copy:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .copy svg{width:16px;height:16px}
@@ -260,18 +533,28 @@ td small{display:block;color:var(--faint);font:400 .74rem/1.4 var(--mono);margin
 .copy[data-done="true"] .ok{display:block}
 .copy[data-done="true"] .cp{display:none}
 .copy-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.facts{display:grid;gap:12px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.fact{border:1px solid var(--border);border-radius:16px;padding:14px 16px}
-.fact b{display:block;font:500 1.5rem/1.1 var(--display);color:var(--fg)}
-.fact span{font:400 .72rem/1.4 var(--mono);color:var(--faint)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.fact{display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:999px;border:1px solid var(--border);font:500 .8rem/1 var(--mono);color:var(--muted)}
+.fact i{width:8px;height:8px;border-radius:50%;background:var(--tone)}
 
-.final{text-align:center;padding:120px 0}
-.final h2{font-size:clamp(2.8rem,7vw,5.4rem)}
-.final .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:36px}
+/* ---------- final ---------- */
+.final{position:relative;text-align:center;padding:150px 0 170px;overflow:hidden}
+.closing{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;max-width:760px;margin:0 auto 46px;min-height:44px}
+.closing span{display:flex;align-items:center;gap:7px;padding:9px 12px;border-radius:11px;border:1px solid var(--border);background:oklch(0.21 0.02 265);font:500 .8rem/1 var(--sans);color:var(--muted);transition:opacity .4s,transform .5s var(--ease),max-width .5s var(--ease),padding .5s,margin .5s,border-width .5s;max-width:200px;overflow:hidden;white-space:nowrap}
+.closing span i{width:11px;height:11px;border-radius:3px;background:var(--c);flex:none}
+.closing span.gone{opacity:0;transform:scale(.6) translateY(-12px);max-width:0;padding-inline:0;margin-inline:-4px;border-width:0}
+.closing span.keep{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 3px 0 #000;font-weight:650}
+.final .big{font-size:clamp(3rem,8.4vw,7rem)}
+.final .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:40px}
+.final .mascot2{width:90px;margin:0 auto 18px;animation:bob 3s ease-in-out infinite}
 
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (max-width:640px){
+  .storm{height:220vh}.tchip{font-size:.74rem;padding:7px 10px}.book{width:160px;height:214px;margin:-107px 0 0 -80px;padding:20px 14px 0 30px}.book b{font-size:1.2rem}
+  .feats{gap:100px;padding-top:90px}.marquee{margin-top:40px}.track span{font-size:1.4rem}
+  .lab{font-size:20px;top:90px}.grip{transform:scale(1.6)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.rise,.tilt{opacity:1!important;transform:none!important}.sB-md,.sA-toast{opacity:1}}
+
 </style>
 </head>
 <body id="top">
@@ -327,229 +610,401 @@ td small{display:block;color:var(--faint);font:400 .74rem/1.4 var(--mono);margin
 <div class="hd-spacer"></div>
 
 <main>
-  <!-- Hero -->
-  <div class="shell hero">
-    <div>
-      <p class="index rise">Oku · Yakala · Bağla</p>
-      <h1 class="rise" style="--d:1">Web'i <span class="rotator" id="rot" aria-live="off"><span data-on="true">Oku.</span><span>Dinle.</span><span>İzle.</span><span>Sor.</span></span><br />Nitorel'e <em>bağla.</em></h1>
-      <p class="lead rise" style="--d:2">Sayfayı, PDF'i, YouTube videosunu yanındaki not defterine al; soru sor, kaynağıyla cevap al. Beğendiğin satırı <span class="kbd">Ctrl Shift D</span> ile <span style="color:var(--amber)">Nitorel Dump</span>'a, sayfanın kendisini <span class="kbd">Ctrl Shift M</span> ile <span style="color:var(--rose)">Marks</span>'a gönder.</p>
-      <div class="ctas rise" style="--d:3">
+  <!-- HERO: eski tarayıcıdan yenisine -->
+  <section class="hero">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="shell">
+      <p class="eyebrow rise"><span class="live-dot"></span>Nitorel Surf · açık kaynak tarayıcı</p>
+      <h1><span class="w" style="--d:0">Günlük</span> <span class="w" style="--d:1">taramayı</span><br /><span class="w shimmer" style="--d:2">değiştiriyoruz.</span></h1>
+      <div class="swap rise" style="--d:5" id="swap" aria-live="off">
+        <span data-on="true"><s>40 sekme</s><i>→</i><b>1 defter</b></span>
+        <span><s>kopyala, yapıştır</s><i>→</i><b>tek tuş</b></span>
+        <span><s>unutulan link</s><i>→</i><b>Marks</b></span>
+        <span><s>reklamlı sayfa</s><i>→</i><b>temiz .md</b></span>
+        <span><s>dağınık gün</s><i>→</i><b>Day</b></span>
+      </div>
+      <div class="ctas rise" style="--d:6">
         <a class="btn btn-cta" href="#kurulum">Surf'ü kur
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="#nitorel">Nitorel ile nasıl çalışır?</a>
-      </div>
-      <p class="fine rise" style="--d:3">Açık kaynak ve ücretsiz. Veriler yerelde, açık formatta. Linux (Omarchy) öncelikli.</p>
-    </div>
-
-    <div class="stage rise" style="--d:4">
-      <div class="glass win">
-        <div class="bar">
-          <span class="dot" style="background:oklch(0.74 0.17 10 / 75%)"></span>
-          <span class="dot" style="background:oklch(0.84 0.15 72 / 75%)"></span>
-          <span class="dot" style="background:oklch(0.8 0.13 175 / 75%)"></span>
-          <div class="tabs">
-            <span class="tab on">Zettelkasten nedir?</span>
-            <span class="tab">rapor-2026.pdf</span>
-            <span class="tab">YouTube · Derin çalışma</span>
-          </div>
-        </div>
-        <div class="split">
-          <div class="pane article">
-            <div class="url">nitorel.com/yazi/zettelkasten-nedir</div>
-            <h4>Zettelkasten: notların birbiriyle konuştuğu sistem</h4>
-            <div class="line" style="width:94%"></div>
-            <div class="line" style="width:86%"></div>
-            <p><span class="hl">Her not tek bir fikir taşır ve başka notlara bağlanır.</span></p>
-            <div class="line" style="width:90%"></div>
-            <div class="line" style="width:62%"></div>
-            <div class="ctx" aria-hidden="true">
-              <div>Bağlantıyı Marks'a kaydet</div>
-              <div class="on">Seçimi Nitorel Dump'a gönder <span class="mono">⇧⌃D</span></div>
-              <div>Notuma ekle</div>
-            </div>
-          </div>
-          <div class="pane right note">
-            <div class="ttl">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--sky)"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
-              Smart Note
-            </div>
-            <p>Zettelkasten'ın temeli <b>atomik not</b>: her kart tek fikir taşır<span class="cite">1</span>. Notlar klasörle değil bağlantıyla düzenlenir<span class="cite">2</span>.</p>
-            <p>Videoda anlatılan derin çalışma bloklarıyla birleştirince: önce oku, sonra kendi cümlenle yaz<span class="cite">3</span>.</p>
-            <div class="ask"><span class="caret">›</span><span id="tw"></span></div>
-          </div>
-        </div>
-        <img class="mascot" src="img/nitorel-surf.svg" alt="" />
-        <div class="toast glass" style="left:-24px;bottom:-22px">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>
-          <div><b>Dump'a gönderildi</b><span>Kaynak: Zettelkasten nedir?</span></div>
-        </div>
-        <div class="toast glass" style="right:30px;bottom:-22px;animation-delay:-2s">
-          <span class="sw" style="--tone:var(--amber)"></span>
-          <div><b>Marks · Gelen kutusu</b><span>+1 bağlantı · şimdi</span></div>
-        </div>
+        <a class="btn btn-ghost" href="#akis">Nasıl değişiyor?</a>
       </div>
     </div>
-  </div>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="track">
-      <span>Makaleler</span><span>PDF'ler</span><span>YouTube videoları</span><span>Tweet'ler</span><span>Yerel dosyalar</span><span>Notion sayfaları</span><span>Araştırma kağıtları</span><span>Ekran görüntüleri</span>
-      <span>Makaleler</span><span>PDF'ler</span><span>YouTube videoları</span><span>Tweet'ler</span><span>Yerel dosyalar</span><span>Notion sayfaları</span><span>Araştırma kağıtları</span><span>Ekran görüntüleri</span>
+    <div class="hero-stage rise" style="--d:4">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="tilt">
+        <div class="fit" style="--w:1160;--h:640">
+          <div class="cv cmp scene" id="cmp" role="img" aria-label="Kalabalık, reklamlı eski bir tarayıcı ekranı soldan sağa silinerek Nitorel Surf'ün sakin yeni sekmesine dönüşüyor">
+            <!-- eski -->
+            <div class="old" aria-hidden="true">
+              <div class="o-bar" id="otabs">
+                <div class="o-tab on"><span class="sp"></span>(3) Yeni bildirim…</div>
+              </div>
+              <div class="o-addr">
+                <span class="nb"></span><span class="nb"></span><span class="nb"></span>
+                <div class="o-url"><u>Güvenli değil</u> http://haber-portali.example/son-dakika?ref=popup&amp;utm=…</div>
+                <span class="o-ext" style="--c:#6a4fd8"></span><span class="o-ext" style="--c:#d8894f"><b>99+</b></span><span class="o-ext" style="--c:#4fa0d8"></span><span class="o-ext" style="--c:#d84f6a"><b>7</b></span><span class="o-ext" style="--c:#5bb06a"></span><span class="o-ext"></span>
+              </div>
+              <div class="o-page">
+                <div class="o-nav"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="o-ad">R E K L A M</div>
+                <div class="o-cols">
+                  <div><div class="o-h"></div><div class="o-ln" style="width:96%"></div><div class="o-ln" style="width:88%"></div><div class="o-ln" style="width:92%"></div><div class="o-ln" style="width:70%"></div><div class="o-ln" style="width:94%"></div><div class="o-ln" style="width:83%"></div><div class="o-ln" style="width:60%"></div></div>
+                  <div><div class="o-vid"><span>▶ Otomatik oynatılıyor 🔊</span></div><div class="o-ad2">ŞİMDİ İNDİR!</div></div>
+                </div>
+              </div>
+              <div class="o-pop o-news"><b>Bültene abone ol!</b>%10 indirim kodu kaçmasın. Sadece e-postanı yaz…</div>
+              <div class="o-pop o-modal" style="--dl:1.4s"><b>haber-portali bildirim göndermek istiyor</b>Masaüstü bildirimlerine izin verilsin mi?<div class="r"><span>Engelle</span><span>İzin ver</span></div></div>
+              <div class="o-pop o-cookie"><p>Bu site deneyimini iyileştirmek için <b>847 iş ortağıyla</b> çerez kullanıyor.</p><span>Tümünü kabul et</span><span>Ayarlar</span></div>
+              <div class="o-toasts">
+                <div class="o-toast" style="--dl:.3s;--c:#d84f4f"><i></i>Gelen kutusu (214)</div>
+                <div class="o-toast" style="--dl:1.6s;--c:#4f8ad8"><i></i>Sekme yanıt vermiyor</div>
+                <div class="o-toast" style="--dl:2.9s;--c:#d8b64f"><i></i>Güncelleme hazır, yeniden başlat</div>
+              </div>
+              <div class="o-chat"><b>1</b></div>
+              <svg class="o-cursor" viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>
+            </div>
+
+            <!-- yeni -->
+            <div class="new" aria-hidden="true">
+              <div class="n-bar">
+                <div class="n-dots"><i></i><i></i><i></i></div>
+                <div class="n-tab on"><img src="img/nitorel-surf.svg" alt="" />Yeni sekme</div>
+                <div class="n-tab"><i style="--c:var(--peachB)"></i>Zettelkasten nedir?</div>
+                <div class="n-tab"><i style="--c:var(--blueB)"></i>rapor-2026.pdf</div>
+                <div class="n-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Ara ya da adres yaz</div>
+                <div class="n-mk">+ Marks'a ekle</div>
+                <div class="n-av">N</div>
+              </div>
+              <div class="n-body">
+                <div class="n-main">
+                  <div class="n-col">
+                    <div class="n-hi"><img src="img/nitorel-surf.svg" alt="" />Günaydın</div>
+                    <div class="n-cards">
+                      <div class="n-card" id="c-dump" style="--bg-c:var(--peach)"><b>Dump</b><small>Aklındakini boşalt</small><span class="cnt">4</span></div>
+                      <div class="n-card" id="c-marks" style="--bg-c:var(--pink)"><b>Marks</b><small>Okuma listesi, projeler</small><span class="cnt">12</span></div>
+                      <div class="n-card" id="c-day" style="--bg-c:var(--bluep)"><b>Day</b><small>Bugünün kaydı</small><span class="cnt">2</span></div>
+                    </div>
+                    <div class="n-cap">
+                      <div class="n-text"><span id="ntext"></span></div>
+                      <div class="n-chips">
+                        <span class="chip" data-t="dump" style="--bg-c:var(--peach)">Dump'a at <kbd>Alt 1</kbd></span>
+                        <span class="chip" data-t="marks" style="--bg-c:var(--pink)">Marks'a kaydet <kbd>Alt 2</kbd></span>
+                        <span class="chip" data-t="day" style="--bg-c:var(--bluep)">Day'e yaz <kbd>Alt 3</kbd></span>
+                        <span class="n-go">Ara ↵</span>
+                      </div>
+                      <div class="n-hint">Ctrl ↵ Dump'a atar · ⇧ ↵ yeni satır</div>
+                    </div>
+                    <div class="n-lib">
+                      <h5>Kitaplığın <span></span></h5>
+                      <p>▮ Defterler</p>
+                      <div class="covers">
+                        <div class="cover" style="--i:0;--cv:linear-gradient(160deg,#3a3129,#211c17)">Taslaklar</div>
+                        <div class="cover lt" style="--i:1;--cv:linear-gradient(160deg,#ebc996,#d4a467)">Okuma</div>
+                        <div class="cover" style="--i:2;--cv:linear-gradient(160deg,#5a6fa8,#3b4c7d)">Araştırma</div>
+                        <div class="cover lt" style="--i:3;--cv:linear-gradient(160deg,#f1b8c7,#d991a6)">Sosyal Medya</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="n-side">
+                  <div class="n-seg"><span class="on">Ajanda</span><span>Dump</span><span>Marks</span><span>Day</span></div>
+                  <h6>Bu hafta</h6>
+                  <div class="n-day">Pazartesi · 14</div>
+                  <div class="task" data-k><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M5 12l5 5L20 7"/></svg></span><span>Zettelkasten notunu bitir</span></div>
+                  <div class="task" data-k><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M5 12l5 5L20 7"/></svg></span><span>Rapor PDF'ini oku</span></div>
+                  <div class="n-day">Salı · 15</div>
+                  <div class="task" data-k><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M5 12l5 5L20 7"/></svg></span><span>Kaynakları Marks'a bağla</span></div>
+                  <div class="task" data-k><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M5 12l5 5L20 7"/></svg></span><span>Haftalık değerlendirme</span></div>
+                  <div class="n-day">Çarşamba · 16</div>
+                  <div class="task" data-k><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M5 12l5 5L20 7"/></svg></span><span>Podcast taslağı</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="divider" aria-hidden="true">
+              <span class="lab l">Nitorel Surf</span><span class="lab r">Sıradan tarayıcı</span>
+              <span class="grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Çizgiyi sürükle: eski ve yeni yan yana</p>
     </div>
-  </div>
+  </section>
 
-  <!-- 01 -->
-  <section class="tinted" style="--tone:var(--sky);--gx:80%">
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span style="--c:var(--amber)">Dump'a at</span><span style="--c:var(--rose)">Marks'a kaydet</span><span style="--c:var(--sky)">Day'e yaz</span><span style="--c:var(--violet)">.md olarak kırp</span><span style="--c:var(--teal)">Haftalık ajanda</span><span style="--c:var(--lime)">Defterler</span><span style="--c:var(--amber)">Kasa senkronu</span><span style="--c:var(--sky)">Wayland'de yerel</span>
+    <span style="--c:var(--amber)">Dump'a at</span><span style="--c:var(--rose)">Marks'a kaydet</span><span style="--c:var(--sky)">Day'e yaz</span><span style="--c:var(--violet)">.md olarak kırp</span><span style="--c:var(--teal)">Haftalık ajanda</span><span style="--c:var(--lime)">Defterler</span><span style="--c:var(--amber)">Kasa senkronu</span><span style="--c:var(--sky)">Wayland'de yerel</span>
+  </div></div>
+  <div class="marquee rev" aria-hidden="true"><div class="track">
+    <span style="--c:var(--peachB)">sekme yığını değil</span><span style="--c:var(--pinkB)">okuduğun her şey bir yerde</span><span style="--c:var(--blueB)">reklamsız öz</span><span style="--c:var(--peachB)">tek tuş</span><span style="--c:var(--pinkB)">açık format</span>
+    <span style="--c:var(--peachB)">sekme yığını değil</span><span style="--c:var(--pinkB)">okuduğun her şey bir yerde</span><span style="--c:var(--blueB)">reklamsız öz</span><span style="--c:var(--peachB)">tek tuş</span><span style="--c:var(--pinkB)">açık format</span>
+  </div></div>
+
+  <!-- STORM: sekmeler deftere akar -->
+  <section class="storm" id="akis" aria-label="Kırk sekme tek deftere toplanıyor">
+    <div class="storm-pin">
+      <div class="storm-head">
+        <span class="idx"><b>01</b> Sekmelerden deftere</span>
+        <h2 class="big"><span id="sh1" data-on="true">Kırk sekme.</span><span id="sh2" data-on="false"><em style="--tone:var(--amber)">Tek</em> defter.</span></h2>
+        <p class="counter"><b id="scount">40</b> <span id="sunit">sekme açık</span></p>
+      </div>
+      <div id="chips" aria-hidden="true"></div>
+      <div class="book" id="book" aria-hidden="true">
+        <b>Araştırma</b><small>defter · 40 kaynak</small>
+        <div class="pages"><i></i><i></i><i></i></div>
+        <span class="badge2">40</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="ozellikler" class="shell feats">
+    <!-- A -->
+    <div class="feat" style="--tone:var(--amber)">
+      <div class="fcopy reveal">
+        <span class="idx"><b>02</b> Yakala</span>
+        <h2 class="big">Seç.<br /><em>Dump'a</em> at.</h2>
+        <p class="sub">Satırı işaretle, kaynağıyla birlikte gelen kutuna düşsün.</p>
+        <div class="keys-inline"><span class="kbd">Ctrl Shift D</span><span class="kbd">Alt 1</span></div>
+      </div>
+      <div class="stagebox reveal" style="--d:1">
+        <div class="fit" style="--w:640;--h:460"><div class="cv paper scene" aria-hidden="true">
+          <div class="card sA-page">
+            <h4>Zettelkasten nedir?</h4>
+            <div class="ln" style="width:92%"></div><div class="ln" style="width:80%"></div>
+            <p><span class="sA-sent">Her not tek bir fikir taşır ve başka notlara bağlanır.</span></p>
+            <div class="ln" style="width:88%"></div><div class="ln" style="width:94%"></div><div class="ln" style="width:58%"></div>
+          </div>
+          <svg class="sA-cur" viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z" fill="#fff" stroke="#1d1b17" stroke-width="1.6"/></svg>
+          <div class="sA-fly">“Her not tek bir fikir taşır ve başka notlara bağlanır.”</div>
+          <div class="sA-keys"><span class="key">Ctrl</span><em>+</em><span class="key">Shift</span><em>+</em><span class="key">D</span></div>
+          <div class="sA-inbox">
+            <h5>Dump <span>gelen kutusu</span></h5>
+            <div class="stack">
+              <div class="it new">“Her not tek bir fikir taşır…”<small>Kaynak: Zettelkasten nedir?</small></div>
+              <div class="it">Pazartesi sunumu için 3 madde<small>bugün · 09:12</small></div>
+              <div class="it">“Derin çalışma 90 dk bloklar”<small>Kaynak: YouTube</small></div>
+              <div class="it">Kitap önerisi: Atomik Alışkanlıklar<small>dün</small></div>
+              <div class="it">Fikir: haftalık okuma raporu<small>dün</small></div>
+            </div>
+          </div>
+          <div class="sA-toast"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Dump'a gönderildi</div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- B -->
+    <div class="feat flip" style="--tone:var(--rose)">
+      <div class="fcopy reveal">
+        <span class="idx"><b>03</b> Kırp</span>
+        <h2 class="big">Sayfayı değil,<br /><em>özünü</em> kaydet.</h2>
+        <p class="sub">Reklam, menü, yorum düşer. Geriye temiz bir Markdown kalır.</p>
+        <div class="keys-inline"><span class="kbd">Ctrl Shift M</span><span class="kbd">.md</span></div>
+      </div>
+      <div class="stagebox reveal" style="--d:1">
+        <div class="fit" style="--w:640;--h:460"><div class="cv paper scene" aria-hidden="true">
+          <div class="card sB-page">
+            <div class="b-nav junk" style="--r:-12deg"><i></i><i></i><i></i><i></i></div>
+            <div class="b-ad junk" style="--r:9deg;--dl:.08s">REKLAM</div>
+            <div class="b-side junk" style="--r:24deg;--dl:.16s">SPONSORLU</div>
+            <div class="b-body">
+              <h6>Zettelkasten nedir?</h6>
+              <div class="ln" style="width:96%"></div><div class="ln" style="width:84%"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:94%"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:80%"></div>
+            </div>
+            <div class="b-cm junk" style="--r:-8deg;--dl:.24s">Yorumlar (312)<div class="ln" style="width:80%;background:#d6ccb8"></div><div class="ln" style="width:60%;background:#d6ccb8"></div></div>
+            <div class="b-pop junk" style="--r:-30deg;--dl:.04s">Bültene katıl!</div>
+            <div class="beam"></div>
+          </div>
+          <svg class="sB-arrow" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h34M26 3l10 9-10 9"/></svg>
+          <div class="sB-md">
+            <div class="g" style="--i:0">---</div>
+            <div style="--i:1"><span class="k">title:</span> Zettelkasten nedir?</div>
+            <div style="--i:2"><span class="k">source:</span> nitorel.com/yazi/…</div>
+            <div style="--i:3"><span class="k">created:</span> 2026-12-13</div>
+            <div style="--i:4"><span class="k">tags:</span> [pkm, not]</div>
+            <div class="g" style="--i:5">---</div>
+            <div class="t" style="--i:6"># Zettelkasten nedir?</div>
+            <div style="--i:7">Her not tek bir fikir</div>
+            <div style="--i:8">taşır ve başka notlara</div>
+            <div style="--i:9">bağlanır…</div>
+          </div>
+          <div class="sB-folder"><span class="fd"></span><div><b>Marks/</b><small>kasa · bilgisayar</small></div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- C -->
+    <div class="feat" style="--tone:var(--sky)">
+      <div class="fcopy reveal">
+        <span class="idx"><b>04</b> Yanında</span>
+        <h2 class="big">Uygulamaların<br /><em>hep yanında.</em></h2>
+        <p class="sub">Dump, Marks, Day ve haftalık ajanda kenar panelinde. Sekme değiştirmek yok.</p>
+        <div class="keys-inline"><span class="kbd">Ctrl Shift A</span></div>
+      </div>
+      <div class="stagebox reveal" style="--d:1">
+        <div class="fit" style="--w:640;--h:460"><div class="cv paper scene" aria-hidden="true">
+          <div class="card sC-win">
+            <div class="sC-bar"><div class="n-dots"><i></i><i></i><i></i></div><div class="n-tab on" style="padding:4px 9px"><i style="--c:var(--blueB)"></i>Derin çalışma</div><div class="n-url" style="height:24px">nitorel.com/yazi/derin-calisma</div></div>
+            <div class="sC-page">
+              <h4>Derin çalışma: 90 dakikalık bloklar</h4>
+              <div class="ln" style="width:94%"></div><div class="ln" style="width:86%"></div>
+              <div class="sC-img"></div>
+              <div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:82%"></div>
+            </div>
+            <div class="sC-panel">
+              <div class="n-seg"><span class="on">Ajanda</span><span>Dump</span><span>Marks</span><span>Day</span></div>
+              <div class="n-day">Bugün</div>
+              <div class="task t1"><span class="cb"></span><span>90 dk okuma bloğu</span></div>
+              <div class="task t2"><span class="cb"></span><span>Notları defterle</span></div>
+              <div class="task t3"><span class="cb"></span><span>Kaynakları bağla</span></div>
+              <div class="n-day">Yarın</div>
+              <div class="task"><span class="cb"></span><span>Haftalık değerlendirme</span></div>
+              <div class="sC-qa"><b>+</b><span>Bölüm 2'yi özetle</span></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- D -->
+    <div class="feat flip" style="--tone:var(--violet)">
+      <div class="fcopy reveal">
+        <span class="idx"><b>05</b> Sakla</span>
+        <h2 class="big">Defterlerin.<br /><em>Kasanda.</em></h2>
+        <p class="sub">Sayfa, PDF, video ve notlar defterlerde. Pro ile Nitorel kasana Markdown olarak akar.</p>
+        <div class="keys-inline"><span class="kbd">Ctrl E</span><span class="kbd">Surf/&lt;defter&gt;/&lt;not&gt;.md</span></div>
+      </div>
+      <div class="stagebox reveal" style="--d:1">
+        <div class="fit" style="--w:640;--h:460"><div class="cv paper scene" aria-hidden="true">
+          <div class="sD-shelf" id="shelf">
+            <h5>Kitaplığın</h5><p>4 defter · 128 kaynak</p>
+            <div class="sD-row">
+              <div class="cover" style="--i:0;--cv:linear-gradient(160deg,#3a3129,#211c17)">Taslaklar</div>
+              <div class="cover lt" style="--i:1;--cv:linear-gradient(160deg,#ebc996,#d4a467)">Okuma</div>
+              <div class="cover" style="--i:2;--cv:linear-gradient(160deg,#5a6fa8,#3b4c7d)">Araştırma</div>
+            </div>
+            <div class="plank"></div>
+          </div>
+          <div class="sD-path"><i></i></div>
+          <div class="sD-vault">
+            <h6><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 11-3-6.7M21 4v5h-5"/></svg>Nitorel kasası <span class="pro">PRO</span></h6>
+            <div class="tree">
+              <div>▾ Surf/</div>
+              <div class="d1">▾ Okuma/</div>
+              <div class="d2 f" style="--i:0">zettelkasten.md</div>
+              <div class="d2 f" style="--i:1">derin-calisma.md</div>
+              <div class="d1">▾ Araştırma/</div>
+              <div class="d2 f" style="--i:2">rapor-notlari.md</div>
+              <div class="d1">▾ Taslaklar/</div>
+              <div class="d2 f" style="--i:3">podcast-fikri.md</div>
+              <div>▸ Marks/</div>
+            </div>
+            <div class="foot">5 dk'da bir senkron<br />çakışmada kayıp yok</div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECOSYSTEM -->
+  <section id="nitorel" class="eco">
     <div class="shell two">
       <div class="reveal">
-        <span class="index">01 · Sekme yığınından nota</span>
-        <h2>Kırk sekme değil,<br />tek bir defter.</h2>
-        <p class="lead" style="margin-top:20px">Araştırırken pencere açıp kopyala yapıştır yapma. Surf sayfayı ve notunu yan yana tutar. Not, açık sekmeleri ve kitaplığını bağlam olarak okur; her cümlenin yanında kaynağı durur.</p>
+        <div class="orbit-wrap scene" aria-hidden="true">
+          <div class="ring r3"><span class="planet" style="--t:56s"><span style="--bg-c:var(--peach)">Dump</span></span><span class="planet b" style="--t:56s"><span style="--bg-c:#e7defc">Profil</span></span></div>
+          <div class="ring r2"><span class="planet l" style="--t:38s"><span style="--bg-c:var(--pink)">Marks</span></span><span class="planet r" style="--t:38s"><span style="--bg-c:#dff5e9">Ajanda</span></span></div>
+          <div class="ring r1"><span class="planet" style="--t:24s"><span style="--bg-c:var(--bluep)">Day</span></span></div>
+          <div class="core"><img src="img/nitorel-surf.svg" alt="" /></div>
+        </div>
       </div>
-      <div class="glass shot reveal"><img src="img/split-note.webp" alt="Surf'te solda web sayfası, sağda Smart Note" loading="lazy" /></div>
-    </div>
-  </section>
-
-  <!-- 02 -->
-  <section id="akis" class="shell">
-    <span class="index reveal">02 · Akış</span>
-    <h2 class="reveal">Oku. Yakala. Bağla.</h2>
-    <div class="steps">
-      <div class="step reveal" style="--tone:var(--sky)">
-        <span class="n">01</span><h3>Oku</h3>
-        <p>Web sayfası, PDF veya video: Surf'te aç, Ctrl E ile yanına not defterini koy. Soru sor, cevap kaynaklarıyla gelsin.</p>
-        <div class="k"><span class="kbd">Ctrl T</span><span class="kbd">Ctrl E</span></div>
-      </div>
-      <div class="step reveal" style="--tone:var(--amber)">
-        <span class="n">02</span><h3>Yakala</h3>
-        <p>Önemli satırı seç, Dump'a gönder. Sayfa sonra okunacaksa Marks gelen kutusuna at. Kaynak bağlantısı nota otomatik eklenir.</p>
-        <div class="k"><span class="kbd">Ctrl Shift D</span><span class="kbd">Ctrl Shift M</span></div>
-      </div>
-      <div class="step reveal" style="--tone:var(--violet)">
-        <span class="n">03</span><h3>Bağla</h3>
-        <p>Yakaladıkların nitorel.com/profil'de seni bekler: Dump'ta ayıkla, Marks'ta projene bağla, Günlük'te kendi cümlenle yaz.</p>
-        <div class="k"><span class="kbd">Ctrl Shift N</span></div>
+      <div>
+        <span class="idx reveal"><b>06</b> Nitorel</span>
+        <h2 class="big reveal">Surf okur.<br /><em style="--tone:var(--violet)">Nitorel</em> hatırlar.</h2>
+        <div class="links">
+          <a class="lk reveal" style="--tone:var(--amber);--d:1" href="https://dump.nitorel.com"><span class="sw"></span><b>Dump</b><span class="kbd">Ctrl Shift D</span></a>
+          <a class="lk reveal" style="--tone:var(--rose);--d:2" href="https://marks.nitorel.com"><span class="sw"></span><b>Marks</b><span class="kbd">Ctrl Shift M</span></a>
+          <a class="lk reveal" style="--tone:var(--sky);--d:3" href="#ozellikler"><span class="sw"></span><b>Ajanda</b><span class="kbd">Ctrl Shift A</span></a>
+          <a class="lk reveal" style="--tone:var(--violet);--d:4" href="https://nitorel.com/profil"><span class="sw"></span><b>Profil</b><span class="kbd">Ctrl Shift N</span></a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 03 -->
-  <section id="ozellikler" class="shell" style="padding-top:20px">
-    <span class="index reveal">03 · Özellikler</span>
-    <h2 class="reveal" style="max-width:16ch">Tarayıcı, kitaplık ve defter tek pencerede.</h2>
-    <div class="grid reveal">
-      <div class="feat" style="--tone:var(--sky)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div>
-        <h3>Smart Notes</h3><p>Açık sekmelerin, PDF'lerin ve kitaplığın üzerinden yazan notlar. Her iddia tıklanabilir bir kaynağa bağlı.</p>
+  <!-- BENTO -->
+  <section class="shell" style="padding:40px 0 120px">
+    <span class="idx reveal"><b>07</b> Senin makinen</span>
+    <h2 class="big reveal">Senin bilgisayarında.<br /><em style="--tone:var(--teal)">Senin kurallarınla.</em></h2>
+    <div class="bento">
+      <div class="tile w2 reveal scene">
+        <div class="codescroll" aria-hidden="true"><div>
+          <p><span class="k">export</span> <span class="k">function</span> sendToDump(sel) {</p><p>&nbsp;&nbsp;<span class="c">// alıntı + kaynak</span></p><p>&nbsp;&nbsp;<span class="k">return</span> nitorel.dump(sel, <span class="s">"Kaynak"</span>)</p><p>}</p><p><span class="k">const</span> md = clip(page) <span class="c">// Defuddle, izole dünya</span></p><p>vault.write(<span class="s">`Surf/${defter}/${not}.md`</span>)</p><p><span class="c">// ağa hiçbir şey sızmaz</span></p><p>permissions.deny([<span class="s">"sensors"</span>, <span class="s">"idle"</span>])</p>
+          <p><span class="k">export</span> <span class="k">function</span> sendToDump(sel) {</p><p>&nbsp;&nbsp;<span class="c">// alıntı + kaynak</span></p><p>&nbsp;&nbsp;<span class="k">return</span> nitorel.dump(sel, <span class="s">"Kaynak"</span>)</p><p>}</p><p><span class="k">const</span> md = clip(page) <span class="c">// Defuddle, izole dünya</span></p><p>vault.write(<span class="s">`Surf/${defter}/${not}.md`</span>)</p><p><span class="c">// ağa hiçbir şey sızmaz</span></p><p>permissions.deny([<span class="s">"sensors"</span>, <span class="s">"idle"</span>])</p>
+        </div></div>
+        <h3>Açık kaynak</h3><p>ücretsiz · GitHub'da</p>
       </div>
-      <div class="feat" style="--tone:var(--amber)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6v14H4zM14 5h6v6h-6zM14 15h6v4h-6z"/></svg></div>
-        <h3>Kitaplık ve defterler</h3><p>Sayfa, link, video, dosya: hepsini kitaplığa at, defterlere ayır. Çoğu çevrimdışı da açılır.</p>
+      <div class="tile reveal scene" style="--d:1">
+        <div class="vis" aria-hidden="true"><div class="files"><i>.md</i><i>.md</i><i>.md</i></div></div>
+        <svg class="lock" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+        <h3>Yerel, açık format</h3><p>hesap şartı yok</p>
       </div>
-      <div class="feat" style="--tone:var(--violet)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></div>
-        <h3>Surflet'ler</h3><p>Nota küçük uygulamalar ürettir: hesaplayıcı, zaman çizelgesi, karşılaştırma tablosu. Notun içinde çalışır.</p>
+      <div class="tile reveal scene" style="--d:2">
+        <div class="vis" aria-hidden="true"><div class="tiling"><i style="--c:var(--sky)"></i><i style="--c:var(--violet)"></i><i style="--c:var(--amber)"></i></div></div>
+        <h3>Omarchy için</h3><p>Wayland · Hyprland</p>
       </div>
-      <div class="feat" style="--tone:var(--teal)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
-        <h3>Yerel ve açık format</h3><p>Kitaplık SFFS ile bilgisayarında, okunabilir dosyalar olarak durur. Hesap şartı yok, kilit yok.</p>
-      </div>
-      <div class="feat" style="--tone:var(--rose)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg></div>
-        <h3>Kendi modelin</h3><p>Kendi API anahtarını getir ya da yerel modelini bağla. Hangi yapay zekânın notunu okuduğuna sen karar ver.</p>
-      </div>
-      <div class="feat" style="--tone:var(--lime)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h3>Omarchy için ayarlı</h3><p>Wayland'de yerel çalışır, bildirimler mako'dan gelir, fcitx5 ile Türkçe giriş sorunsuz. Tek komutla kurulur.</p>
+      <div class="tile w4 reveal scene" style="--d:1">
+        <span class="https" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>https önce</span>
+        <div class="vis" aria-hidden="true"><div class="deny">
+          <span style="--i:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span style="--i:1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M5 5a10 10 0 000 14M19 5a10 10 0 010 14M8 8a5 5 0 000 8M16 8a5 5 0 010 8"/></svg></span>
+          <span style="--i:2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg></span>
+          <span style="--i:3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span>
+        </div></div>
+        <h3>Sessiz, güvenli varsayılanlar</h3><p>sensör ve uyandırma istekleri sessizce reddedilir</p>
       </div>
     </div>
   </section>
 
-  <!-- 04 Nitorel -->
-  <section id="nitorel" class="nit tinted" style="--tone:var(--violet);--gx:50%">
-    <div class="shell">
-      <span class="index reveal">04 · Nitorel entegrasyonu</span>
-      <h2 class="reveal" style="max-width:18ch">Surf okur. Nitorel hatırlar.</h2>
-      <p class="lead reveal" style="margin-top:20px">Surf, Nitorel ekosisteminin tarayıcısı oluyor. Bugün okuduğunu tek tuşla Dump ve Marks'a gönderiyor. Sıradaki adım: Surf'ün notları ve kitaplığı Nitorel hesabınla aynı kasada buluşsun.</p>
-
-      <div class="flow reveal">
-        <div class="node glass">
-          <img src="img/nitorel-surf.svg" alt="" />
-          <strong>Nitorel Surf</strong>
-          <span>sayfa · seçim · link · not</span>
-        </div>
-        <div class="pipes">
-          <div class="pipe" style="--tone:var(--amber)">Ctrl Shift D <i></i></div>
-          <div class="pipe" style="--tone:var(--sky)">Ctrl Shift M <i></i></div>
-          <div class="pipe" style="--tone:var(--violet)">yakında <i></i></div>
-        </div>
-        <div class="apps">
-          <div class="app"><span class="sw" style="--tone:var(--amber)"></span><div><b>Dump</b><small>alıntı + kaynak gelen kutusuna</small></div></div>
-          <div class="app"><span class="sw" style="--tone:var(--sky)"></span><div><b>Marks</b><small>sayfa ve linkler, tekrar eklenmez</small></div></div>
-          <div class="app"><span class="sw" style="--tone:var(--violet)"></span><div><b>nitorel.com/profil</b><small>hepsi tek masada</small></div></div>
-        </div>
-      </div>
-
-      <div class="cols">
-        <div class="panel reveal">
-          <h3>Bugün çalışan <span class="badge live">Canlı</span></h3>
-          <p>Surf token saklamaz. Normal Nitorel girişini kullanır; sonuç masaüstü bildirimi olarak gelir.</p>
-          <table>
-            <tr><td><span class="kbd">Ctrl Shift D</span></td><td>Seçimi Dump'a gönder<small>alıntı + "Kaynak: başlık · URL"</small></td></tr>
-            <tr><td><span class="kbd">Ctrl Shift M</span></td><td>Sayfayı Marks'a kaydet<small>URL + başlık, aynı URL ikinci kez eklenmez</small></td></tr>
-            <tr><td><span class="kbd">Sağ tık</span></td><td>Bağlantıyı Marks'a kaydet<small>link + link metni</small></td></tr>
-            <tr><td><span class="kbd">Ctrl Shift N</span></td><td>nitorel.com/profil'i aç<small>oturum yoksa buradan giriş yapılır</small></td></tr>
-          </table>
-        </div>
-        <div class="panel reveal">
-          <h3>Yolda <span class="badge soon">Planlanan</span></h3>
-          <p>Entegrasyonun sonraki adımları. Sıra ve kapsam değişebilir.</p>
-          <ul class="road">
-            <li style="--tone:var(--amber)"><div><b>Çevrimdışı kuyruk</b><span>Ağ yokken yakaladıkların kaybolmaz; bağlantı gelince aynı işlem kimliğiyle bir kez gönderilir.</span></div></li>
-            <li style="--tone:var(--sky)"><div><b>Marks'ta hedef seçimi</b><span>Gelen kutusu yerine doğrudan proje veya koleksiyona kaydet.</span></div></li>
-            <li style="--tone:var(--violet)"><div><b>Smart Note'tan Nitorel'e</b><span>Surf notunu Marks yazısı olarak aktar; <span class="mono">[[wikilink]]</span>'ler Nitorel'deki yazı ve listelere bağlansın.</span></div></li>
-            <li style="--tone:var(--teal)"><div><b>Kasa senkronu</b><span>Surf kitaplığı ve notları Markdown olarak Nitorel kasana yazılsın (Nitorel Pro senkronuyla).</span></div></li>
-            <li style="--tone:var(--rose)"><div><b>Nitorel uygulamalarında Surf</b><span>Surf, profil başlatıcısında ve Uygulamalar sayfasında yerini alsın.</span></div></li>
-          </ul>
-        </div>
-      </div>
-      <p class="note-line reveal">Surf ücretsiz ve açık kaynak kalır. Dump ve Marks'a gönderim ücretsiz Nitorel hesabıyla çalışır.</p>
-    </div>
-  </section>
-
-  <!-- 05 Kurulum -->
-  <section id="kurulum" class="shell">
+  <!-- INSTALL -->
+  <section id="kurulum" class="shell install" style="padding:60px 0 40px">
     <div class="two">
       <div class="reveal">
-        <span class="index">05 · Kurulum</span>
-        <h2>Tek satırda<br />Omarchy'de.</h2>
-        <p class="lead" style="margin-top:20px">Nitorel Release anahtarıyla imzalı paket, Nitorel masaüstü uygulamasıyla aynı Pacman deposundan gelir. Güncellemeler sistem güncellemesiyle iner. Sonra <span class="kbd">Super Space</span> → "Nitorel Surf".</p>
+        <span class="idx"><b>08</b> Kurulum</span>
+        <h2 class="big">Tek satır.<br /><em style="--tone:var(--lime)">Hazır.</em></h2>
         <div class="facts">
-          <div class="fact"><b>Linux</b><span>Arch + Hyprland</span></div>
-          <div class="fact"><b>İmzalı</b><span>packages.nitorel.com</span></div>
-          <div class="fact"><b>Yerel</b><span>veri bilgisayarında</span></div>
+          <span class="fact" style="--tone:var(--sky)"><i></i>Arch + Hyprland</span>
+          <span class="fact" style="--tone:var(--teal)"><i></i>imzalı paket</span>
+          <span class="fact" style="--tone:var(--amber)"><i></i>pacman ile güncellenir</span>
+          <span class="fact" style="--tone:var(--violet)"><i></i>Super Space → Nitorel Surf</span>
         </div>
       </div>
-      <div class="reveal">
+      <div class="reveal" style="--d:1">
+        <div class="term scene" aria-hidden="true">
+          <div class="term-bar"><i></i><i></i><i></i><span>~ zsh</span></div>
+          <div class="term-body" id="term"></div>
+        </div>
         <div class="glass code">
           <div class="cmd"><span class="c"># imzalı paket ile kur</span><code><span>curl -fsSL https://nitorel.com/linux/install.sh | sh -s nitorel-surf</span></code><button type="button" class="copy" aria-label="Kurulum komutunu kopyala" title="Kopyala"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div>
           <div class="cmd"><span class="c"># güncelle (omarchy update da olur)</span><code><span>sudo pacman -Syu</span></code><button type="button" class="copy" aria-label="Güncelleme komutunu kopyala" title="Kopyala"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div>
           <div class="cmd"><span class="c"># varsayılan tarayıcı yap</span><code><span>xdg-settings set default-web-browser nitorel-surf.desktop</span></code><button type="button" class="copy" aria-label="Varsayılan tarayıcı komutunu kopyala" title="Kopyala"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div>
           <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
         </div>
-        <p class="note-line">Diğer platformlar için kaynaktan derleme: CONTRIBUTING.md</p>
       </div>
     </div>
   </section>
 
-  <div class="shell final reveal">
-    <p class="index">Oku · Yakala · Bağla</p>
-    <h2>Sekmeleri kapat.<br /><em style="color:var(--sky)">Düşünmeye</em> başla.</h2>
-    <div class="ctas">
-      <a class="btn btn-cta" href="#kurulum">Surf'ü kur</a>
+  <!-- FINAL -->
+  <section class="shell final">
+    <div class="closing scene" id="closing" aria-hidden="true"></div>
+    <img class="mascot2 reveal" src="img/nitorel-surf.svg" alt="" />
+    <h2 class="big reveal">Sekmeleri kapat.<br /><em class="shimmer" style="animation:sh 7s linear infinite!important">Düşünmeye</em> başla.</h2>
+    <div class="ctas reveal" style="--d:1">
+      <a class="btn btn-cta" href="#kurulum">Surf'ü kur
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-ghost" href="https://nitorel.com/profil">Nitorel hesabı aç</a>
     </div>
-  </div>
+  </section>
 </main>
 
 <footer class="nf" id="nf" data-seen="false" style="--nf-brand:#8fd0f2;--nf-chars:11">
@@ -588,13 +1043,228 @@ td small{display:block;color:var(--faint);font:400 .74rem/1.4 var(--mono);margin
 <script>
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const rot = [...document.querySelectorAll("#rot > span")];
-  let w = 0;
+
+  // ---------- landing v2 ----------
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+  // Fixed-size canvases scale to their box.
+  const fits = [...document.querySelectorAll(".fit")];
+  const fitAll = () => fits.forEach((f) => {
+    const w = parseFloat(getComputedStyle(f).getPropertyValue("--w"));
+    f.style.setProperty("--s", f.clientWidth / w);
+  });
+  fitAll();
+  if (typeof ResizeObserver !== "undefined") { const ro = new ResizeObserver(fitAll); fits.forEach((f) => ro.observe(f)); }
+  else addEventListener("resize", fitAll);
+
+  // Scenes only animate while on screen.
+  const sio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("on", e.isIntersecting)), { rootMargin: "80px" });
+  document.querySelectorAll(".scene").forEach((el) => sio.observe(el));
+  const visible = (el) => el.classList.contains("on");
+
+  // Reveal on scroll.
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // Before → after ticker under the headline.
+  const swaps = [...document.querySelectorAll("#swap > span")];
+  let si = 0;
   if (!reduce) setInterval(() => {
-    rot[w].dataset.on = "false";
-    w = (w + 1) % rot.length;
-    rot[w].dataset.on = "true";
-  }, 2400);
+    swaps[si].dataset.on = "false"; si = (si + 1) % swaps.length; swaps[si].dataset.on = "true";
+  }, 2600);
+
+  // Old browser: a crowded tab strip.
+  const otabs = document.getElementById("otabs");
+  const tc = ["#d84f4f", "#4f8ad8", "#d8b64f", "#5bb06a", "#9a5bd8", "#d8894f", "#4fc4d8", "#888", "#d84fa6"];
+  for (let i = 0; i < 27; i++) {
+    const t = document.createElement("div");
+    t.className = "o-tab"; t.innerHTML = `<i style="--c:${tc[i % tc.length]}"></i>`;
+    otabs.append(t);
+  }
+  otabs.insertAdjacentHTML("beforeend", '<span class="o-cnt">47</span>');
+
+  // Hero compare: auto sweep from old to new, draggable.
+  const cmp = document.getElementById("cmp");
+  let x = reduce ? 58 : 0, userUntil = 0;
+  const setX = (v) => { x = clamp(v, 0, 100); cmp.style.setProperty("--x", x.toFixed(2)); };
+  setX(x);
+  const tween = (to, ms) => new Promise((res) => {
+    const from = x, t0 = performance.now();
+    const step = (t) => {
+      if (performance.now() < userUntil) return res();
+      const k = clamp((t - t0) / ms, 0, 1);
+      setX(from + (to - from) * (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2));
+      k < 1 ? requestAnimationFrame(step) : res();
+    };
+    requestAnimationFrame(step);
+  });
+  const drag = (e) => {
+    const r = cmp.getBoundingClientRect();
+    setX(((e.clientX - r.left) / r.width) * 100);
+    userUntil = performance.now() + 6000;
+  };
+  cmp.addEventListener("pointerdown", (e) => { cmp.setPointerCapture(e.pointerId); drag(e); cmp._d = true; });
+  cmp.addEventListener("pointermove", (e) => { if (cmp._d) drag(e); });
+  cmp.addEventListener("pointerup", () => { cmp._d = false; });
+  if (!reduce) (async () => {
+    await sleep(1900);
+    for (;;) {
+      if (performance.now() < userUntil || !visible(cmp)) { await sleep(400); continue; }
+      await tween(0, 700); await sleep(1700);
+      await tween(100, 1700); await sleep(7600);
+      await tween(46, 900); await sleep(2600);
+    }
+  })();
+
+  // Hero capture box: type, press a chip, fly into its card.
+  const ntext = document.getElementById("ntext");
+  const cards = { dump: document.getElementById("c-dump"), marks: document.getElementById("c-marks"), day: document.getElementById("c-day") };
+  const chips = Object.fromEntries([...document.querySelectorAll(".chip")].map((c) => [c.dataset.t, c]));
+  const demo = [
+    ["Pazartesi sunumu için 3 madde topla", "dump"],
+    ["zettelkasten.de/introduction · sonra oku", "marks"],
+    ["Bugün 40 sayfa okudum, atomik not fikri", "day"],
+  ];
+  const scaleOf = () => cmp.getBoundingClientRect().width / 1160;
+  if (reduce) ntext.textContent = demo[0][0];
+  else (async () => {
+    let d = 0;
+    for (;;) {
+      if (!visible(cmp)) { await sleep(500); continue; }
+      const [txt, target] = demo[d % demo.length]; d++;
+      for (let i = 1; i <= txt.length; i++) { ntext.textContent = txt.slice(0, i); await sleep(38 + Math.random() * 40); }
+      await sleep(450);
+      chips[target].classList.add("press"); await sleep(260); chips[target].classList.remove("press");
+      const s = scaleOf(), cr = cmp.getBoundingClientRect(), a = ntext.getBoundingClientRect(), b = cards[target].getBoundingClientRect();
+      const fly = document.createElement("div");
+      fly.className = "fly"; fly.textContent = txt;
+      fly.style.left = (a.left - cr.left) / s + "px"; fly.style.top = (a.top - cr.top) / s - 6 + "px";
+      cmp.querySelector(".new").append(fly);
+      ntext.textContent = "";
+      const dx = (b.left + b.width / 2 - a.left) / s - 80, dy = (b.top + b.height / 2 - a.top) / s;
+      await fly.animate([
+        { transform: "none", opacity: 1 },
+        { transform: `translate(${dx * .4}px,${dy * .2 - 40}px) rotate(-4deg)`, opacity: 1, offset: .45 },
+        { transform: `translate(${dx}px,${dy}px) scale(.35)`, opacity: 0 },
+      ], { duration: 820, easing: "cubic-bezier(.5,0,.3,1)" }).finished;
+      fly.remove();
+      const cnt = cards[target].querySelector(".cnt");
+      cnt.textContent = +cnt.textContent + 1;
+      cards[target].classList.remove("bump"); void cards[target].offsetWidth; cards[target].classList.add("bump");
+      await sleep(1100);
+    }
+  })();
+
+  // Hero agenda: tick tasks one by one.
+  const tasks = [...document.querySelectorAll(".n-side .task")];
+  if (!reduce) (async () => {
+    let i = 0;
+    for (;;) {
+      await sleep(2300);
+      if (!visible(cmp)) continue;
+      if (i < tasks.length - 1) { tasks[i].classList.add("done"); i++; }
+      else { tasks.forEach((t) => t.classList.remove("done")); i = 0; }
+    }
+  })();
+  else tasks[0].classList.add("done");
+
+  // Storm: 40 tabs pulled into one notebook by scroll.
+  const storm = document.getElementById("akis"), chipBox = document.getElementById("chips"), book = document.getElementById("book");
+  const labels = [["makale", "#e8a675"], ["video", "#e35b5b"], ["pdf", "#c0392b"], ["tweet", "#4f8ad8"], ["forum", "#d8894f"], ["haber", "#888"], ["tarif", "#5bb06a"], ["podcast", "#9a5bd8"], ["ders notu", "#4fc4d8"], ["rapor", "#c0392b"], ["harita", "#5bb06a"], ["repo", "#555"], ["wiki", "#bbb"], ["blog", "#e394ab"], ["e-posta", "#d84f4f"], ["takvim", "#4f8ad8"], ["slayt", "#d8b64f"], ["tablo", "#5bb06a"], ["sözlük", "#7f9fe6"], ["kitap", "#d4a467"]];
+  const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+  const sc = [];
+  for (let i = 0; i < 40; i++) {
+    const [l, c] = labels[i % labels.length];
+    const el = document.createElement("div");
+    el.className = "tchip";
+    el.innerHTML = `<i style="--c:${c}"></i>${l}<em>${["", " · 3", " (2)", " · yeni", ""][i % 5]}</em>`;
+    chipBox.append(el);
+    const ang = rnd() * Math.PI * 2, rad = .55 + rnd() * .55;
+    sc.push({ el, ang, rad, rot: (rnd() - .5) * 40, d: rnd() * .4, bob: rnd() * Math.PI * 2 });
+  }
+  let sp = 0;
+  const renderStorm = (t) => {
+    const W = innerWidth, H = innerHeight;
+    sc.forEach((c) => {
+      const e = ease(clamp((sp - c.d) / .55, 0, 1));
+      const bob = reduce ? 0 : Math.sin(t / 900 + c.bob) * 8 * (1 - e);
+      const x0 = Math.cos(c.ang) * c.rad * W * .5, y0 = Math.sin(c.ang) * c.rad * H * .42 + bob;
+      c.el.style.transform = `translate(calc(-50% + ${x0 * (1 - e)}px), calc(-50% + ${y0 * (1 - e)}px)) rotate(${c.rot * (1 - e)}deg) scale(${1 - .75 * e})`;
+      c.el.style.opacity = String(1 - clamp((e - .82) / .18, 0, 1));
+    });
+    const g = ease(clamp((sp - .35) / .55, 0, 1));
+    book.style.setProperty("--g", g.toFixed(3));
+    const left = Math.round(40 * (1 - clamp(sp / .9, 0, 1)));
+    document.getElementById("scount").textContent = left > 0 ? left : 1;
+    document.getElementById("sunit").textContent = left > 0 ? "sekme açık" : "defter, her şey içinde";
+    const done = sp > .55;
+    document.getElementById("sh1").dataset.on = String(!done);
+    document.getElementById("sh2").dataset.on = String(done);
+  };
+  const onStorm = () => {
+    const r = storm.getBoundingClientRect();
+    sp = clamp(-r.top / (r.height - innerHeight), 0, 1);
+  };
+  onStorm(); addEventListener("scroll", onStorm, { passive: true });
+  let stormOn = false;
+  new IntersectionObserver((es) => { stormOn = es[0].isIntersecting; }).observe(storm);
+  const loop = (t) => { if (stormOn) renderStorm(t); requestAnimationFrame(loop); };
+  renderStorm(0); requestAnimationFrame(loop);
+
+  // Library shelf follows the pointer.
+  const shelf = document.getElementById("shelf"), row = shelf.querySelector(".sD-row");
+  shelf.closest(".stagebox").addEventListener("pointermove", (e) => {
+    const r = shelf.getBoundingClientRect();
+    row.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 30 + "deg");
+    row.style.setProperty("--rx", -((e.clientY - r.top) / r.height - .5) * 16 + "deg");
+  });
+  shelf.closest(".stagebox").addEventListener("pointerleave", () => { row.style.setProperty("--ry", "0deg"); row.style.setProperty("--rx", "0deg"); });
+
+  // Install terminal: typed demo.
+  const term = document.getElementById("term"), termBox = term.closest(".term");
+  const CMD = "curl -fsSL https://nitorel.com/linux/install.sh | sh -s nitorel-surf";
+  const finalTerm = `<div><span class="p">❯</span> <span class="cmdl">${CMD}</span></div><div>:: packages.nitorel.com anahtarı doğrulandı</div><div>:: nitorel-surf indiriliyor <span class="bar2" style="--p:100%"><i></i></span></div><div class="ok">✓ imza geçerli · Nitorel Release</div><div class="ok">✓ nitorel-surf kuruldu</div><div>Super Space → <b style="color:var(--fg)">Nitorel Surf</b></div><div><span class="p">❯</span> <span class="caret"></span></div>`;
+  if (reduce) term.innerHTML = finalTerm;
+  else (async () => {
+    for (;;) {
+      if (!visible(termBox)) { await sleep(500); continue; }
+      term.innerHTML = '<div><span class="p">❯</span> <span class="cmdl" id="tcmd"></span><span class="caret"></span></div>';
+      const tcmd = document.getElementById("tcmd");
+      for (let i = 1; i <= CMD.length; i++) { tcmd.textContent = CMD.slice(0, i); await sleep(22); }
+      await sleep(400);
+      term.querySelector(".caret").remove();
+      const add = async (h, w) => { term.insertAdjacentHTML("beforeend", h); await sleep(w); };
+      await add("<div>:: packages.nitorel.com anahtarı doğrulandı</div>", 500);
+      await add('<div>:: nitorel-surf indiriliyor <span class="bar2"><i id="tbar"></i></span> <span id="tpc">0%</span></div>', 100);
+      for (let p = 0; p <= 100; p += 4) { document.getElementById("tbar").style.width = p + "%"; document.getElementById("tpc").textContent = p + "%"; await sleep(45); }
+      await add('<div class="ok">✓ imza geçerli · Nitorel Release</div>', 450);
+      await add('<div class="ok">✓ nitorel-surf kuruldu</div>', 450);
+      await add('<div>Super Space → <b style="color:var(--fg)">Nitorel Surf</b></div>', 300);
+      await add('<div><span class="p">❯</span> <span class="caret"></span></div>', 5200);
+    }
+  })();
+
+  // Final: tabs close one by one, the Surf tab stays.
+  const closing = document.getElementById("closing");
+  const cl = labels.slice(0, 11);
+  const build = () => {
+    closing.innerHTML = cl.map(([l, c]) => `<span><i style="--c:${c}"></i>${l}</span>`).join("") + '<span class="keep"><img src="img/nitorel-surf.svg" alt="" width="16" height="16" />Nitorel Surf</span>';
+  };
+  build();
+  if (!reduce) (async () => {
+    for (;;) {
+      await sleep(1600);
+      if (!visible(closing)) continue;
+      const items = [...closing.querySelectorAll("span:not(.keep)")];
+      for (const it of items) { it.classList.add("gone"); await sleep(170); }
+      await sleep(3600);
+      items.forEach((it) => it.classList.remove("gone"));
+    }
+  })();
 
   // Install commands: copy a block's commands (one per line) to the clipboard.
   const status = document.getElementById("copy-status");
@@ -652,28 +1322,6 @@ td small{display:block;color:var(--faint);font:400 .74rem/1.4 var(--mono);margin
   const nf = document.getElementById("nf");
   const nio = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { nf.dataset.seen = "true"; nio.disconnect(); } }, { rootMargin: "0px 0px -10% 0px" });
   nio.observe(nf);
-
-  const qs = ["Bu yazıyı videodaki yöntemle karşılaştır", "PDF'teki 3. bölümü özetle", "Bunu Marks projeme nasıl bağlarım?"];
-  const tw = document.getElementById("tw");
-  if (reduce) { tw.textContent = qs[0]; }
-  else {
-    let q = 0, i = 0, del = false;
-    const tick = () => {
-      const s = qs[q];
-      i += del ? -1 : 1;
-      tw.textContent = s.slice(0, i);
-      let t = del ? 28 : 55;
-      if (!del && i === s.length) { del = true; t = 1800; }
-      else if (del && i === 0) { del = false; q = (q + 1) % qs.length; t = 400; }
-      setTimeout(tick, t);
-    };
-    tick();
-  }
-
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { threshold: 0.12 });
-  document.querySelectorAll(".reveal:not(.in)").forEach((el) => io.observe(el));
 })();
 </script>
 </body>
