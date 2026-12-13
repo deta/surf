@@ -75,12 +75,12 @@
 <style lang="scss">
   .popover-content-wrapper {
     display: flex;
-    //background: light-dark(white, #0e1524);
-    //border: 1px solid light-dark(#eee, rgba(71, 85, 105, 0.3));
+    //background: light-dark(white, #1d1914);
+    //border: 1px solid light-dark(#f4efe5, rgba(94, 90, 83, 0.3));
     border-radius: 12px;
     overflow: hidden;
     height: calc(100vh - 32px);
-    // box-shadow: 0 2px 8px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
+    // box-shadow: 0 2px 8px light-dark(rgba(27, 23, 18, 0.1), rgba(27, 23, 18, 0.3));
   }
 
   .popover-root {

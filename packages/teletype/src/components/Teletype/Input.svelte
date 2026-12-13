@@ -54,7 +54,7 @@
     padding-right: 1rem;
     padding-top: 0.625rem;
     padding-bottom: 0.625rem;
-    outline: 2px solid #0000;
+    outline: 2px solid #1b171200;
     outline-offset: 2px;
     margin-bottom: 1rem;
   }

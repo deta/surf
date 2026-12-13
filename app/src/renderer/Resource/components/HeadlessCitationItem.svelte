@@ -41,13 +41,13 @@
     line-height: 0.8;
     padding: var(--t-1) var(--t-2);
     max-width: 100%;
-    background: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1));
+    background: light-dark(rgba(27, 23, 18, 0.06), rgba(255, 255, 255, 0.1));
     margin-right: var(--t-1);
     cursor: pointer;
     transition: all 0.2s ease;
 
     &:hover {
-      background: light-dark(rgba(72, 86, 166, 0.2), rgba(72, 86, 166, 0.3));
+      background: light-dark(rgba(73, 130, 165, 0.2), rgba(73, 130, 165, 0.3));
     }
   }
   .citation-content {
@@ -85,6 +85,6 @@
   }
 
   :global(.dark) .headless-citation:hover {
-    background: rgba(72, 86, 166, 0.3);
+    background: rgba(73, 130, 165, 0.3);
   }
 </style>

@@ -6,9 +6,9 @@
 >
   <defs>
     <radialGradient id="squircle-gradient" cx="50.04%" cy="7.33%" r="121.8%">
-      <stop offset="0%" stop-color="#60D0FF" stop-opacity="0.8" />
-      <stop offset="59.8%" stop-color="#00A8F2" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#0063FF" stop-opacity="0.8" />
+      <stop offset="0%" stop-color="#83bedc" stop-opacity="0.8" />
+      <stop offset="59.8%" stop-color="#4a83a7" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#4d8ab2" stop-opacity="0.8" />
     </radialGradient>
   </defs>
   <path

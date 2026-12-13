@@ -84,12 +84,12 @@
 
     outline: none;
     background: var(--bg);
-    color: light-dark(rgba(0, 0, 0, 0.7), rgba(255, 255, 255, 0.8));
+    color: light-dark(rgba(27, 23, 18, 0.7), rgba(255, 255, 255, 0.8));
     opacity: 0.8;
 
     &:hover:not(&:disabled),
     &.active {
-      --bg: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.1));
+      --bg: light-dark(rgba(27, 23, 18, 0.05), rgba(255, 255, 255, 0.1));
     }
 
     &:disabled {
@@ -107,15 +107,15 @@
         opacity: 1;
         --bg: linear-gradient(
           to top,
-          light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.18)),
-          light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.22))
+          light-dark(rgba(27, 23, 18, 0.1), rgba(255, 255, 255, 0.18)),
+          light-dark(rgba(27, 23, 18, 0.12), rgba(255, 255, 255, 0.22))
         );
       }
       &.active {
         --bg: linear-gradient(
           to top,
-          light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.18)),
-          light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.22))
+          light-dark(rgba(27, 23, 18, 0.1), rgba(255, 255, 255, 0.18)),
+          light-dark(rgba(27, 23, 18, 0.12), rgba(255, 255, 255, 0.22))
         );
       }
     }
@@ -185,14 +185,14 @@
   }
 
   :global(.tooltip-content) {
-    background: light-dark(rgba(0, 0, 0, 0.9), rgba(255, 255, 255, 0.9));
-    color: light-dark(rgba(255, 255, 255, 0.95), rgba(0, 0, 0, 0.95));
+    background: light-dark(rgba(27, 23, 18, 0.9), rgba(255, 255, 255, 0.9));
+    color: light-dark(rgba(255, 255, 255, 0.95), rgba(27, 23, 18, 0.95));
     padding: 0.375rem 0.625rem;
     border-radius: 6px;
     font-size: 12px;
     font-weight: 400;
     letter-spacing: 0.01em;
     z-index: 1000;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(27, 23, 18, 0.15);
   }
 </style>

@@ -110,23 +110,23 @@ ana tarayıcın yap.`
       <!--<svg class="logo" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
         d="M18.0001 0C27.9411 0 36 8.05888 36 18C36 27.9411 27.9411 36 18.0001 36C8.05888 36 0 27.9411 0 18C0 8.05888 8.05888 0 18.0001 0Z"
-        fill="#F73B95"
-        style="fill:#F73B95;fill:color(display-p3 0.9686 0.2314 0.5843);fill-opacity:1;"
+        fill="#c76a75"
+        style="fill:#c76a75;fill:rgb(178, 96, 105);fill-opacity:1;"
       ></path>
       <path
         d="M18.0441 3.51465C26.0917 3.51465 32.6155 10.0385 32.6155 18.0861C32.6155 26.1337 26.0917 32.6575 18.0441 32.6575C9.99655 32.6575 3.47266 26.1337 3.47266 18.0861C3.47266 10.0385 9.99655 3.51465 18.0441 3.51465Z"
-        fill="#BD399C"
-        style="fill:#BD399C;fill:color(display-p3 0.7412 0.2235 0.6118);fill-opacity:1;"
+        fill="#9f575e"
+        style="fill:#9f575e;fill:rgb(159, 87, 94);fill-opacity:1;"
       ></path>
       <path
         d="M18.0423 7.37207C23.9596 7.37207 28.7566 12.1689 28.7566 18.0864C28.7566 24.0038 23.9596 28.8006 18.0423 28.8006C12.125 28.8006 7.32812 24.0038 7.32812 18.0864C7.32812 12.1689 12.125 7.37207 18.0423 7.37207Z"
-        fill="#93388E"
-        style="fill:#93388E;fill:color(display-p3 0.5765 0.2196 0.5569);fill-opacity:1;"
+        fill="#82494d"
+        style="fill:#82494d;fill:rgb(133, 74, 79);fill-opacity:1;"
       ></path>
       <path
         d="M17.9576 10.6279C21.9812 10.6279 25.2432 13.8898 25.2432 17.9136C25.2432 21.9373 21.9812 25.1993 17.9576 25.1993C13.9339 25.1993 10.6719 21.9373 10.6719 17.9136C10.6719 13.8898 13.9339 10.6279 17.9576 10.6279Z"
-        fill="#6030A2"
-        style="fill:#6030A2;fill:color(display-p3 0.3765 0.1882 0.6353);fill-opacity:1;"
+        fill="#874b50"
+        style="fill:#874b50;fill:rgb(137, 76, 81);fill-opacity:1;"
       ></path>
     </svg>-->
       <!--<svg class="noti" viewBox="0 0 10 10">
@@ -248,9 +248,9 @@ ana tarayıcın yap.`
     @include utils.light-dark-custom(
       'background-fill-mix',
       rgba(255, 255, 255, 1),
-      rgba(0, 0, 0, 1),
+      rgba(27, 23, 18, 1),
       rgba(255, 255, 255, 1),
-      rgba(0, 0, 0, 1)
+      rgba(27, 23, 18, 1)
     );
 
     position: relative;
@@ -263,15 +263,15 @@ ana tarayıcın yap.`
     &.closed {
       @include utils.light-dark-custom(
         'background',
-        #fbf5ef,
-        #223,
+        #fcf7ee,
+        #2f2b26,
         color-mix(in srgb, var(--base-color), 75% var(--background-fill-mix)),
         color-mix(in srgb, var(--base-color), 55% var(--background-fill-mix))
       );
       @include utils.light-dark-custom(
         'stroke',
-        #ccc,
-        #557,
+        #d3cec5,
+        #6c6760,
         color-mix(in srgb, var(--base-color), 25% var(--background-fill-mix)),
         color-mix(in srgb, var(--base-color), 0% var(--background-fill-mix))
       );
@@ -280,7 +280,7 @@ ana tarayıcın yap.`
       height: 50px;
       border: 1.5px solid var(--stroke);
       border-radius: 6px;
-      box-shadow: 1px 2px 8px rgba(0, 0, 0, 0.2);
+      box-shadow: 1px 2px 8px rgba(27, 23, 18, 0.2);
       background: var(--background);
 
       .fold {
@@ -291,7 +291,7 @@ ana tarayıcın yap.`
           stroke: var(--stroke);
           stroke-width: 2.5px;
         }
-        filter: drop-shadow(1px 1px 3px rgb(0 0 0 / 0.1));
+        filter: drop-shadow(1px 1px 3px rgba(27, 23, 18, 0.1));
       }
       .noti {
         position: absolute;
@@ -318,15 +318,15 @@ ana tarayıcın yap.`
       @include utils.squircle($fill: var(--fill), $radius: var(--radius), $smooth: 0.33);
       @include utils.light-dark-custom(
         'fill',
-        #fbf5ef,
-        rgba(0, 0, 0, 1),
+        #fcf7ee,
+        rgba(27, 23, 18, 1),
         color-mix(in srgb, var(--base-color), 55% var(--background-fill-mix))
       );
       @include utils.light-dark-custom(
         'squircle-outline-color',
-        rgba(0, 0, 0, 0.08),
+        rgba(27, 23, 18, 0.08),
         rgba(255, 255, 255, 0.18),
-        color-mix(in srgb, var(--base-color), 40% rgba(190, 190, 190, 0.75))
+        color-mix(in srgb, var(--base-color), 40% rgba(197, 192, 184, 0.75))
       );
 
       --squircle-shadow: 0px 2px 2px -1px var(--black-05);
@@ -342,7 +342,7 @@ ana tarayıcın yap.`
       padding-top: calc(0.25em + 3px); // Manual extra padding as squircle has inset border
       padding-inline: 0.5em;
 
-      border-bottom: 1.5px solid rgba(0, 0, 0, 0.1);
+      border-bottom: 1.5px solid rgba(27, 23, 18, 0.1);
 
       span {
         align-self: center;
@@ -383,15 +383,15 @@ ana tarayıcın yap.`
             'fill',
             var(--black-09),
             var(--white-33),
-            color-mix(in srgb, var(--base-color), 40% rgba(190, 190, 190, 0.75)),
-            color-mix(in srgb, var(--base-color), 40% rgba(190, 190, 190, 0.75))
+            color-mix(in srgb, var(--base-color), 40% rgba(197, 192, 184, 0.75)),
+            color-mix(in srgb, var(--base-color), 40% rgba(197, 192, 184, 0.75))
           );
           opacity: 1;
         }
       }
     }
     .content {
-      //color: #444;
+      //color: #48443e;
       opacity: 0.85;
       margin-block: 0.5em;
       padding-inline: 1em;
@@ -431,8 +431,8 @@ ana tarayıcın yap.`
         @include utils.light-dark-custom('color', #fff, #fff, var(--base-color), var(--base-color));
         @include utils.light-dark-custom(
           'fill',
-          #54b1ef,
-          #54b1ef,
+          #65aedd,
+          #65aedd,
           var(--contrast-color),
           var(--contrast-color)
         );
@@ -440,17 +440,17 @@ ana tarayıcın yap.`
         &.muted {
           @include utils.light-dark-custom(
             'color',
-            rgba(0 0 0 / 55%),
+            rgba(27, 23, 18, 55%),
             #fff,
             var(--contrast-color),
             var(--contrast-color)
           );
           @include utils.light-dark-custom(
             'fill',
-            rgba(0 0 0 / 10%),
+            rgba(27, 23, 18, 10%),
             rgba(255 255 255 / 35%),
-            color-mix(in srgb, var(--base-color), 40% rgba(190, 190, 190, 0.75)),
-            color-mix(in srgb, var(--base-color), 40% rgba(190, 190, 190, 0.75))
+            color-mix(in srgb, var(--base-color), 40% rgba(197, 192, 184, 0.75)),
+            color-mix(in srgb, var(--base-color), 40% rgba(197, 192, 184, 0.75))
           );
         }
 
@@ -471,10 +471,10 @@ ana tarayıcın yap.`
         &:hover {
           @include utils.light-dark-custom(
             'fill',
-            #1c92d2,
-            #1c92d2,
-            color-mix(in srgb, var(--contrast-color), 15% #eee),
-            color-mix(in srgb, var(--contrast-color), 15% #222)
+            #4982a5,
+            #4982a5,
+            color-mix(in srgb, var(--contrast-color), 15% #f4efe5),
+            color-mix(in srgb, var(--contrast-color), 15% #26221d)
           );
 
           @include utils.light-dark-custom(
@@ -488,17 +488,17 @@ ana tarayıcın yap.`
           &.muted {
             @include utils.light-dark-custom(
               'color',
-              rgba(0 0 0 / 55%),
+              rgba(27, 23, 18, 55%),
               #fff,
               var(--contrast-color),
               var(--contrast-color)
             );
             @include utils.light-dark-custom(
               'fill',
-              rgba(0 0 0 / 15%),
+              rgba(27, 23, 18, 15%),
               rgba(255 255 255 / 45%),
-              color-mix(in srgb, var(--base-color), 50% rgba(190, 190, 190, 0.75)),
-              color-mix(in srgb, var(--base-color), 60% rgba(190, 190, 190, 0.75))
+              color-mix(in srgb, var(--base-color), 50% rgba(197, 192, 184, 0.75)),
+              color-mix(in srgb, var(--base-color), 60% rgba(197, 192, 184, 0.75))
             );
           }
         }

@@ -74,7 +74,7 @@
 
     {#if value !== undefined}
       <Switch
-        color="#ff4eed"
+        color="#d07d85"
         bind:checked={localValue}
         on:update={(e) => handleValueChange(e.detail)}
       />
@@ -109,14 +109,14 @@
         h2 {
           font-size: 1.2rem;
           font-weight: 500;
-          color: light-dark(var(--color-text), var(--on-surface-dark, #c3c9d8));
+          color: light-dark(var(--color-text), var(--on-surface-dark, #d5d0c7));
         }
       }
 
       p {
         font-size: 1.1rem;
         opacity: 0.6;
-        color: light-dark(var(--color-text-muted), var(--text-subtle-dark, #94a3b8));
+        color: light-dark(var(--color-text-muted), var(--text-subtle-dark, #ada8a0));
       }
     }
   }

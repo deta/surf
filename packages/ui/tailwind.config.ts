@@ -27,6 +27,8 @@ const config: Config = {
       }
     },
     extend: {
+      // Nitorel palette for every Tailwind colour scale except red (see nitorel-colors.cjs).
+      colors: require('./nitorel-colors.cjs'),
       fontFamily: {
         gambarino: ['Gambarino-Display', 'serif'],
         sn: ['SN Pro', 'sans-serif']

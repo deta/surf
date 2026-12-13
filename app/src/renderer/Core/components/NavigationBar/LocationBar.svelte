@@ -438,7 +438,7 @@
       mix-blend-mode: lighten;
 
       :global(svg.riso) {
-        --riso-m: rgb(160 110 255) !important;
+        --riso-m: rgb(214, 151, 157) !important;
       }
     }
 
@@ -449,7 +449,7 @@
       -webkit-font-smoothing: antialiased;
       mask-image: linear-gradient(
         to right,
-        transparent calc(var(--progress) + 0.05rem) #000 var(--progress)
+        transparent calc(var(--progress) + 0.05rem) #1b1712 var(--progress)
       );
       white-space: nowrap;
     }
@@ -483,7 +483,7 @@
       font-family: 'Inter', sans-serif;
       mask-image: linear-gradient(
         to right,
-        light-dark(#000, #fff) var(--progress),
+        light-dark(#1b1712, #fff) var(--progress),
         transparent calc(var(--progress) + 0.05rem)
       );
     }
@@ -491,7 +491,7 @@
     &.done {
       span {
         opacity: 0.75;
-        color: light-dark(var(--on-surface, #374151), var(--on-surface-dark, #c3c9d8));
+        color: light-dark(var(--on-surface, #48443e), var(--on-surface-dark, #d5d0c7));
       }
       :global(svg.riso) {
         opacity: 0;

@@ -355,19 +355,19 @@
     gap: 1rem;
     padding: 1.25rem;
     border-radius: 1rem;
-    color: #2f2f2f;
+    color: #34302a;
     cursor: default;
 
     border: 3px solid transparent;
     background: #ffffff;
     box-shadow:
-      0px 0px 1px 0px rgba(0, 0, 0, 0.09),
-      0px 1px 1px 0px rgba(0, 0, 0, 0.07),
-      0px 2px 4px 0px rgba(0, 0, 0, 0.02);
+      0px 0px 1px 0px rgba(27, 23, 18, 0.09),
+      0px 1px 1px 0px rgba(27, 23, 18, 0.07),
+      0px 2px 4px 0px rgba(27, 23, 18, 0.02);
     box-shadow:
-      0px 0px 1px 0px color(display-p3 0 0 0 / 0.09),
-      0px 1px 1px 0px color(display-p3 0 0 0 / 0.07),
-      0px 2px 4px 0px color(display-p3 0 0 0 / 0.02);
+      0px 0px 1px 0px rgba(27, 23, 18, 0.09),
+      0px 1px 1px 0px rgba(27, 23, 18, 0.07),
+      0px 2px 4px 0px rgba(27, 23, 18, 0.02);
     transition:
       background-color 0.2s ease-in-out,
       border 0.1s ease-in-out,
@@ -375,8 +375,8 @@
 
     &.selected {
       background-color: white;
-      border: 3px solid #4856a6;
-      color: #000000;
+      border: 3px solid #4982a5;
+      color: #1b1712;
 
       &:hover {
         outline: 3px solid rgba(255, 255, 255, 0.3) !important;
@@ -393,8 +393,8 @@
     }
 
     :global(.dark) & {
-      color: #e5e5e5;
-      background-color: #2a2a2a;
+      color: #ebe6dd;
+      background-color: #2f2b26;
     }
 
     &:hover {
@@ -402,8 +402,8 @@
       outline: 3px solid rgba(255, 255, 255, 0.4);
 
       :global(.dark) & {
-        color: #e5e5e5;
-        background-color: #3a3a3a;
+        color: #ebe6dd;
+        background-color: #3f3b35;
       }
     }
   }
@@ -415,14 +415,14 @@
     padding: 1.5rem;
     border: 2px solid transparent;
     border-radius: 1rem;
-    background-color: #eff5ff;
-    color: #2f2f2f;
+    background-color: #fcf9f2;
+    color: #34302a;
     cursor: default;
 
     &.selected {
-      background-color: #e9eeff;
-      border: 2px solid #4856a6;
-      color: #000000;
+      background-color: #fbf6ed;
+      border: 2px solid #4982a5;
+      color: #1b1712;
     }
 
     .browser-name {
@@ -431,16 +431,16 @@
     }
 
     :global(.dark) & {
-      color: #e5e5e5;
-      background-color: #2a2a2a;
+      color: #ebe6dd;
+      background-color: #2f2b26;
     }
 
     &:hover {
-      background-color: #edf2ff;
+      background-color: #fcf8f0;
 
       :global(.dark) & {
-        color: #e5e5e5;
-        background-color: #3a3a3a;
+        color: #ebe6dd;
+        background-color: #3f3b35;
       }
     }
   }

@@ -80,7 +80,7 @@
           type="text"
           bind:value={wantedPageNumber}
           class="block w-12 text-right rounded-sm focus:shadow focus:ring-0 outline-none text-xs p-1 px-1.5 placeholder:italic"
-          style="color: light-dark(rgba(0,0,0,0.5), rgba(255,255,255,0.6)); background: light-dark(#ffffff, #1e293b); border: 1px solid light-dark(rgba(203, 213, 225, 1), rgba(71, 85, 105, 0.4)); border-radius: 8px;"
+          style="color: light-dark(rgba(27, 23, 18, 0.5), rgba(255,255,255,0.6)); background: light-dark(#ffffff, #312d28); border: 1px solid light-dark(rgba(222, 217, 208, 1), rgba(94, 90, 83, 0.4)); border-radius: 8px;"
           on:focus={(e) => {
             e.currentTarget.select()
           }}
@@ -112,7 +112,7 @@
         />
       </form>
 
-      <span style="color: light-dark(rgba(0,0,0,0.5), rgba(255,255,255,0.6));">
+      <span style="color: light-dark(rgba(27, 23, 18, 0.5), rgba(255,255,255,0.6));">
         of {$pdfSlickStore?.numPages ?? ''}</span
       >
     </div>
@@ -150,8 +150,8 @@
 
 <style>
   .toolbar-wrapper {
-    background: light-dark(#ffffff, #0d1422);
-    border-bottom: 1px solid light-dark(rgba(0, 0, 0, 0.15), rgba(71, 85, 105, 0.4));
-    color: light-dark(rgba(0, 0, 0, 0.9), rgba(255, 255, 255, 0.9));
+    background: light-dark(#ffffff, #1d1914);
+    border-bottom: 1px solid light-dark(rgba(27, 23, 18, 0.15), rgba(94, 90, 83, 0.4));
+    color: light-dark(rgba(27, 23, 18, 0.9), rgba(255, 255, 255, 0.9));
   }
 </style>

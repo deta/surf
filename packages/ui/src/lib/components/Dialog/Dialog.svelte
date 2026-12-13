@@ -169,16 +169,16 @@ again, as always and this doesnt actually happen. -->
     translate: 0 20px !important;
 
     &::backdrop {
-      background: rgba(0, 0, 0, 0);
+      background: rgba(27, 23, 18, 0);
     }
   }
   dialog {
     font-size: 0.9rem;
 
-    --dialog-background: light-dark(#ffffff, #0d1422);
-    --dialog-border: light-dark(rgba(72, 86, 103, 0.15), rgba(71, 85, 105, 0.4));
-    --dialog-shadow-primary: light-dark(rgba(50, 50, 93, 0.1), rgba(7, 11, 20, 0.35));
-    --dialog-shadow-secondary: light-dark(rgba(0, 0, 0, 0.1), rgba(7, 11, 20, 0.55));
+    --dialog-background: light-dark(#ffffff, #1d1914);
+    --dialog-border: light-dark(rgba(92, 88, 81, 0.15), rgba(94, 90, 83, 0.4));
+    --dialog-shadow-primary: light-dark(rgba(76, 72, 66, 0.1), rgba(27, 23, 18, 0.35));
+    --dialog-shadow-secondary: light-dark(rgba(27, 23, 18, 0.1), rgba(27, 23, 18, 0.55));
 
     width: 32ch;
     margin: auto auto;
@@ -205,7 +205,7 @@ again, as always and this doesnt actually happen. -->
     gap: 1.25ch;
 
     &::backdrop {
-      background: light-dark(rgba(80, 80, 80, 0.5), var(--overlay-modal-dark, rgba(7, 11, 20, 0.7)));
+      background: light-dark(rgba(85, 81, 75, 0.5), var(--overlay-modal-dark, rgba(27, 23, 18, 0.7)));
       transition:
         background 415ms,
         ease-out;
@@ -217,7 +217,7 @@ again, as always and this doesnt actually happen. -->
       margin-top: 0.25em;
       padding-block: 0.75em;
 
-      color: light-dark(rgba(0, 0, 0, 0.75), rgba(255, 255, 255, 0.75));
+      color: light-dark(rgba(27, 23, 18, 0.75), rgba(255, 255, 255, 0.75));
     }
     .details {
       display: flex;
@@ -233,13 +233,13 @@ again, as always and this doesnt actually happen. -->
         letter-spacing: 0.03px;
         text-align: center;
         text-wrap: pretty;
-        color: light-dark(rgba(0, 0, 0, 0.9), rgba(255, 255, 255, 0.9));
+        color: light-dark(rgba(27, 23, 18, 0.9), rgba(255, 255, 255, 0.9));
       }
       > p {
         font-size: 0.9em;
         text-align: center;
         text-wrap: pretty;
-        color: light-dark(rgba(0, 0, 0, 0.75), rgba(255, 255, 255, 0.75));
+        color: light-dark(rgba(27, 23, 18, 0.75), rgba(255, 255, 255, 0.75));
         max-width: 30ch;
         margin: 0 auto;
       }
@@ -252,13 +252,13 @@ again, as always and this doesnt actually happen. -->
       margin-top: 0.75em;
 
       button {
-        --background: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.1));
+        --background: light-dark(rgba(27, 23, 18, 0.05), rgba(255, 255, 255, 0.1));
         flex: 1;
         background: var(--background);
         border: 1px solid transparent;
         border-radius: calc(1rem - 0.5rem); // 1em;
         -electron-corner-smoothing: 100%;
-        color: light-dark(rgba(0, 0, 0, 0.85), rgba(255, 255, 255, 0.9));
+        color: light-dark(rgba(27, 23, 18, 0.85), rgba(255, 255, 255, 0.9));
 
         min-height: 3.5ch;
         font-weight: 500;
@@ -266,7 +266,7 @@ again, as always and this doesnt actually happen. -->
         font-size: 0.9em;
 
         /*&:focus-visible {
-          outline: 1.5px solid #2497e9;
+          outline: 1.5px solid #5092bc;
           outline-offset: 2px;
         }*/
         &:focus-visible {
@@ -284,15 +284,15 @@ again, as always and this doesnt actually happen. -->
       }
 
       .submit {
-        --background: light-dark(#2497e9, var(--accent-dark, #8ea2ff));
-        color: light-dark(#ffffff, var(--on-app-background-dark, #e9ecf3));
+        --background: light-dark(#5092bc, var(--accent-dark, #9cd5f1));
+        color: light-dark(#ffffff, var(--on-app-background-dark, #f4efe5));
       }
       .danger {
         --background: light-dark(#ff4d4f, var(--danger-dark, #f87171));
-        color: light-dark(#ffffff, var(--on-app-background-dark, #e9ecf3));
+        color: light-dark(#ffffff, var(--on-app-background-dark, #f4efe5));
       }
       .muted {
-        color: light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.6));
+        color: light-dark(rgba(27, 23, 18, 0.6), rgba(255, 255, 255, 0.6));
       }
     }
   }

@@ -197,8 +197,8 @@
       background: light-dark(
         radial-gradient(
           290.88% 100% at 50% 0%,
-          rgba(251, 250, 246, 0.96) 0%,
-          rgba(251, 250, 246, 0.93) 100%
+          rgba(253, 250, 244, 0.96) 0%,
+          rgba(253, 250, 244, 0.93) 100%
         ),
         radial-gradient(
           290.88% 100% at 50% 0%,
@@ -207,16 +207,16 @@
         )
       );
       box-shadow: light-dark(
-        0 -0.5px 1px 0 rgba(72, 86, 166, 0.15) inset,
+        0 -0.5px 1px 0 rgba(73, 130, 165, 0.15) inset,
         0 1px 1px 0 #fff inset,
-        0 12px 5px 0 #3e4750,
-        0 7px 4px 0 rgba(62, 71, 80, 0.01),
-        0 3px 3px 0 rgba(62, 71, 80, 0.01),
-        0 1px 2px 0 rgba(62, 71, 80, 0.01),
-        0 1px 1px 0 #000,
-        0 1px 1px 0 rgba(0, 0, 0, 0.01),
-        0 1px 1px 0 rgba(0, 0, 0, 0.02),
-        0 0 1px 0 rgba(0, 0, 0, 0.04)
+        0 12px 5px 0 #4c4842,
+        0 7px 4px 0 rgba(76, 72, 66, 0.01),
+        0 3px 3px 0 rgba(76, 72, 66, 0.01),
+        0 1px 2px 0 rgba(76, 72, 66, 0.01),
+        0 1px 1px 0 #1b1712,
+        0 1px 1px 0 rgba(27, 23, 18, 0.01),
+        0 1px 1px 0 rgba(27, 23, 18, 0.02),
+        0 0 1px 0 rgba(27, 23, 18, 0.04)
       ,
         0 8px 18px var(--shadow-soft-dark));
       .tab-title {
@@ -311,8 +311,8 @@
       background: light-dark(
         radial-gradient(
           290.88% 100% at 50% 0%,
-          rgba(251, 250, 246, 0.77) 0%,
-          rgba(251, 250, 246, 0.74) 100%
+          rgba(253, 250, 244, 0.77) 0%,
+          rgba(253, 250, 244, 0.74) 100%
         ),
         radial-gradient(
           290.88% 100% at 50% 0%,
@@ -321,28 +321,28 @@
         )
       );
       box-shadow: light-dark(
-        0 -0.5px 1px 0 rgba(72, 86, 166, 0.15) inset,
+        0 -0.5px 1px 0 rgba(73, 130, 165, 0.15) inset,
         0 1px 1px 0 #fff inset,
-        0 12px 5px 0 #3e4750,
-        0 7px 4px 0 rgba(62, 71, 80, 0.01),
-        0 3px 3px 0 rgba(62, 71, 80, 0.01),
-        0 1px 2px 0 rgba(62, 71, 80, 0.01),
-        0 1px 1px 0 #000,
-        0 1px 1px 0 rgba(0, 0, 0, 0.01),
-        0 1px 1px 0 rgba(0, 0, 0, 0.02),
-        0 0 1px 0 rgba(0, 0, 0, 0.04)
+        0 12px 5px 0 #4c4842,
+        0 7px 4px 0 rgba(76, 72, 66, 0.01),
+        0 3px 3px 0 rgba(76, 72, 66, 0.01),
+        0 1px 2px 0 rgba(76, 72, 66, 0.01),
+        0 1px 1px 0 #1b1712,
+        0 1px 1px 0 rgba(27, 23, 18, 0.01),
+        0 1px 1px 0 rgba(27, 23, 18, 0.02),
+        0 0 1px 0 rgba(27, 23, 18, 0.04)
       ,
         0 6px 14px var(--shadow-soft-dark));
       transition: none;
     }
-        0 12px 5px 0 color(display-p3 0.251 0.2784 0.3098 / 0),
-        0 7px 4px 0 color(display-p3 0.251 0.2784 0.3098 / 0.01),
-        0 3px 3px 0 color(display-p3 0.251 0.2784 0.3098 / 0.01),
-        0 1px 2px 0 color(display-p3 0.251 0.2784 0.3098 / 0.01),
-        0 1px 1px 0 color(display-p3 0 0 0 / 0),
-        0 1px 1px 0 color(display-p3 0 0 0 / 0.01),
-        0 1px 1px 0 color(display-p3 0 0 0 / 0.02),
-        0 0 1px 0 color(display-p3 0 0 0 / 0.04);
+        0 12px 5px 0 rgba(76, 72, 66, 0),
+        0 7px 4px 0 rgba(76, 72, 66, 0.01),
+        0 3px 3px 0 rgba(76, 72, 66, 0.01),
+        0 1px 2px 0 rgba(76, 72, 66, 0.01),
+        0 1px 1px 0 rgba(27, 23, 18, 0),
+        0 1px 1px 0 rgba(27, 23, 18, 0.01),
+        0 1px 1px 0 rgba(27, 23, 18, 0.02),
+        0 0 1px 0 rgba(27, 23, 18, 0.04);
       transition: none;
     }
 

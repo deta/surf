@@ -156,19 +156,19 @@
     --tree-node-border-radius: var(--tree-row-border-radius, 0.75rem);
     --tree-node-font-size: var(--tree-font-size, 0.875rem);
     --tree-node-line-height: var(--tree-line-height, 1.25rem);
-    --tree-node-hover-bg: var(--tree-hover-bg, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)));
-    --tree-node-selected-bg: var(--tree-selected-bg, light-dark(rgba(72, 86, 166, 0.1), rgba(72, 86, 166, 0.2)));
-    --tree-node-selected-border: var(--tree-selected-border, light-dark(rgba(72, 86, 166, 0.3), rgba(72, 86, 166, 0.4)));
+    --tree-node-hover-bg: var(--tree-hover-bg, light-dark(rgba(27, 23, 18, 0.05), rgba(255, 255, 255, 0.05)));
+    --tree-node-selected-bg: var(--tree-selected-bg, light-dark(rgba(73, 130, 165, 0.1), rgba(73, 130, 165, 0.2)));
+    --tree-node-selected-border: var(--tree-selected-border, light-dark(rgba(73, 130, 165, 0.3), rgba(73, 130, 165, 0.4)));
 
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
     font-family: inherit;
-    color: light-dark(rgba(0, 0, 0, 0.85), rgba(255, 255, 255, 0.85));
+    color: light-dark(rgba(27, 23, 18, 0.85), rgba(255, 255, 255, 0.85));
     outline: none;
 
     &:focus-within {
-      outline: 2px solid light-dark(rgba(72, 86, 166, 0.5), rgba(142, 162, 255, 0.6));
+      outline: 2px solid light-dark(rgba(73, 130, 165, 0.5), rgba(156, 213, 241, 0.6));
       outline-offset: 2px;
       border-radius: var(--tree-node-border-radius);
     }
@@ -179,7 +179,7 @@
     align-items: center;
     justify-content: center;
     padding: 2rem;
-    color: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.5));
+    color: light-dark(rgba(27, 23, 18, 0.5), rgba(255, 255, 255, 0.5));
     font-style: italic;
   }
 
@@ -201,9 +201,9 @@
   // High contrast mode support
   @media (prefers-contrast: high) {
     .tree {
-      --tree-node-hover-bg: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
-      --tree-node-selected-bg: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2));
-      --tree-node-selected-border: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.5));
+      --tree-node-hover-bg: light-dark(rgba(27, 23, 18, 0.1), rgba(255, 255, 255, 0.1));
+      --tree-node-selected-bg: light-dark(rgba(27, 23, 18, 0.2), rgba(255, 255, 255, 0.2));
+      --tree-node-selected-border: light-dark(rgba(27, 23, 18, 0.5), rgba(255, 255, 255, 0.5));
     }
   }
 </style>

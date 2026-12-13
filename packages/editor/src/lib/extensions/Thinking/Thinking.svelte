@@ -43,7 +43,7 @@
 
   .content-wrapper {
     border-radius: 10px;
-    border: 1px dashed #ccc;
+    border: 1px dashed #d3cec5;
     max-height: 0;
     opacity: 0;
     transition: all 0.2s ease-in-out;

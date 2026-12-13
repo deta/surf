@@ -268,7 +268,7 @@
     outline: none;
 
     &:focus-visible {
-      outline: 2px solid light-dark(#0ea5e9, #38bdf8);
+      outline: 2px solid light-dark(#4b86ac, #59a6d8);
       outline-offset: 2px;
     }
 
@@ -280,10 +280,10 @@
   :global(.dropdown-content) {
     width: 26ch;
     border-radius: 12px;
-    border: 1px solid light-dark(#e5e7eb, #374151);
-    background: light-dark(#ffffff, #1f2937);
-    box-shadow: 0 20px 25px -5px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5)),
-      0 10px 10px -5px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.3));
+    border: 1px solid light-dark(#f0ebe1, #48443e);
+    background: light-dark(#ffffff, #2f2b26);
+    box-shadow: 0 20px 25px -5px light-dark(rgba(27, 23, 18, 0.1), rgba(27, 23, 18, 0.5)),
+      0 10px 10px -5px light-dark(rgba(27, 23, 18, 0.04), rgba(27, 23, 18, 0.3));
     outline: none;
     z-index: 1000;
   }
@@ -304,7 +304,7 @@
     position: relative;
 
     &.bottom-shadow {
-      box-shadow: 0 -2px 10px light-dark(rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.15));
+      box-shadow: 0 -2px 10px light-dark(rgba(27, 23, 18, 0.25), rgba(255, 255, 255, 0.15));
     }
   }
 
@@ -313,20 +313,20 @@
     padding: 0.25rem 0.5rem;
     font-size: 0.95rem;
     font-weight: 450;
-    color: light-dark(#1f2937, #f3f4f6);
-    background: light-dark(#f3f4f6, rgba(55, 65, 81, 0.8));
-    border: 1px solid light-dark(#e5e7eb, #4b5563);
+    color: light-dark(#2f2b26, #fbf7ee);
+    background: light-dark(#fbf7ee, rgba(72, 68, 62, 0.8));
+    border: 1px solid light-dark(#f0ebe1, #5c5851);
     border-radius: 8px;
     outline: none;
     transition: all 0.2s;
 
     &:focus {
-      outline: 1px solid light-dark(#0369a1, #0ea5e9);
-      border-color: light-dark(#0369a1, #0ea5e9);
+      outline: 1px solid light-dark(#57534d, #4b86ac);
+      border-color: light-dark(#57534d, #4b86ac);
     }
 
     &::placeholder {
-      color: light-dark(#9ca3af, #6b7280);
+      color: light-dark(#ada8a0, #7b7770);
     }
   }
 
@@ -348,7 +348,7 @@
   }
 
   :global(.separator) {
-    background: light-dark(#f3f4f6, #374151);
+    background: light-dark(#fbf7ee, #48443e);
     height: 1px;
     margin: 0.25rem 0;
   }
@@ -362,7 +362,7 @@
     padding: 0.25rem 0.5rem;
     font-size: 1rem;
     font-weight: 500;
-    color: light-dark(#1f2937, #f3f4f6);
+    color: light-dark(#2f2b26, #fbf7ee);
     outline: none !important;
     cursor: pointer;
     transition: all 0.15s;
@@ -371,7 +371,7 @@
 
     &:hover,
     &[data-highlighted] {
-      background: light-dark(#e5e7eb, #374151) !important;
+      background: light-dark(#f0ebe1, #48443e) !important;
     }
 
     &.disabled {
@@ -384,7 +384,7 @@
     }
 
     &.selected {
-      color: light-dark(#0284c7, #38bdf8);
+      color: light-dark(#406d89, #59a6d8);
     }
 
     &.danger {
@@ -397,17 +397,17 @@
     align-items: center;
     justify-content: center;
     height: 5rem;
-    color: light-dark(#9ca3af, #6b7280);
+    color: light-dark(#ada8a0, #7b7770);
     font-size: 0.95rem;
   }
 
   .footer-wrapper {
     flex-shrink: 0;
-    border-top: 1px solid light-dark(#e5e7eb, #4b5563);
+    border-top: 1px solid light-dark(#f0ebe1, #5c5851);
     padding: 0.125rem;
 
     &.top-shadow {
-      box-shadow: 0 2px 10px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.15));
+      box-shadow: 0 2px 10px light-dark(rgba(27, 23, 18, 0.1), rgba(255, 255, 255, 0.15));
     }
   }
 </style>

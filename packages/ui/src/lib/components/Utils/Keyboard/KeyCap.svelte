@@ -78,7 +78,7 @@
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   }
   .key-cap {
-    --fill: light-dark(#f3f4f6, #374151);
+    --fill: light-dark(#fbf7ee, #48443e);
     --radius: 7px;
     background: var(--fill);
     border-radius: var(--radius);
@@ -89,7 +89,7 @@
     height: 100%;
     font-weight: 500;
     position: relative;
-    color: light-dark(#1f2937, #e5e7eb);
+    color: light-dark(#2f2b26, #f0ebe1);
   }
   /* Size variants */
   .key-wrapper.tiny {
@@ -122,11 +122,11 @@
   }
   /* State variants */
   .key-wrapper:not(.active):not(.success) {
-    --key-shadow: light-dark(#e1e0f0, rgba(7, 11, 20, 0.5));
+    --key-shadow: light-dark(#e2eded, rgba(27, 23, 18, 0.5));
     filter: drop-shadow(0 1.5px 0px var(--key-shadow));
     .key-cap {
-      color: light-dark(#1f2937, #e5e7eb);
-      --fill: light-dark(#f3f4f6, #374151);
+      color: light-dark(#2f2b26, #f0ebe1);
+      --fill: light-dark(#fbf7ee, #48443e);
     }
     
     &.custom-color {
@@ -139,10 +139,10 @@
   }
   /* Active state */
   .key-wrapper.active:not(.success) {
-    --key-pressed: light-dark(#e9f3fe, #2563eb);
+    --key-pressed: light-dark(#fbf6ec, #5193be);
     transform: translateY(1.5px);
     .key-cap {
-      color: light-dark(#1f2937, #e5e7eb);
+      color: light-dark(#2f2b26, #f0ebe1);
       --fill: var(--key-pressed);
     }
     
@@ -157,8 +157,8 @@
   .key-wrapper.success {
     transform: translateY(1.5px);
     .key-cap {
-      color: light-dark(#ffffff, #e5fdf3);
-      --fill: light-dark(#19da89, #059669);
+      color: light-dark(#ffffff, #f9f4ea);
+      --fill: light-dark(#4a84aa, #534f48);
     }
   }
   /* Modifier keys */

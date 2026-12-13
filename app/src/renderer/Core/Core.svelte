@@ -440,35 +440,35 @@
   }
 
   :global(:root) {
-    --text: #55575c;
-    --text-p3: rgb(85, 87, 92);
-    --text-light: #666666;
+    --text: #5e5a53;
+    --text-p3: rgb(94, 90, 83);
+    --text-light: #6c6760;
     --background-dark: radial-gradient(
       143.56% 143.56% at 50% -43.39%,
-      #f4f1ea 0%,
-      #f4f1ea 50%,
-      #e9e5db 100%
+      #f7f2e8 0%,
+      #f7f2e8 50%,
+      #e9e4db 100%
     );
     --background-dark-p3: radial-gradient(
       143.56% 143.56% at 50% -43.39%,
-      rgb(244, 241, 234) 0%,
-      rgb(244, 241, 234) 50%,
-      rgb(233, 229, 219) 100%
+      rgb(247, 242, 232) 0%,
+      rgb(247, 242, 232) 50%,
+      rgb(233, 228, 219) 100%
     );
     --background-accent: #ffffff;
     --background-accent-p3: color(display-p3 1 1 1);
-    --border-color: #e0e0e088;
-    --outline-color: #e0e0e080;
-    --primary: #4856a6;
-    --primary-dark: #a48e8e;
-    --green: #0ec463;
+    --border-color: #e7e2d888;
+    --outline-color: #e7e2d880;
+    --primary: #4982a5;
+    --primary-dark: #9f9b93;
+    --green: #42728f;
     --red: #f24441;
-    --orange: #fa870c;
+    --orange: #c7843e;
     --border-width: 0.5px;
-    --border-color: #58688460;
-    --color-brand: #b7065c;
-    --color-brand-muted: #b7065cba;
-    --color-brand-dark: #ff4fa4;
+    --border-color: #75706960;
+    --color-brand: #794448;
+    --color-brand-muted: #794448ba;
+    --color-brand-dark: #d07e87;
 
     --border-radius: 18px;
   }
@@ -492,8 +492,8 @@
     height: var(--drag-height, auto);
     opacity: 90%;
     box-shadow:
-      0px 2px 3px 2px rgba(0, 0, 0, 0.045),
-      0px 1px 4px 0px rgba(0, 0, 0, 0.145);
+      0px 2px 3px 2px rgba(27, 23, 18, 0.045),
+      0px 1px 4px 0px rgba(27, 23, 18, 0.145);
 
     transform-origin: center center !important;
     translate: var(--drag-offsetX, 0px) var(--drag-offsetY, 0px) 0px !important;
@@ -537,7 +537,7 @@
   }
 
   :global(.dragcula-drop-indicator) {
-    --color: #4856a6;
+    --color: #4982a5;
     --dotColor: white;
     --inset: 3%;
     background: var(--color);
@@ -548,7 +548,7 @@
 
   /* Visual indicators for fine-grained drop positions */
   // :global(.dragcula-drop-indicator[data-drop-position='before']) {
-  //   --color: #00ff00; /* Green for "before" */
+  //   --color: #4d8ab2; /* Green for "before" */
   // }
 
   // :global(.dragcula-drop-indicator[data-drop-position='after']) {
@@ -556,7 +556,7 @@
   // }
 
   // :global(.dragcula-drop-indicator[data-drop-position='on']) {
-  //   --color: #ffaa00; /* Orange for "on" */
+  //   --color: #c2813c; /* Orange for "on" */
   // }
   :global(.dragcula-drop-indicator.dragcula-axis-vertical) {
     left: var(--inset);

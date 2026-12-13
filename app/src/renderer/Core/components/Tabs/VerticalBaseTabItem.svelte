@@ -221,24 +221,23 @@
     }
 
     &.active {
-      border: 0.5px solid light-dark(#fff, rgba(71, 85, 105, 0.6));
-      border: 0.5px solid
-        light-dark(color(display-p3 1 1 1), color(display-p3 0.2784 0.3333 0.4118 / 0.6));
+      border: 0.5px solid light-dark(#fff, rgba(94, 90, 83, 0.6));
+      border: 0.5px solid light-dark(color(display-p3 1 1 1), rgba(92, 88, 81, 0.6));
       background: radial-gradient(
         290.88% 100% at 50% 0%,
-        light-dark(rgba(251, 250, 246, 0.96), rgba(23, 32, 56, 0.92)) 0%,
-        light-dark(rgba(251, 250, 246, 0.93), rgba(13, 20, 34, 0.88)) 100%
+        light-dark(rgba(253, 250, 244, 0.96), rgba(45, 41, 35, 0.92)) 0%,
+        light-dark(rgba(253, 250, 244, 0.93), rgba(29, 25, 20, 0.88)) 100%
       );
       background: radial-gradient(
         290.88% 100% at 50% 0%,
-        light-dark(rgba(251, 250, 246, 0.96), rgba(23, 32, 56, 0.92)) 0%,
-        light-dark(rgba(251, 250, 246, 0.93), rgba(13, 20, 34, 0.88)) 100%
+        light-dark(rgba(253, 250, 244, 0.96), rgba(45, 41, 35, 0.92)) 0%,
+        light-dark(rgba(253, 250, 244, 0.93), rgba(29, 25, 20, 0.88)) 100%
       );
       box-shadow:
-        0 -0.5px 1px 0 light-dark(rgba(72, 86, 166, 0.15), rgba(142, 162, 255, 0.22)) inset,
-        0 1px 1px 0 light-dark(#fff, rgba(71, 85, 105, 0.3)) inset,
-        0 2px 8px 0 light-dark(rgba(62, 71, 80, 0.1), rgba(7, 11, 20, 0.45)),
-        0 1px 3px 0 light-dark(rgba(62, 71, 80, 0.1), rgba(7, 11, 20, 0.28));
+        0 -0.5px 1px 0 light-dark(rgba(73, 130, 165, 0.15), rgba(156, 213, 241, 0.22)) inset,
+        0 1px 1px 0 light-dark(#fff, rgba(94, 90, 83, 0.3)) inset,
+        0 2px 8px 0 light-dark(rgba(76, 72, 66, 0.1), rgba(27, 23, 18, 0.45)),
+        0 1px 3px 0 light-dark(rgba(76, 72, 66, 0.1), rgba(27, 23, 18, 0.28));
 
       .tab-title {
         color: light-dark(var(--on-surface-accent), var(--on-surface-accent-dark));
@@ -250,7 +249,7 @@
       .tab-title {
         -webkit-mask-image: linear-gradient(
           to right,
-          light-dark(#000, #fff) calc(100% - 2.5rem),
+          light-dark(#1b1712, #fff) calc(100% - 2.5rem),
           transparent calc(100% - 1.25rem)
         );
       }
@@ -258,11 +257,11 @@
 
     &:hover:not(.active),
     &:global([data-context-menu-anchor]) {
-      background: light-dark(rgba(255, 255, 255, 0.6), rgba(23, 32, 56, 0.45));
+      background: light-dark(rgba(255, 255, 255, 0.6), rgba(45, 41, 35, 0.45));
       box-shadow:
-        inset 0 0 0 0.75px light-dark(rgba(255, 255, 255, 0.1), rgba(71, 85, 105, 0.2)),
-        inset 0 0.5px 0 1px light-dark(rgba(255, 255, 255, 0.2), rgba(71, 85, 105, 0.15)),
-        inset 0 -0.75px 0 1px light-dark(rgba(0, 0, 0, 0.01), rgba(7, 11, 20, 0.12));
+        inset 0 0 0 0.75px light-dark(rgba(255, 255, 255, 0.1), rgba(94, 90, 83, 0.2)),
+        inset 0 0.5px 0 1px light-dark(rgba(255, 255, 255, 0.2), rgba(94, 90, 83, 0.15)),
+        inset 0 -0.75px 0 1px light-dark(rgba(27, 23, 18, 0.01), rgba(27, 23, 18, 0.12));
       transition: none;
     }
 

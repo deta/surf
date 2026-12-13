@@ -52,8 +52,8 @@
       fill-rule="evenodd"
       clip-rule="evenodd"
       d="M21.5516 16.0591C21.3784 15.8856 21.0819 16.0082 21.0819 16.2534V21.498C21.0819 21.7406 21.3733 21.8644 21.5479 21.6958L22.822 20.4659L22.9158 20.3844H25.2045C25.4493 20.3844 25.5721 20.0885 25.3992 19.9152L21.5516 16.0591Z"
-      fill="#FF6FCA"
-      style="fill:#FF6FCA;fill:color(display-p3 1.0000 0.4335 0.7923);fill-opacity:1;"
+      fill="#d6979d"
+      style="fill:#d6979d;fill:rgb(213, 140, 146);fill-opacity:1;"
     />
     <mask
       id="path-6-outside-1_7324_30"

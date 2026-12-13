@@ -22,8 +22,8 @@
     justify-content: space-between;
     padding: 1rem;
     border-radius: 12px;
-    background-color: #f3f4f6;
-    color: #000000;
+    background-color: #fbf7ee;
+    color: #1b1712;
 
     .instructions-label {
       display: flex;
@@ -37,7 +37,7 @@
     }
 
     :global(.shortcut-container) {
-      --squircle-fill: rgb(225 225 225);
+      --squircle-fill: rgb(233, 228, 219);
     }
 
     :global(.shortcut-container .key-wrapper:not(.active):not(.success) .key-cap) {
@@ -45,11 +45,11 @@
     }
 
     :global(.dark) & {
-      color: #e5e5e5;
-      background-color: #383838;
+      color: #ebe6dd;
+      background-color: #3d3833;
 
       :global(.shortcut-container) {
-        --squircle-fill: rgb(43 43 43);
+        --squircle-fill: rgb(47, 43, 38);
       }
     }
   }

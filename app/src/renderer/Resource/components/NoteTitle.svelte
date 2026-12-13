@@ -51,11 +51,11 @@
     padding-inline: 2rem;
     box-sizing: content-box;
 
-    color: light-dark(var(--on-surface-heavy, #374151), var(--on-surface-dark, #c3c9d8));
+    color: light-dark(var(--on-surface-heavy, #48443e), var(--on-surface-dark, #d5d0c7));
 
     background: light-dark(
-      var(--app-background-light, #fbfaf6),
-      var(--app-background-dark, #1c2b3d)
+      var(--app-background-light, #fdfaf4),
+      var(--app-background-dark, #312d28)
     );
 
     &:active,

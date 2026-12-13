@@ -116,8 +116,8 @@
     padding: 0;
     overflow: hidden;
     background: light-dark(var(--app-background), var(--app-background-dark));
-    background: light-dark(#f4f1ea, #0c1220);
-    border: 0.5px solid rgba(0, 0, 0, 0.1);
+    background: light-dark(#f7f2e8, #1b1712);
+    border: 0.5px solid rgba(27, 23, 18, 0.1);
 
     h1 {
       font-size: 20px;

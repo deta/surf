@@ -136,7 +136,11 @@
     <div class="wrapper">
       <Button size="fill" square>
         <!-- Nitorel look: peach "+" until saved, ink check once saved (styles in nitorel-theme.css) -->
-        <span class="nitorel-save" class:saved={$isSaved} aria-label={$isSaved ? 'Kaydedildi' : 'Kaydet'}>
+        <span
+          class="nitorel-save"
+          class:saved={$isSaved}
+          aria-label={$isSaved ? 'Kaydedildi' : 'Kaydet'}
+        >
           <Icon name={$isSaved ? 'check' : 'add'} size="13px" />
         </span>
       </Button>
@@ -159,7 +163,7 @@
           />
         {:else if resource.type !== ResourceTypes.DOCUMENT_SPACE_NOTE}
           <button class="list-item save-to-surf" disabled>
-            <Icon name="check" size="19px" color="rgb(6, 158, 54)" />
+            <Icon name="check" size="19px" color="rgb(87, 83, 77)" />
             <div class="list-item-label">Nitorel Surf’e eklendi!</div>
           </button>
         {/if}
@@ -205,24 +209,24 @@
 <style lang="scss">
   .list {
     --ctx-border: light-dark(
-      var(--border-subtle, rgba(0, 0, 0, 0.175)),
-      var(--border-subtle-dark, rgba(71, 85, 105, 0.4))
+      var(--border-subtle, rgba(27, 23, 18, 0.175)),
+      var(--border-subtle-dark, rgba(94, 90, 83, 0.4))
     );
     --ctx-shadow-color: light-dark(
-      var(--shadow-soft, rgba(0, 0, 0, 0.12)),
-      var(--shadow-soft-dark, rgba(7, 11, 20, 0.45))
+      var(--shadow-soft, rgba(27, 23, 18, 0.12)),
+      var(--shadow-soft-dark, rgba(27, 23, 18, 0.45))
     );
     --ctx-item-hover: light-dark(
-      var(--accent-background, #e1e0f0),
-      var(--accent-background-dark, #172038)
+      var(--accent-background, #e2eded),
+      var(--accent-background-dark, #2d2923)
     );
     --ctx-item-text: light-dark(
-      var(--on-surface-accent, #292f63),
-      var(--on-surface-accent-dark, #8ea2ff)
+      var(--on-surface-accent, #4a4640),
+      var(--on-surface-accent-dark, #9cd5f1)
     );
     --ctx-item-text-hover: light-dark(
-      var(--on-surface-accent, #292f63),
-      var(--on-surface-accent-dark, #dfe4ff)
+      var(--on-surface-accent, #4a4640),
+      var(--on-surface-accent-dark, #f7f2e8)
     );
 
     padding: 0;
@@ -234,8 +238,8 @@
     border-radius: 12px;
     border: 0.5px solid var(--ctx-border);
     box-shadow: 0 2px 10px var(--ctx-shadow-color);
-    background: light-dark(var(--surface-elevated, #fff), var(--surface-elevated-dark, #0d1422));
-    color: light-dark(rgba(0, 0, 0, 0.9), rgba(255, 255, 255, 0.9));
+    background: light-dark(var(--surface-elevated, #fff), var(--surface-elevated-dark, #1d1914));
+    color: light-dark(rgba(27, 23, 18, 0.9), rgba(255, 255, 255, 0.9));
     font-size: 0.95rem;
     display: flex;
     flex-direction: column;
@@ -248,7 +252,7 @@
       padding-bottom: 0.385rem;
       border-radius: 9px;
       width: 100%;
-      color: light-dark(rgba(0, 0, 0, 0.85), rgba(255, 255, 255, 0.85));
+      color: light-dark(rgba(27, 23, 18, 0.85), rgba(255, 255, 255, 0.85));
 
       &:hover {
         background: var(--ctx-item-hover);
@@ -256,29 +260,29 @@
       }
 
       &:disabled {
-        color: light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.6));
+        color: light-dark(rgba(27, 23, 18, 0.6), rgba(255, 255, 255, 0.6));
       }
 
       &.save-to-surf {
         background: light-dark(
-          color-mix(in srgb, var(--accent, #4856a6) 10%, transparent),
-          color-mix(in srgb, var(--accent-dark, #8ea2ff) 20%, transparent)
+          color-mix(in srgb, var(--accent, #4982a5) 10%, transparent),
+          color-mix(in srgb, var(--accent-dark, #9cd5f1) 20%, transparent)
         );
         border: 1px solid
           light-dark(
-            color-mix(in srgb, var(--accent, #4856a6) 20%, transparent),
-            color-mix(in srgb, var(--accent-dark, #8ea2ff) 35%, transparent)
+            color-mix(in srgb, var(--accent, #4982a5) 20%, transparent),
+            color-mix(in srgb, var(--accent-dark, #9cd5f1) 35%, transparent)
           );
-        color: light-dark(rgba(0, 0, 0, 0.85), rgba(255, 255, 255, 0.9));
+        color: light-dark(rgba(27, 23, 18, 0.85), rgba(255, 255, 255, 0.9));
 
         &:hover {
           background: light-dark(
-            color-mix(in srgb, var(--accent, #4856a6) 15%, transparent),
-            color-mix(in srgb, var(--accent-dark, #8ea2ff) 30%, transparent)
+            color-mix(in srgb, var(--accent, #4982a5) 15%, transparent),
+            color-mix(in srgb, var(--accent-dark, #9cd5f1) 30%, transparent)
           );
           border-color: light-dark(
-            color-mix(in srgb, var(--accent, #4856a6) 30%, transparent),
-            color-mix(in srgb, var(--accent-dark, #8ea2ff) 45%, transparent)
+            color-mix(in srgb, var(--accent, #4982a5) 30%, transparent),
+            color-mix(in srgb, var(--accent-dark, #9cd5f1) 45%, transparent)
           );
         }
       }
@@ -304,8 +308,8 @@
   .divider {
     height: 1px;
     background: light-dark(
-      var(--border-subtle, rgba(0, 0, 0, 0.1)),
-      var(--border-subtle-dark, rgba(71, 85, 105, 0.4))
+      var(--border-subtle, rgba(27, 23, 18, 0.1)),
+      var(--border-subtle-dark, rgba(94, 90, 83, 0.4))
     );
     margin: 0.5rem 0;
   }

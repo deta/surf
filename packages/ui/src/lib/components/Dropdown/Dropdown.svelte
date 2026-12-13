@@ -150,7 +150,7 @@
     padding: 0.25rem 0.5rem;
     border-radius: 9px;
     background: transparent;
-    color: light-dark(#808794, var(--on-surface-muted-dark, #94a3b8));
+    color: light-dark(#8f8b83, var(--on-surface-muted-dark, #ada8a0));
     font-size: 13px;
     cursor: pointer;
     border: none;
@@ -159,8 +159,8 @@
     transition: background-color 150ms ease-out, opacity 150ms ease-out;
 
     &:hover:not(:disabled) {
-      background: light-dark(#e1e0f0, var(--accent-background-dark, #172038));
-      color: light-dark(#4856a6, var(--accent-dark, #8ea2ff));
+      background: light-dark(#e2eded, var(--accent-background-dark, #2d2923));
+      color: light-dark(#4982a5, var(--accent-dark, #9cd5f1));
       opacity: 1;
     }
 
@@ -172,13 +172,13 @@
 
   :global(.tools-dropdown) {
     min-width: 220px;
-    background: light-dark(#fff, var(--surface-elevated-dark, #0d1422));
+    background: light-dark(#fff, var(--surface-elevated-dark, #1d1914));
     border-radius: 12px;
     border: 1px solid
-      light-dark(#e4e7ec, var(--border-subtle-dark, rgba(71, 85, 105, 0.4)));
+      light-dark(#f0ebe1, var(--border-subtle-dark, rgba(94, 90, 83, 0.4)));
     padding: 0.3rem;
     box-shadow: 0 2px 10px
-      light-dark(var(--shadow-soft, rgba(0, 0, 0, 0.1)), var(--shadow-soft-dark, rgba(7, 11, 20, 0.45)));
+      light-dark(var(--shadow-soft, rgba(27, 23, 18, 0.1)), var(--shadow-soft-dark, rgba(27, 23, 18, 0.45)));
     max-width: 300px;
     outline: none;
     z-index: 1000;
@@ -196,7 +196,7 @@
     border-radius: 6px;
     cursor: default;
     outline: none;
-    color: light-dark(var(--on-surface, #374151), var(--on-surface-dark, #c3c9d8));
+    color: light-dark(var(--on-surface, #48443e), var(--on-surface-dark, #d5d0c7));
 
     &:focus {
       outline: none;
@@ -211,7 +211,7 @@
     }
 
     &:hover {
-      background: light-dark(#e1e0f0, var(--accent-background-dark, #172038));
+      background: light-dark(#e2eded, var(--accent-background-dark, #2d2923));
     }
   }
 
@@ -245,7 +245,7 @@
   :global(.tool-separator) {
     margin: 0.25rem 0;
     border-top: 1px solid
-      light-dark(#e4e7ec, var(--border-subtle-dark, rgba(71, 85, 105, 0.4)));
+      light-dark(#f0ebe1, var(--border-subtle-dark, rgba(94, 90, 83, 0.4)));
   }
 
   .tool-info {
@@ -254,7 +254,7 @@
     gap: 0.4rem;
     font-size: 14px;
     overflow: hidden;
-    color: light-dark(var(--on-surface, #374151), var(--on-surface-dark, #c3c9d8));
+    color: light-dark(var(--on-surface, #48443e), var(--on-surface-dark, #d5d0c7));
 
     span {
       white-space: nowrap;
@@ -267,12 +267,12 @@
   .tool-info-small {
     font-size: 0.75rem;
     font-weight: 400;
-    color: light-dark(#6b7280, var(--text-subtle-dark, #94a3b8));
+    color: light-dark(#7b7770, var(--text-subtle-dark, #ada8a0));
   }
 
   .tools-description {
     font-size: 13px;
-    color: light-dark(#6b7280, var(--text-subtle-dark, #94a3b8));
+    color: light-dark(#7b7770, var(--text-subtle-dark, #ada8a0));
     margin-top: 0.15rem;
     margin-bottom: 0.2rem;
     line-height: 1.2;
@@ -280,7 +280,7 @@
 
   .tool-disabled {
     font-size: 14px;
-    color: light-dark(#9ca3af, var(--text-subtle-dark, #94a3b8));
+    color: light-dark(#ada8a0, var(--text-subtle-dark, #ada8a0));
   }
 
   .tool-toggle {
@@ -302,7 +302,7 @@
   .toggle-track {
     width: 32px;
     height: 18px;
-    background: light-dark(#e4e7ec, var(--border-subtle-dark, rgba(71, 85, 105, 0.4)));
+    background: light-dark(#f0ebe1, var(--border-subtle-dark, rgba(94, 90, 83, 0.4)));
     border-radius: 12px;
     padding: 2px;
     transition: background-color 0.2s;
@@ -310,7 +310,7 @@
     .toggle-thumb {
       width: 14px;
       height: 14px;
-      background: light-dark(#fff, var(--on-app-background-dark, #e9ecf3));
+      background: light-dark(#fff, var(--on-app-background-dark, #f4efe5));
       border-radius: 50%;
       transition: transform 0.2s;
     }
@@ -318,7 +318,7 @@
 
   .tool-toggle.active {
     .toggle-track {
-      background: light-dark(#4856a6, var(--accent-dark, #8ea2ff));
+      background: light-dark(#4982a5, var(--accent-dark, #9cd5f1));
 
       .toggle-thumb {
         transform: translateX(14px);

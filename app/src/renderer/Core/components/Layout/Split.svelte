@@ -32,16 +32,16 @@
   .left {
     border-right: 1px solid
       light-dark(
-        var(--border-subtle, var(--border-color, rgba(0, 0, 0, 0.1))),
-        var(--border-subtle-dark, rgba(148, 163, 184, 0.35))
+        var(--border-subtle, var(--border-color, rgba(27, 23, 18, 0.1))),
+        var(--border-subtle-dark, rgba(173, 168, 160, 0.35))
       );
   }
 
   .right {
     border-left: 1px solid
       light-dark(
-        var(--border-subtle, var(--border-color, rgba(0, 0, 0, 0.1))),
-        var(--border-subtle-dark, rgba(148, 163, 184, 0.35))
+        var(--border-subtle, var(--border-color, rgba(27, 23, 18, 0.1))),
+        var(--border-subtle-dark, rgba(173, 168, 160, 0.35))
       );
   }
 </style>

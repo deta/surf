@@ -592,9 +592,9 @@
               --round-base="2px"
               --round-diff="-1px"
               color={[
-                ['#5d5d62', '5d5d62'],
-                ['#2e2f34', '#2e2f34'],
-                ['#efefef', '#efefef']
+                ['#65615a', '5d5d62'],
+                ['#36322c', '#36322c'],
+                ['#f7f2e8', '#f7f2e8']
               ]}
               textured={false}
             />
@@ -681,11 +681,11 @@
     height: 100%;
     padding: 0.5rem;
     --tree-indent-size: 0.125rem;
-    --tree-hover-bg: light-dark(rgba(85, 87, 92, 0.08), rgba(148, 163, 184, 0.1));
-    --tree-selected-bg: light-dark(rgba(85, 87, 92, 0.12), rgba(148, 163, 184, 0.15));
-    --tree-selected-border: light-dark(rgba(85, 87, 92, 0.2), rgba(148, 163, 184, 0.3));
-    --tree-drop-indicator-color: light-dark(#4856a6, #8ea2ff);
-    --tree-drag-over-bg: light-dark(rgba(72, 86, 166, 0.1), rgba(142, 162, 255, 0.15));
+    --tree-hover-bg: light-dark(rgba(94, 90, 83, 0.08), rgba(173, 168, 160, 0.1));
+    --tree-selected-bg: light-dark(rgba(94, 90, 83, 0.12), rgba(173, 168, 160, 0.15));
+    --tree-selected-border: light-dark(rgba(94, 90, 83, 0.2), rgba(173, 168, 160, 0.3));
+    --tree-drop-indicator-color: light-dark(#4982a5, #9cd5f1);
+    --tree-drag-over-bg: light-dark(rgba(73, 130, 165, 0.1), rgba(156, 213, 241, 0.15));
     background: transparent;
     overflow-y: auto;
     overflow-x: hidden;
@@ -700,12 +700,12 @@
     }
 
     &::-webkit-scrollbar-thumb {
-      background: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2));
+      background: light-dark(rgba(27, 23, 18, 0.2), rgba(255, 255, 255, 0.2));
       border-radius: 8px;
     }
 
     &::-webkit-scrollbar-thumb:hover {
-      background: light-dark(rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0.3));
+      background: light-dark(rgba(27, 23, 18, 0.4), rgba(255, 255, 255, 0.3));
     }
   }
 
@@ -720,7 +720,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    color: light-dark(rgba(0, 0, 0, 0.85), rgba(255, 255, 255, 0.85));
+    color: light-dark(rgba(27, 23, 18, 0.85), rgba(255, 255, 255, 0.85));
     width: 100%;
     padding: 0.08rem 0;
     border-radius: 6px;
@@ -759,7 +759,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: light-dark(rgba(0, 0, 0, 0.85), rgba(255, 255, 255, 0.85));
+    color: light-dark(rgba(27, 23, 18, 0.85), rgba(255, 255, 255, 0.85));
     transition: opacity 150ms ease-out;
   }
 
@@ -813,7 +813,7 @@
     align-items: center;
     justify-content: center;
     padding: 2rem;
-    color: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.5));
+    color: light-dark(rgba(27, 23, 18, 0.5), rgba(255, 255, 255, 0.5));
     font-style: italic;
     font-size: 0.825rem;
   }

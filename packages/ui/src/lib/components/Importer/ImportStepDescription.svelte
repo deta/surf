@@ -44,11 +44,11 @@
     font-family: 'Inter', sans-serif;
     font-size: 1.25rem;
     line-height: 1.5;
-    color: #666;
+    color: #6c6760;
     text-wrap: pretty;
 
     :global(.dark) & {
-      color: #ebebeb;
+      color: #f2ede3;
     }
   }
 </style>

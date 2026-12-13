@@ -193,7 +193,7 @@
 
             {#if showSaved}
               <div class="saved-info">
-                <Icon name="check" size="17px" color="rgb(6, 158, 54)" />
+                <Icon name="check" size="17px" color="rgb(87, 83, 77)" />
                 <span class="subtitle typo-title-sm">Nitorel Surf’e eklendi</span>
               </div>
             {/if}
@@ -236,8 +236,8 @@
       --corner-radius: 6px;
 
       padding: var(--padding);
-      background: light-dark(#fff, #0e1524);
-      outline: 1px solid light-dark(rgba(0, 0, 0, 0.075), rgba(71, 85, 105, 0.3));
+      background: light-dark(#fff, #1d1914);
+      outline: 1px solid light-dark(rgba(27, 23, 18, 0.075), rgba(94, 90, 83, 0.3));
       border-radius: var(--corner-radius);
 
       width: var(--width, 100%);
@@ -245,7 +245,7 @@
       aspect-ratio: 3.1 / 4;
       content-visibility: auto;
 
-      box-shadow: light-dark(rgba(99, 99, 99, 0.15), rgba(0, 0, 0, 0.3)) 0px 2px 8px 0px;
+      box-shadow: light-dark(rgba(105, 101, 94, 0.15), rgba(27, 23, 18, 0.3)) 0px 2px 8px 0px;
 
       transition:
         transform 123ms ease-out,
@@ -256,7 +256,7 @@
         border-radius: calc(var(--corner-radius) - var(--padding));
         overflow: hidden;
         height: 100%;
-        background: light-dark(rgba(0, 0, 0, 0.03), rgba(255, 255, 255, 0.05));
+        background: light-dark(rgba(27, 23, 18, 0.03), rgba(255, 255, 255, 0.05));
 
         .cover {
           position: absolute;
@@ -270,14 +270,14 @@
             justify-content: center;
             align-items: center;
             font-size: 1.15rem;
-            color: light-dark(rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.25));
+            color: light-dark(rgba(27, 23, 18, 0.25), rgba(255, 255, 255, 0.25));
           }
         }
         .favicon {
           position: absolute;
           bottom: 0;
           right: 0;
-          background: light-dark(white, #283549);
+          background: light-dark(white, #3d3833);
           width: 1.6rem;
           aspect-ratio: 1 / 1;
           //padding: calc(var(--padding) - 2px);
@@ -310,11 +310,11 @@
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         opacity: 0.7;
-        color: light-dark(rgba(0, 0, 0, 0.9), rgba(255, 255, 255, 0.9));
+        color: light-dark(rgba(27, 23, 18, 0.9), rgba(255, 255, 255, 0.9));
       }
 
       .subtitle {
-        color: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.5));
+        color: light-dark(rgba(27, 23, 18, 0.5), rgba(255, 255, 255, 0.5));
       }
     }
 
@@ -323,7 +323,7 @@
       .card {
         transform: scale(1.025) rotate3d(1, 2, 4, 1.5deg);
         // NOTE: We shouldnt animate this succer, use ::pseudo element and just animate its opacity instead
-        box-shadow: light-dark(rgba(99, 99, 99, 0.2), rgba(0, 0, 0, 0.4)) 0px 4px 12px 0px;
+        box-shadow: light-dark(rgba(105, 101, 94, 0.2), rgba(27, 23, 18, 0.4)) 0px 4px 12px 0px;
       }
       .metadata {
         opacity: 0.5;
@@ -342,7 +342,7 @@
         transform: scale(0.98) rotate3d(1, 2, 4, 1.5deg);
         // NOTE: We shouldnt animate this succer, use ::pseudo element and just animate its opacity instead
 
-        box-shadow: light-dark(rgba(99, 99, 99, 0.07), rgba(0, 0, 0, 0.2)) 0px 4px 12px 0px;
+        box-shadow: light-dark(rgba(105, 101, 94, 0.07), rgba(27, 23, 18, 0.2)) 0px 4px 12px 0px;
       }
     }
   }
@@ -352,7 +352,7 @@
     align-items: center;
     gap: 0.25rem;
     font-size: 0.8rem;
-    color: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.5));
+    color: light-dark(rgba(27, 23, 18, 0.5), rgba(255, 255, 255, 0.5));
     margin-top: 0.3rem;
   }
 </style>

@@ -15,15 +15,15 @@
 
 <style lang="scss">
   :root {
-    --button-primary-color: #3a53ff;
-    --button-primary-hover: #426eff;
+    --button-primary-color: #5dabdc;
+    --button-primary-hover: #64aedd;
     --button-text-color: #ffffff;
     --button-text-size: 13px;
     --button-radius: 0.65rem;
     --button-transition-speed: 0.5s;
     --button-shine-opacity: 0.3;
-    --button-shadow-light: rgba(0, 0, 0, 0.05);
-    --button-shadow-medium: rgba(0, 0, 0, 0.1);
+    --button-shadow-light: rgba(27, 23, 18, 0.05);
+    --button-shadow-medium: rgba(27, 23, 18, 0.1);
   }
 
   button {

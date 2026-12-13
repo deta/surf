@@ -702,17 +702,17 @@
     }
 
     &::-webkit-scrollbar-track {
-      background: light-dark(transparent, #1e1e24);
+      background: light-dark(transparent, #26221d);
       border-radius: 50%;
     }
 
     &::-webkit-scrollbar-thumb {
-      background: light-dark(rgba(0, 0, 0, 0.2), #4a4a57);
+      background: light-dark(rgba(27, 23, 18, 0.2), #55514b);
       border-radius: 4px;
     }
 
     &::-webkit-scrollbar-thumb:hover {
-      background: light-dark(rgba(0, 0, 0, 0.3), #65657a);
+      background: light-dark(rgba(27, 23, 18, 0.3), #757069);
     }
 
     :global(#stuff-stack) &,
@@ -739,17 +739,17 @@
   }
 
   :global(.dark .tiptap p) {
-    //color: #e0e7ff !important;
+    //color: #f7f2e8 !important;
   }
 
   /* Suggestion pill styling */
   :global(.suggestion-pill) {
-    background: light-dark(#e5e9ff, rgba(30, 58, 138, 0.4));
+    background: light-dark(#f9f4ea, rgba(90, 85, 79, 0.4));
     border-radius: 12px;
     padding: 0 12px 1px 6px;
     margin: 0 1px;
     font-size: 1em;
-    color: light-dark(#a4abc0, #93c5fd);
+    color: light-dark(#b8b3ab, #9fd6f1);
     font-weight: 400;
     letter-spacing: 0.01em;
     line-height: 1;

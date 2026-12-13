@@ -23,7 +23,7 @@
       </div>
 
       <Switch
-        color="#ff4eed"
+        color="#d07d85"
         bind:checked={userConfigSettings.experimental_context_linking_sidebar}
         on:update
       />

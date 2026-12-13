@@ -324,7 +324,8 @@
                 </div>
                 {#if resourceRenderCnt < (searchResult ?? resources).length}
                   <div style="text-align:center;width:100%;margin-top:1rem;">
-                    <span class="typo-title-sm" style="opacity: 0.5;">Daha fazlası için kaydır</span>
+                    <span class="typo-title-sm" style="opacity: 0.5;">Daha fazlası için kaydır</span
+                    >
                   </div>
                 {/if}
               {/if}
@@ -392,9 +393,9 @@
                   height="18ch"
                   fontSize="0.9rem"
                   color={[
-                    ['#5d5d62', '5d5d62'],
-                    ['#2e2f34', '#2e2f34'],
-                    ['#efefef', '#efefef']
+                    ['#65615a', '5d5d62'],
+                    ['#36322c', '#36322c'],
+                    ['#f7f2e8', '#f7f2e8']
                   ]}
                   onclick={() => {}}
                 />
@@ -532,7 +533,8 @@
                 </div>
                 {#if resourceRenderCnt < (searchResult ?? resources).length}
                   <div style="text-align:center;width:100%;margin-top:1rem;">
-                    <span class="typo-title-sm" style="opacity: 0.5;">Daha fazlası için kaydır</span>
+                    <span class="typo-title-sm" style="opacity: 0.5;">Daha fazlası için kaydır</span
+                    >
                   </div>
                 {/if}
               {/if}
@@ -654,7 +656,8 @@
                 </div>
                 {#if resourceRenderCnt < filterOtherResources(notebook.contents, searchResult).length}
                   <div style="text-align:center;width:100%;margin-top:1rem;">
-                    <span class="typo-title-sm" style="opacity: 0.5;">Daha fazlası için kaydır</span>
+                    <span class="typo-title-sm" style="opacity: 0.5;">Daha fazlası için kaydır</span
+                    >
                   </div>
                 {/if}
               {/if}
@@ -681,9 +684,9 @@
     &.open {
       bottom: 0;
       width: var(--sidebar-width);
-      background: rgba(235, 231, 221, 1);
-      border-left: 1px solid rgba(0, 0, 0, 0.05);
-      box-shadow: rgba(99, 99, 99, 0.1) 0px 2px 8px 0px;
+      background: rgba(235, 230, 221, 1);
+      border-left: 1px solid rgba(27, 23, 18, 0.05);
+      box-shadow: rgba(105, 101, 94, 0.1) 0px 2px 8px 0px;
     }
 
     display: flex;
@@ -755,7 +758,7 @@
           }
 
           &:hover {
-            background: rgba(0, 0, 0, 0.05);
+            background: rgba(27, 23, 18, 0.05);
           }
 
           transition: background 123ms ease-out;
@@ -826,13 +829,13 @@
 
   .empty {
     width: 100%;
-    border: 1px dashed rgba(0, 0, 0, 0.2);
+    border: 1px dashed rgba(27, 23, 18, 0.2);
     padding: 0.75rem 0.75rem;
     border-radius: 10px;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: rgba(0, 0, 0, 0.25);
+    color: rgba(27, 23, 18, 0.25);
     text-align: center;
     text-wrap: pretty;
     p {
@@ -843,10 +846,10 @@
   .notebook-create {
     margin-left: 0.2rem;
     height: 100%;
-    --color: rgba(0, 0, 0, 0.25);
+    --color: rgba(27, 23, 18, 0.25);
     border: 1px dashed var(--color);
     border-radius: 12px;
-    background: rgba(0, 0, 0, 0.015);
+    background: rgba(27, 23, 18, 0.015);
 
     display: flex;
     flex-direction: column;

@@ -534,8 +534,8 @@
     justify-content: center;
     min-height: 300px;
     padding: 2rem;
-    background: #fafafa;
-    border: 1px solid #e5e5e5;
+    background: #fdfbf7;
+    border: 1px solid #ebe6dd;
     border-radius: 8px;
   }
 
@@ -550,20 +550,20 @@
   }
 
   .surflet-error-title {
-    color: #333;
+    color: #38342e;
     margin: 0 0 0.5rem 0;
     font-size: 1.25rem;
     font-weight: 600;
   }
 
   .surflet-error-message {
-    color: #666;
+    color: #6c6760;
     margin: 0 0 1.5rem 0;
     line-height: 1.5;
   }
 
   .surflet-retry-button {
-    background: #007acc;
+    background: #416f8b;
     color: white;
     border: none;
     padding: 0.75rem 1.5rem;
@@ -575,7 +575,7 @@
   }
 
   .surflet-retry-button:hover {
-    background: #005999;
+    background: #514d46;
   }
 
   .surflet-loading-container {
@@ -584,8 +584,8 @@
     justify-content: center;
     min-height: 300px;
     padding: 2rem;
-    background: #fafafa;
-    border: 1px solid #e5e5e5;
+    background: #fdfbf7;
+    border: 1px solid #ebe6dd;
     border-radius: 8px;
   }
 
@@ -598,8 +598,8 @@
     width: 40px;
     height: 40px;
     margin: 0 auto 1.5rem;
-    border: 3px solid #e5e5e5;
-    border-top: 3px solid #007acc;
+    border: 3px solid #ebe6dd;
+    border-top: 3px solid #416f8b;
     border-radius: 50%;
     animation: spin 1s linear infinite;
   }
@@ -614,7 +614,7 @@
   }
 
   .surflet-loading-title {
-    color: #333;
+    color: #38342e;
     margin: 0 0 0.5rem 0;
     font-size: 1.25rem;
     font-weight: 600;

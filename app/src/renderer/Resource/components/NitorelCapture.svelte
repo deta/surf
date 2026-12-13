@@ -1,7 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { useConfig } from '@deta/services'
-  import { DEFAULT_SEARCH_ENGINE, SEARCH_ENGINES, parseStringIntoBrowserLocation } from '@deta/utils'
+  import {
+    DEFAULT_SEARCH_ENGINE,
+    SEARCH_ENGINES,
+    parseStringIntoBrowserLocation
+  } from '@deta/utils'
 
   /*
    * The new-tab box: one field for everything that comes to mind.
@@ -22,7 +26,7 @@
   const TARGETS: { id: Target; label: string; done: string; key: string; tint: string }[] = [
     { id: 'dump', label: "Dump'a at", done: "Dump'a eklendi", key: '1', tint: '#fdeee0' },
     { id: 'marks', label: "Marks'a kaydet", done: "Marks'a kaydedildi", key: '2', tint: '#fde8ea' },
-    { id: 'day', label: "Day'e yaz", done: "Bugünün kaydına eklendi", key: '3', tint: '#e8eefb' }
+    { id: 'day', label: "Day'e yaz", done: 'Bugünün kaydına eklendi', key: '3', tint: '#e8eefb' }
   ]
 
   const config = useConfig()
@@ -36,9 +40,12 @@
   let field = $state<HTMLTextAreaElement>()
   let text = $state(localStorage.getItem(DRAFT_KEY) ?? '')
   let busy = $state<Target | null>(null)
-  let notice = $state<{ tone: 'ok' | 'warn'; text: string; open?: Target; signIn?: boolean } | null>(
-    null
-  )
+  let notice = $state<{
+    tone: 'ok' | 'warn'
+    text: string
+    open?: Target
+    signIn?: boolean
+  } | null>(null)
   let noticeTimer: ReturnType<typeof setTimeout> | null = null
 
   const trimmed = $derived(text.trim())
@@ -211,9 +218,11 @@
     padding: 0.85rem 0.9rem 0.6rem;
     border-radius: 16px;
     border: 2px solid var(--nt-line, #1b1712);
-    background: light-dark(#fffdf8, var(--nt-card, #26221c));
+    background: light-dark(#fefcf9, var(--nt-card, #26221c));
     box-shadow: 4px 4px 0 var(--nt-shadow, #1b1712);
-    transition: box-shadow 140ms ease-out, transform 140ms ease-out;
+    transition:
+      box-shadow 140ms ease-out,
+      transform 140ms ease-out;
 
     &:focus-within {
       transform: translate(-1px, -1px);
@@ -236,7 +245,7 @@
     max-height: 12em;
 
     &::placeholder {
-      color: var(--nt-ink-soft, #8a8173);
+      color: var(--nt-ink-soft, #848078);
     }
   }
 
@@ -270,7 +279,10 @@
     font-weight: 600;
     color: var(--nt-ink, #1b1712);
     border: 1.5px solid var(--nt-line, #1b1712);
-    transition: transform 110ms ease-out, box-shadow 110ms ease-out, opacity 110ms;
+    transition:
+      transform 110ms ease-out,
+      box-shadow 110ms ease-out,
+      opacity 110ms;
 
     &:not(:disabled):hover {
       transform: translate(-1px, -1px);
@@ -311,7 +323,7 @@
     font-weight: 600;
     padding: 0 0.3rem;
     border-radius: 5px;
-    border: 1px solid var(--nt-ink-soft, #8a8173);
+    border: 1px solid var(--nt-ink-soft, #848078);
     color: var(--nt-ink-soft, #5b544a);
     line-height: 1.4;
   }
@@ -334,12 +346,12 @@
   }
 
   .notice[data-tone='ok'] {
-    color: light-dark(#2f6b3a, #8fd19e);
+    color: light-dark(#534f48, #83bedc);
     font-weight: 600;
   }
 
   .notice[data-tone='warn'] {
-    color: light-dark(#9a4a12, #f2b07a);
+    color: light-dark(#5c5851, #e5ba86);
     font-weight: 600;
   }
 

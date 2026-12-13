@@ -637,7 +637,7 @@
               <ShortcutVisualizer
                 shortcut={{ mac: ['cmd', 'return'], win: ['ctrl', 'return'] }}
                 size="tiny"
-                color="#e1e0f0"
+                color="#e2eded"
               />
             </Button>
           {/if}
@@ -660,7 +660,7 @@
               {$selectedAction?.buttonText || 'Ara'}
             {/if}
 
-            <ShortcutVisualizer shortcut={['return']} size="tiny" color="#6076f4" />
+            <ShortcutVisualizer shortcut={['return']} size="tiny" color="#75b6df" />
           </Button>
         </div>
       </div>
@@ -722,21 +722,21 @@
     color: var(--text);
     border-radius: var(--border-radius);
     display: flex;
-    ////outline: 1px solid rgba(126, 168, 240, 0.05);
+    ////outline: 1px solid rgba(136, 197, 229, 0.05);
     // background: var(--background-dark);
     // background: var(--background-dark-p3);
-    ////background: #fbfbff;
-    ////background: rgb(251, 250, 246);
+    ////background: #fefdfc;
+    ////background: rgb(253, 250, 244);
     flex-direction: column;
-    ////border: 0.5px solid rgba(0, 0, 0, 0.12);
+    ////border: 0.5px solid rgba(27, 23, 18, 0.12);
 
     ////box-shadow:
     ////  inset 0px 1px 1px -1px white,
     ////  inset 0px -1px 1px -1px white,
     ////  inset 0px 30px 20px -20px rgba(255, 255, 255, 0.15),
-    ////  0px 0px 5px 0px rgba(230, 225, 214, 0.3),
-    ////  0px 0.25px 1.125px 0.25px rgba(126, 168, 240, 0.4),
-    ////  0px 4px 4px 0px rgba(126, 168, 240, 0.05);
+    ////  0px 0px 5px 0px rgba(229, 224, 214, 0.3),
+    ////  0px 0.25px 1.125px 0.25px rgba(136, 197, 229, 0.4),
+    ////  0px 4px 4px 0px rgba(136, 197, 229, 0.05);
     // overflow: auto;
 
     &.modal-content {
@@ -758,11 +758,11 @@
     display: flex;
     flex-direction: column;
     ////box-shadow:
-    ////  0 0 0.47px 0 rgba(0, 0, 0, 0.18),
-    ////  0 0.941px 2.823px 0 rgba(0, 0, 0, 0.1);
+    ////  0 0 0.47px 0 rgba(27, 23, 18, 0.18),
+    ////  0 0.941px 2.823px 0 rgba(27, 23, 18, 0.1);
     ////box-shadow:
-    ////  0 0 0.47px 0 color(display-p3 0 0 0 / 0.18),
-    ////  0 0.941px 2.823px 0 color(display-p3 0 0 0 / 0.1);
+    ////  0 0 0.47px 0 rgba(27, 23, 18, 0.18),
+    ////  0 0.941px 2.823px 0 rgba(27, 23, 18, 0.1);
   }
 
   .component-wrapper {
@@ -782,7 +782,7 @@
       left: -4px;
       right: -4px;
       bottom: -4px;
-      /* border: 3px solid #ef39a97a; */
+      /* border: 3px solid #c067717a; */
       /* animation: clippath 2s infinite linear; */
       border-radius: 28px;
     }
@@ -953,8 +953,8 @@
         text-align: center;
         padding: 6px 6px 7px 6px;
         border-radius: 5px;
-        color: rgba(85, 87, 92, 1);
-        background: rgba(85, 87, 92, 0.2);
+        color: rgba(94, 90, 83, 1);
+        background: rgba(94, 90, 83, 0.2);
         align-items: center;
         justify-content: center;
       }
@@ -1022,7 +1022,7 @@
   }
 
   :global(.send-button[data-button-root]) {
-    background: light-dark(#4856a6, #5a68bd);
+    background: light-dark(#4982a5, #5297c4);
     color: #fff;
     border-radius: 12px;
     padding: 0.25rem 0.33rem 0.25rem 0.5rem;
@@ -1032,7 +1032,7 @@
     align-items: center;
 
     &:hover:not(&:disabled) {
-      background: light-dark(#3d4a93, #3d4a93);
+      background: light-dark(#42728f, #42728f);
       color: #fff;
     }
 
@@ -1056,7 +1056,7 @@
     background: transparent;
 
     &:hover:not(&:disabled) {
-      background: light-dark(rgba(0, 0, 0, 0.033), rgba(255, 255, 255, 0.05));
+      background: light-dark(rgba(27, 23, 18, 0.033), rgba(255, 255, 255, 0.05));
       color: var(--text);
     }
   }
@@ -1073,8 +1073,8 @@
     text-align: center;
     padding: 0px;
     border-radius: 5px;
-    color: light-dark(rgba(85, 87, 92, 1), rgba(142, 162, 255, 1));
-    background: light-dark(rgba(85, 87, 92, 0.2), rgba(142, 162, 255, 0.25));
+    color: light-dark(rgba(94, 90, 83, 1), rgba(156, 213, 241, 1));
+    background: light-dark(rgba(94, 90, 83, 0.2), rgba(156, 213, 241, 0.25));
     display: flex;
     align-items: center;
     justify-content: center;

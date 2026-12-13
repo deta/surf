@@ -29,7 +29,7 @@
 <style>
   :root {
     --accent-color: CornflowerBlue;
-    --gray: #ccc;
+    --gray: #d3cec5;
   }
 
   .group-container {
@@ -75,14 +75,14 @@
     width: 1em;
     height: 1em;
     background: transparent;
-    border: 1px solid var(--gray, #ccc);
+    border: 1px solid var(--gray, #d3cec5);
     border-radius: 50%;
     left: 0;
     top: 0.2em;
   }
 
   input[type='radio']:checked + label::before {
-    border: 1px solid var(--gray, #ccc);
+    border: 1px solid var(--gray, #d3cec5);
     border-radius: 50%;
   }
 
@@ -94,8 +94,8 @@
     height: 0.5em;
     top: 0.45em;
     left: 0.25em;
-    background: var(--accent-color, #282828);
-    border: 1px solid var(--accent-color, #282828);
+    background: var(--accent-color, #2d2923);
+    border: 1px solid var(--accent-color, #2d2923);
     border-radius: 50%;
     transform: scale(0);
   }
@@ -106,16 +106,16 @@
   }
 
   input[type='radio']:focus + label::before {
-    /* box-shadow: 0 0 0 1px var(--accent-color, #282828); */
+    /* box-shadow: 0 0 0 1px var(--accent-color, #2d2923); */
     border-radius: 50%;
   }
 
   input[type='radio']:disabled + label {
-    color: darken(var(--gray, #ccc), 10);
+    color: darken(var(--gray, #d3cec5), 10);
   }
 
   input[type='radio']:disabled + label::before {
-    background: var(--gray, #ccc);
+    background: var(--gray, #d3cec5);
   }
   /* gravy */
 
@@ -136,7 +136,7 @@
   }
 
   input[type='radio']:focus + label::before {
-    /* box-shadow: 0 0px 8px var(--accent-color, #282828); */
+    /* box-shadow: 0 0px 8px var(--accent-color, #2d2923); */
     border-radius: 50%;
   }
 </style>

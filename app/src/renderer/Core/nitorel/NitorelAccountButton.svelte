@@ -295,13 +295,13 @@
       animation: nitorel-pulse 1s ease-in-out infinite;
     }
     &[data-state='ok'] {
-      color: #2f6a3d;
-      background: light-dark(#e3f1e6, rgba(95, 154, 110, 0.18));
-      border-color: #2f6a3d;
+      color: #534f48;
+      background: light-dark(#e5eeed, rgba(130, 126, 118, 0.18));
+      border-color: #534f48;
     }
     &[data-state='fail'] {
-      color: light-dark(#8a5a00, #f3cf7a);
-      background: light-dark(#fff3d6, rgba(243, 207, 122, 0.14));
+      color: light-dark(#4a4640, #e7bb87);
+      background: light-dark(#f9eedc, rgba(231, 187, 135, 0.14));
       border-color: currentColor;
     }
   }
@@ -341,27 +341,27 @@
     }
 
     &[data-tone='ok'] {
-      color: #2f6a3d;
-      background: light-dark(#e3f1e6, rgba(95, 154, 110, 0.18));
-      border-color: light-dark(#a9d2b3, rgba(95, 154, 110, 0.45));
+      color: #534f48;
+      background: light-dark(#e5eeed, rgba(130, 126, 118, 0.18));
+      border-color: light-dark(#8dccee, rgba(130, 126, 118, 0.45));
     }
     &[data-tone='busy'] {
-      color: light-dark(#6b5a3a, #e9d3ad);
+      color: light-dark(#57534d, #f4cfa2);
       background: light-dark(#fbf1df, rgba(242, 196, 141, 0.14));
-      border-color: light-dark(#ecd3a8, rgba(242, 196, 141, 0.35));
+      border-color: light-dark(#f4cea0, rgba(242, 196, 141, 0.35));
       .dot {
         animation: nitorel-pulse 1s ease-in-out infinite;
       }
     }
     &[data-tone='warn'] {
-      color: light-dark(#8a5a00, #f3cf7a);
-      background: light-dark(#fff3d6, rgba(243, 207, 122, 0.14));
-      border-color: light-dark(#f0d18a, rgba(243, 207, 122, 0.4));
+      color: light-dark(#4a4640, #e7bb87);
+      background: light-dark(#f9eedc, rgba(231, 187, 135, 0.14));
+      border-color: light-dark(#eec18b, rgba(231, 187, 135, 0.4));
     }
     &[data-tone='muted'] {
-      color: light-dark(#6f6a62, #b9b2a6);
-      background: light-dark(#f1ece3, rgba(185, 178, 166, 0.12));
-      border-color: light-dark(#ddd4c4, rgba(185, 178, 166, 0.3));
+      color: light-dark(#6e6a63, #b6b1a8);
+      background: light-dark(#f9eddb, rgba(182, 177, 168, 0.12));
+      border-color: light-dark(#d7d2c9, rgba(182, 177, 168, 0.3));
     }
   }
 

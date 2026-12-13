@@ -253,9 +253,9 @@
     </radialGradient>
 
     <linearGradient id="trailGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#4A90E2;stop-opacity:0.9" />
-      <stop offset="50%" style="stop-color:#4A90E2;stop-opacity:0.6" />
-      <stop offset="100%" style="stop-color:#4A90E2;stop-opacity:0" />
+      <stop offset="0%" style="stop-color:#57a3d4;stop-opacity:0.9" />
+      <stop offset="50%" style="stop-color:#57a3d4;stop-opacity:0.6" />
+      <stop offset="100%" style="stop-color:#57a3d4;stop-opacity:0" />
     </linearGradient>
 
     <mask id="vignetteMask">
@@ -287,39 +287,39 @@
     border-radius: 9px;
     background: radial-gradient(
       453.65% 343.29% at 50.04% 0%,
-      #6cd2ff 0%,
-      #0096f3 69.23%,
-      #0063ff 93.37%
+      #88c5e5 0%,
+      #4a84aa 69.23%,
+      #4d8ab2 93.37%
     );
     background: radial-gradient(
       453.65% 343.29% at 50.04% 0%,
-      color(display-p3 0.5263 0.8157 0.9904) 0%,
-      color(display-p3 0 0.5764 0.9232) 69.23%,
-      color(display-p3 0.0275 0.3804 1) 93.37%
+      rgb(136, 197, 229) 0%,
+      rgb(74, 132, 170) 69.23%,
+      rgb(77, 138, 178) 93.37%
     );
 
     //inner shadow top shine
     box-shadow:
-      0 -0.5px 1px 0 rgba(119, 189, 255, 0.15) inset,
+      0 -0.5px 1px 0 rgba(140, 202, 235, 0.15) inset,
       0 1px 1px 0 #fff inset,
-      0 12px 5px 0 #3e4750,
-      0 7px 4px 0 rgba(62, 71, 80, 0.01),
-      0 3px 3px 0 rgba(62, 71, 80, 0.01),
-      0 1px 2px 0 rgba(62, 71, 80, 0.01),
-      0 1px 1px 0 #000,
-      0 1px 1px 0 rgba(0, 0, 0, 0.01),
-      0 1px 1px 0 rgba(0, 0, 0, 0.02),
-      0 0 1px 0 rgba(0, 0, 0, 0.04);
+      0 12px 5px 0 #4c4842,
+      0 7px 4px 0 rgba(76, 72, 66, 0.01),
+      0 3px 3px 0 rgba(76, 72, 66, 0.01),
+      0 1px 2px 0 rgba(76, 72, 66, 0.01),
+      0 1px 1px 0 #1b1712,
+      0 1px 1px 0 rgba(27, 23, 18, 0.01),
+      0 1px 1px 0 rgba(27, 23, 18, 0.02),
+      0 0 1px 0 rgba(27, 23, 18, 0.04);
     box-shadow:
-      0 -0.5px 1px 0 color(display-p3 0.5294 0.7333 0.9961 / 0.15) inset,
+      0 -0.5px 1px 0 rgba(140, 202, 235, 0.15) inset,
       0 1px 1px 0 color(display-p3 1 1 1) inset,
-      0 12px 5px 0 color(display-p3 0.251 0.2784 0.3098 / 0),
-      0 7px 4px 0 color(display-p3 0.251 0.2784 0.3098 / 0.01),
-      0 3px 3px 0 color(display-p3 0.251 0.2784 0.3098 / 0.01),
-      0 1px 2px 0 color(display-p3 0.251 0.2784 0.3098 / 0.01),
-      0 1px 1px 0 color(display-p3 0 0 0 / 0),
-      0 1px 1px 0 color(display-p3 0 0 0 / 0.01),
-      0 1px 1px 0 color(display-p3 0 0 0 / 0.02),
-      0 0 1px 0 color(display-p3 0 0 0 / 0.04);
+      0 12px 5px 0 rgba(76, 72, 66, 0),
+      0 7px 4px 0 rgba(76, 72, 66, 0.01),
+      0 3px 3px 0 rgba(76, 72, 66, 0.01),
+      0 1px 2px 0 rgba(76, 72, 66, 0.01),
+      0 1px 1px 0 rgba(27, 23, 18, 0),
+      0 1px 1px 0 rgba(27, 23, 18, 0.01),
+      0 1px 1px 0 rgba(27, 23, 18, 0.02),
+      0 0 1px 0 rgba(27, 23, 18, 0.04);
   }
 </style>

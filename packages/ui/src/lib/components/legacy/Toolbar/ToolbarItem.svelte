@@ -34,7 +34,7 @@
   {#if type == 'return'}
     <div class="item-return" class:disabled={!url}>
       <div class="icon-wrapper">
-        <Icon name="arrowbackup" color={active ? '#ffffff' : '#e173a8'} />
+        <Icon name="arrowbackup" color={active ? '#ffffff' : '#d2838a'} />
       </div>
       {name}
     </div>
@@ -50,7 +50,7 @@
       <div class="right">
         <span class="service">{name}</span>
         <div class="icon-wrapper">
-          <Icon name="search" color={active ? '#FFFFFF' : '#e173a8'} />
+          <Icon name="search" color={active ? '#FFFFFF' : '#d2838a'} />
         </div>
       </div>
     </div>
@@ -64,7 +64,7 @@
       <div class="right">
         <span class="service">{name}</span>
         <div class="icon-wrapper">
-          <Icon name="sparkles" color={active ? '#FFFFFF' : '#e173a8'} />
+          <Icon name="sparkles" color={active ? '#FFFFFF' : '#d2838a'} />
         </div>
       </div>
     </div>
@@ -80,7 +80,7 @@
           {generateRootDomain(url)}
         </div>
         <div class="icon-wrapper">
-          <Icon name="arrow" color={active ? '#FFFFFF' : '#000000'} />
+          <Icon name="arrow" color={active ? '#FFFFFF' : '#1b1712'} />
         </div>
       </div>
     </div>
@@ -94,7 +94,7 @@
       <div class="right">
         <div class="service">Doğrudan Aç</div>
         <div class="icon-wrapper">
-          <Icon name="arrow" color={active ? '#FFFFFF' : '#e173a8'} />
+          <Icon name="arrow" color={active ? '#FFFFFF' : '#d2838a'} />
         </div>
       </div>
     </div>
@@ -108,14 +108,14 @@
     font-size: 14px;
     border-radius: 4px;
     &:hover {
-      background: #fdd8ea;
+      background: #f8e3dd;
     }
 
     .item-return {
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #e173a8;
+      color: #d2838a;
       .icon-wrapper {
         display: flex;
         align-items: center;
@@ -124,7 +124,7 @@
     }
     &.active {
       color: #ffffff;
-      background: #f73b95;
+      background: #c76a75;
 
       .icon-wrapper {
         opacity: 1;
@@ -186,7 +186,7 @@
       flex-shrink: 1;
       flex-basis: 100%; // Adjust this value based on your design needs
       overflow: hidden; // Hide overflow
-      -webkit-mask-image: linear-gradient(to right, #000 95%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, #1b1712 95%, transparent 100%);
       .title {
         display: flex;
         white-space: nowrap;
@@ -214,7 +214,7 @@
       gap: 4px;
       justify-content: center;
       align-items: center;
-      color: #e173a8;
+      color: #d2838a;
       .icon-wrapper {
         display: flex;
         align-items: center;

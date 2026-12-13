@@ -117,12 +117,12 @@
     padding: 0;
     // border-radius: 18px;
     // overflow: hidden;
-    // background: light-dark(#ffffff73, rgba(13, 20, 34, 0.45));
+    // background: light-dark(#ffffff73, rgba(29, 25, 20, 0.45));
     // backdrop-filter: blur(10px);
-    // border: 0.5px solid light-dark(rgba(0, 0, 0, 0.1), rgba(71, 85, 105, 0.3));
+    // border: 0.5px solid light-dark(rgba(27, 23, 18, 0.1), rgba(94, 90, 83, 0.3));
     // box-shadow:
-    //   0 4px 30px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.25)),
-    //   0 2px 10px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2));
+    //   0 4px 30px light-dark(rgba(27, 23, 18, 0.1), rgba(27, 23, 18, 0.25)),
+    //   0 2px 10px light-dark(rgba(27, 23, 18, 0.1), rgba(27, 23, 18, 0.2));
   }
 
   .overlay-debug {
@@ -139,16 +139,16 @@
     }
 
     button {
-      background: light-dark(#fff, #0e1524);
+      background: light-dark(#fff, #1d1914);
       border: none;
       padding: 0.25rem 0.5rem;
       border-radius: 8px;
       pointer-events: all;
       font-size: 1rem;
-      color: light-dark(#333, #e9ecf3);
+      color: light-dark(#38342e, #f4efe5);
 
       &:hover {
-        background: light-dark(#f0f0f0, #283549);
+        background: light-dark(#f7f2e8, #3d3833);
       }
     }
   }

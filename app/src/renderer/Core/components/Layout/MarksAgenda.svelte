@@ -335,8 +335,8 @@
     flex-direction: column;
     height: 100%;
     min-height: 0;
-    color: light-dark(#1b1712, #e8e6e1);
-    background: light-dark(#fbf6ec, #14161c);
+    color: light-dark(#1b1712, #ebe6dd);
+    background: light-dark(#fbf6ec, #1d1914);
     border-radius: 12px;
     overflow: hidden;
   }
@@ -448,7 +448,7 @@
     }
 
     &.today h3 {
-      color: light-dark(#c2410c, #fb923c);
+      color: light-dark(#9c6833, #d49d63);
     }
 
     &.overdue h3 {
@@ -492,7 +492,7 @@
 
     input:focus,
     select:focus {
-      outline: 2px solid light-dark(#c2410c, #fb923c);
+      outline: 2px solid light-dark(#9c6833, #d49d63);
       outline-offset: -1px;
     }
   }
@@ -567,8 +567,8 @@
     border: 1.5px solid light-dark(rgba(27, 23, 18, 0.5), rgba(255, 255, 255, 0.4));
 
     .done & {
-      background: light-dark(#1b1712, #e8e6e1);
-      color: light-dark(#fbf6ec, #14161c);
+      background: light-dark(#1b1712, #ebe6dd);
+      color: light-dark(#fbf6ec, #1d1914);
       border-color: transparent;
     }
 

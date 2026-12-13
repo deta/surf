@@ -75,10 +75,10 @@
       y2="59.3459"
       gradientUnits="userSpaceOnUse"
     >
-      <stop stop-color="#F1B36A" />
-      <stop offset="0.348958" stop-color="#D54876" />
-      <stop offset="0.71875" stop-color="#62175D" />
-      <stop offset="0.859375" stop-color="#250431" />
+      <stop stop-color="#dab17f" />
+      <stop offset="0.348958" stop-color="#b9636d" />
+      <stop offset="0.71875" stop-color="#413d37" />
+      <stop offset="0.859375" stop-color="#1f1b16" />
       <stop offset="0.984375" stop-color="black" />
     </linearGradient>
     <radialGradient
@@ -90,9 +90,9 @@
       gradientTransform="translate(47.941 83.3123) rotate(-91.93) scale(76.2513 134.068)"
     >
       <stop offset="0.520833" stop-color="black" />
-      <stop offset="0.614583" stop-color="#7D3079" />
-      <stop offset="0.739583" stop-color="#E642DD" />
-      <stop offset="0.885417" stop-color="#EEA8B6" />
+      <stop offset="0.614583" stop-color="#5c5851" />
+      <stop offset="0.739583" stop-color="#c06771" />
+      <stop offset="0.885417" stop-color="#eea8ae" />
     </radialGradient>
     <radialGradient
       id="paint2_radial_91_3275"
@@ -103,15 +103,15 @@
       gradientTransform="translate(44.5115 70.2305) rotate(-91.6106) scale(61.8326 108.717)"
     >
       <stop offset="0.291667" stop-color="black" />
-      <stop offset="0.515625" stop-color="#490CAB" />
-      <stop offset="0.75" stop-color="#C63AF8" />
-      <stop offset="0.911458" stop-color="#FFB6F7" />
+      <stop offset="0.515625" stop-color="#605c56" />
+      <stop offset="0.75" stop-color="#c76a75" />
+      <stop offset="0.911458" stop-color="#f4c2c3" />
     </radialGradient>
     <linearGradient id="glow_gradient" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#FF47DB">
+      <stop offset="0%" stop-color="#ce7881">
         <animate
           attributeName="stop-color"
-          values="#FF47DB; #EC3879; #9F55E1; #9B33F2; rgba(0, 127, 194, 0.59); #FF47DB"
+          values="#ce7881; #bf6670; #ca6c77; #bf6670; rgba(62, 105, 131, 0.59); #ce7881"
           dur="10s"
           repeatCount="indefinite"
         />

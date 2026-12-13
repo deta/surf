@@ -51,14 +51,14 @@
     justify-items: center;
     outline: none;
     background: transparent;
-    color: #b5bbc7;
+    color: #c5c0b8;
     padding: 0.25rem 0.5rem;
     font-size: 13px;
     gap: 0.25rem;
     border-radius: 9px;
 
     &:hover:not(&:disabled) {
-      background: #e1e0f0;
+      background: #e2eded;
     }
 
     &:disabled {
@@ -73,10 +73,10 @@
       &:active {
         scale: 0.95;
         opacity: 1;
-        --bg: linear-gradient(to top, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.12));
+        --bg: linear-gradient(to top, rgba(27, 23, 18, 0.1), rgba(27, 23, 18, 0.12));
       }
       &.active {
-        --bg: linear-gradient(to top, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.12));
+        --bg: linear-gradient(to top, rgba(27, 23, 18, 0.1), rgba(27, 23, 18, 0.12));
       }
     }
 
@@ -86,7 +86,7 @@
   }
 
   :global([data-button-root].active) {
-    background: #e1e0f0 !important;
-    color: #4856a6 !important;
+    background: #e2eded !important;
+    color: #4982a5 !important;
   }
 </style>

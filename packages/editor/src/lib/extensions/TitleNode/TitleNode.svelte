@@ -43,7 +43,7 @@
 
     &.empty::before {
       content: attr(data-placeholder);
-      color: var(--text-muted, #9ca3af);
+      color: var(--text-muted, #ada8a0);
       font-weight: inherit;
       pointer-events: none;
       position: absolute;
@@ -66,7 +66,7 @@
       padding: 0.5rem 0 !important;
       border: none !important;
       outline: none !important;
-      color: var(--text-primary, #1a1a1a) !important;
+      color: var(--text-primary, #1f1b16) !important;
       background: transparent !important;
       font-family: inherit !important;
       transition: all 0.2s ease !important;
@@ -80,7 +80,7 @@
       }
 
       &::selection {
-        background-color: var(--selection-bg, rgba(59, 130, 246, 0.15)) !important;
+        background-color: var(--selection-bg, rgba(89, 166, 216, 0.15)) !important;
       }
 
       text-rendering: optimizeLegibility !important;

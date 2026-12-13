@@ -53,7 +53,7 @@
       border-radius: 8px;
 
       &:hover {
-        background: rgba(0, 0, 0, 0.05);
+        background: rgba(27, 23, 18, 0.05);
       }
 
       > label {
@@ -92,7 +92,7 @@
         max-height: var(--closed-height, 20rem);
         overflow: hidden;
 
-        mask-image: linear-gradient(to bottom, #000 80%, #00000000 100%);
+        mask-image: linear-gradient(to bottom, #1b1712 80%, #1b171200 100%);
       }
       .icon {
         rotate: -90deg;

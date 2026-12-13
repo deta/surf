@@ -163,11 +163,11 @@
     }
 
     :global(.custom) & {
-      --squircle-fill: color-mix(in hsl, var(--base-color), hsl(0, 80%, 90%)) !important;
+      --squircle-fill: color-mix(in hsl, var(--base-color), rgb(247, 215, 212)) !important;
     }
 
     :global(.custom.dark) & {
-      --squircle-fill: color-mix(in hsl, var(--base-color), hsl(0, 80%, 0%)) !important;
+      --squircle-fill: color-mix(in hsl, var(--base-color), rgb(27, 23, 18)) !important;
     }
     & > * {
       cursor: pointer;

@@ -543,7 +543,7 @@
     padding-bottom: calc(0.4em - 1px);
     padding-inline: 0.6rem;
     width: fit-content;
-    background: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08));
+    background: light-dark(rgba(27, 23, 18, 0.06), rgba(255, 255, 255, 0.08));
     margin-right: 3px;
     cursor: default;
     letter-spacing: 0.1em;
@@ -570,7 +570,7 @@
       width: 1em;
       height: 1em;
       flex-shrink: 0;
-      color: light-dark(#0e53a3, #d1d1c2);
+      color: light-dark(#5e5a53, #d0ccc3);
     }
 
     &.wide {
@@ -594,16 +594,16 @@
     }
 
     &.active {
-      background: light-dark(#e4d3fd, #374151);
-      border: 1px solid light-dark(#aa8df2, #4b5565);
+      background: light-dark(#f7ddd9, #48443e);
+      border: 1px solid light-dark(#8ecef0, #5e5a53);
 
       &:hover {
-        background: light-dark(rgba(183, 198, 218, 0.2), rgba(183, 198, 218, 0.2));
+        background: light-dark(rgba(160, 214, 241, 0.2), rgba(160, 214, 241, 0.2));
       }
     }
 
     &:hover {
-      background: light-dark(rgba(183, 198, 218, 0.2), rgba(183, 198, 218, 0.2));
+      background: light-dark(rgba(160, 214, 241, 0.2), rgba(160, 214, 241, 0.2));
     }
   }
 

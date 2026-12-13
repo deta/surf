@@ -463,7 +463,7 @@
       }
 
       &.option.active {
-        background: rgba(0, 0, 0, 0.06);
+        background: rgba(27, 23, 18, 0.06);
       }
 
       &:hover {
@@ -487,15 +487,21 @@
     width: 100%;
 
     &.has-left-overflow .horizontal-list {
-      mask-image: linear-gradient(to right, transparent 0%, #000 2%, #000 98%, transparent 100%);
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #1b1712 2%,
+        #1b1712 98%,
+        transparent 100%
+      );
     }
 
     &.has-right-overflow:not(.has-left-overflow) .horizontal-list {
-      mask-image: linear-gradient(to right, #000 95%, transparent 100%);
+      mask-image: linear-gradient(to right, #1b1712 95%, transparent 100%);
     }
 
     &.has-left-overflow:not(.has-right-overflow) .horizontal-list {
-      mask-image: linear-gradient(to right, transparent 0%, #000 5%);
+      mask-image: linear-gradient(to right, transparent 0%, #1b1712 5%);
     }
   }
 
@@ -628,8 +634,8 @@
     text-align: center;
     padding: 6px 6px 7px 6px;
     border-radius: 5px;
-    color: rgba(85, 87, 92, 1);
-    background: rgba(85, 87, 92, 0.2);
+    color: rgba(94, 90, 83, 1);
+    background: rgba(94, 90, 83, 0.2);
     align-items: center;
     justify-content: center;
   }
