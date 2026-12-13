@@ -211,7 +211,7 @@
         onclick={() =>
           sync.status === 'pro-required' ? window.api.openURL(PRICING, true) : sync.sync()}
       >
-        <span class="dot"></span>{badge.text}
+        <span class="dot"></span><span class="label">{badge.text}</span>
       </button>
     {/if}
     <button
@@ -226,12 +226,42 @@
     </button>
   {:else}
     <button class="sign-in" disabled={busy} onclick={handleSignIn}>
-      {busy ? 'Giriş bekleniyor…' : 'Nitorel ile giriş'}
+      {#if busy}Giriş bekleniyor…{:else}<span class="long">Nitorel ile giriş</span><span
+          class="short">Giriş</span
+        >{/if}
     </button>
   {/if}
 </div>
 
 <style lang="scss">
+  /* The navigation bar is a size container (NavigationBar.svelte): when it gets narrow, e.g.
+     with the side panel open, labels give way to icons instead of overlapping each other. */
+  .short {
+    display: none;
+  }
+  @container navbar (max-width: 860px) {
+    .clip {
+      padding: 4px 7px;
+      span {
+        display: none;
+      }
+    }
+    .sync-badge {
+      padding: 6px;
+      .label {
+        display: none;
+      }
+    }
+    .sign-in {
+      .long {
+        display: none;
+      }
+      .short {
+        display: inline;
+      }
+    }
+  }
+
   .nitorel-account {
     display: flex;
     align-items: center;

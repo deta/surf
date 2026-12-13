@@ -3,7 +3,9 @@ const productName = process.env.PRODUCT_NAME || 'Nitorel Surf'
 const params = {
   buildName: process.env.BUILD_TAG ? `${productName}-${process.env.BUILD_TAG}` : productName,
   buildResourcesDir: process.env.BUILD_RESOURCES_DIR,
-  appVersion: process.env.APP_VERSION || '0.0.1'
+  appVersion: process.env.APP_VERSION || '0.0.1',
+  // Package release (Arch pkgrel), shown next to the version in Settings.
+  pkgrel: process.env.APP_PKGREL || ''
 }
 
 function electronBuilderConfig() {
@@ -14,7 +16,8 @@ function electronBuilderConfig() {
       buildResources: params.buildResourcesDir || 'build/resources/prod'
     },
     extraMetadata: {
-      version: params.appVersion
+      version: params.appVersion,
+      ...(params.pkgrel ? { nitorelPkgrel: params.pkgrel } : {})
     },
     files: [
       '!**/backend/target*',

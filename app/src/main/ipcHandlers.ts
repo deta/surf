@@ -12,7 +12,7 @@ import {
   SFFSResource,
   UserSettings
 } from '@deta/types'
-import { getPlatform, isDefaultBrowser } from './utils'
+import { getPackageRelease, getPlatform, isDefaultBrowser } from './utils'
 import { resolveContainedFile } from './pathPolicy'
 import { updateTabOrientationMenuItem } from './appMenu'
 import { createSettingsWindow, getSettingsWindow } from './settingsWindow'
@@ -264,8 +264,10 @@ function setupIpcHandlers(backendRootPath: string) {
   IPC_EVENTS_MAIN.getAppInfo.handle(async (event) => {
     if (!validateIPCSender(event)) return null
 
+    const version = process.env.APP_VERSION ?? app.getVersion()
+    const pkgrel = getPackageRelease()
     return {
-      version: process.env.APP_VERSION ?? app.getVersion(),
+      version: pkgrel ? `${version}-${pkgrel}` : version,
       platform: getPlatform()
     } as ElectronAppInfo
   })

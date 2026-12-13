@@ -261,7 +261,6 @@ export class TabsService extends EventEmitterBase<TabsServiceEmitterEvents> {
     } else {
       this.activeTabId = null
     }
-
   }
 
   private async getLastTabIndex(): Promise<number> {
@@ -534,7 +533,16 @@ export class TabsService extends EventEmitterBase<TabsServiceEmitterEvents> {
     }
   }
 
-  async delete(id: string, userAction = false, spawnSmoke = true) {
+  /**
+   * Removes a tab. With `keepView` the tab's view survives (it is being moved, e.g. to the
+   * sidebar): it is neither closed nor added to the reopen history.
+   */
+  async delete(
+    id: string,
+    userAction = false,
+    spawnSmoke = true,
+    opts: { keepView?: boolean } = {}
+  ) {
     try {
       this.log.debug('Deleting tab with id:', id)
 
@@ -542,7 +550,7 @@ export class TabsService extends EventEmitterBase<TabsServiceEmitterEvents> {
       const tabIdx = this.tabs.findIndex((t) => t.id === id)
       if (tab) {
         this.tabs = this.tabs.filter((t) => t.id !== id)
-        this.closedTabs.push(tab.dataValue)
+        if (!opts.keepView) this.closedTabs.push(tab.dataValue)
         this.activatedTabs = this.activatedTabs.filter((tabId) => tabId !== id)
         this.lifecycle.forget(id)
 
@@ -558,7 +566,7 @@ export class TabsService extends EventEmitterBase<TabsServiceEmitterEvents> {
         }
 
         tab.onDestroy()
-        this.viewManager.releaseClosedTabView(tab.view)
+        if (!opts.keepView) this.viewManager.releaseClosedTabView(tab.view)
       } else {
         this.log.warn(`Tab with id "${id}" not found`)
       }
@@ -597,7 +605,10 @@ export class TabsService extends EventEmitterBase<TabsServiceEmitterEvents> {
       this.log.debug('Setting active tab to id:', id)
 
       this.activeTabId = id
-      this.lifecycle.select(id && this.tabs.some((tab) => tab.id === id) ? id : null, performance.now())
+      this.lifecycle.select(
+        id && this.tabs.some((tab) => tab.id === id) ? id : null,
+        performance.now()
+      )
 
       if (id) {
         const tab = this.tabs.find((t) => t.id === id)
@@ -832,10 +843,14 @@ export class TabsService extends EventEmitterBase<TabsServiceEmitterEvents> {
           pinned: tab.pinned,
           mounted: !!view.webContents && !view.isPermanentlyClosed,
           externalPage: view.typeValue === ViewType.Page,
-          protectedView: view.uiLocationValue !== ViewLocation.Tab ||
-            view.permanentlyActiveValue || view.isFocusedValue || view.isFullScreenValue ||
+          protectedView:
+            view.uiLocationValue !== ViewLocation.Tab ||
+            view.permanentlyActiveValue ||
+            view.isFocusedValue ||
+            view.isFullScreenValue ||
             this.viewManager.activeViewIdValue === view.id ||
-            this.viewManager.shouldHideViewsValue || protectedIds.has(view.id),
+            this.viewManager.shouldHideViewsValue ||
+            protectedIds.has(view.id),
           loading: view.isLoadingValue,
           mediaReported: view.isMediaPlayingValue,
           formActivityObserved: view.hasObservedFormActivity,

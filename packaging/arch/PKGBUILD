@@ -28,7 +28,8 @@ build() {
   rm -rf app/dist/linux-unpacked
   yarn install --frozen-lockfile
   TURBO_TELEMETRY_DISABLED=1 APP_VERSION="$pkgver" yarn build
-  (cd app && APP_VERSION="$pkgver" LINUX_TARGETS=dir npx electron-builder --linux dir --x64 \
+  # APP_PKGREL only labels the build in Settings (0.2.0-2); the app version stays $pkgver.
+  (cd app && APP_VERSION="$pkgver" APP_PKGREL="$pkgrel" LINUX_TARGETS=dir npx electron-builder --linux dir --x64 \
     --config build/electron-builder-config.js --publish never)
   [[ -x app/dist/linux-unpacked/nitorel-surf ]]
 }

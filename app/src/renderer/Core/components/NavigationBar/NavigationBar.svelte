@@ -315,6 +315,8 @@
     gap: 0.5rem;
     align-items: center;
     justify-content: space-between;
+    /* Lets the bar's buttons (Ajanda, Marks'a ekle, sync) collapse to icons when narrow. */
+    container: navbar / inline-size;
 
     transition: background 123ms ease-out;
 
@@ -350,6 +352,12 @@
 
     &.navbar {
       height: 42px;
+    }
+
+    @container navbar (max-width: 860px) {
+      :global(.nitorel-agenda span) {
+        display: none;
+      }
     }
 
     .breadcrumbs {

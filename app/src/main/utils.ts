@@ -1,7 +1,7 @@
 import { app } from 'electron'
 import { execSync } from 'child_process'
 import path from 'path'
-import { promises as fsp } from 'fs'
+import { promises as fsp, readFileSync } from 'fs'
 import mimeTypes from 'mime-types'
 
 export let isAppSetup = false
@@ -159,4 +159,17 @@ export async function checkFileExists(path: string) {
  */
 export function getContentType(filePath: string) {
   return mimeTypes.lookup(filePath) || 'text/plain'
+}
+
+let packageRelease: string | null | undefined
+/** Arch pkgrel written into the packaged package.json by electron-builder, if any. */
+export const getPackageRelease = (): string | null => {
+  if (packageRelease !== undefined) return packageRelease
+  packageRelease = null
+  try {
+    const pkg = JSON.parse(readFileSync(path.join(app.getAppPath(), 'package.json'), 'utf8'))
+    const rel = typeof pkg.nitorelPkgrel === 'string' ? pkg.nitorelPkgrel.trim() : ''
+    if (/^[0-9]+(\.[0-9]+)?$/.test(rel)) packageRelease = rel
+  } catch {}
+  return packageRelease
 }

@@ -27,6 +27,9 @@
     flex-shrink: 1;
     &.shrink {
       min-width: 0;
+      /* What does not fit is clipped here instead of sliding under the next group. */
+      overflow: clip;
+      overflow-clip-margin: 4px;
     }
 
     &.fullWidth {

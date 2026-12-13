@@ -29,6 +29,27 @@
 
   const REFRESH_MS = 60_000
 
+  // Son başarılı liste: ağ yokken (ya da Nitorel'e ulaşılamazken) bu gösterilir.
+  // Oturum kapanınca ya da Marks kapatılınca silinir.
+  const CACHE_KEY = 'nitorel-agenda-cache-v1'
+  type AgendaCache = { savedAt: number; version: number; tasks: Task[]; projects: Project[] }
+  const readCache = (): AgendaCache | null => {
+    try {
+      const c = JSON.parse(localStorage.getItem(CACHE_KEY) ?? 'null')
+      return c && Array.isArray(c.tasks) && Array.isArray(c.projects) ? c : null
+    } catch {
+      return null
+    }
+  }
+  const writeCache = (c: AgendaCache) => {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify(c))
+    } catch {}
+  }
+  const clearCache = () => localStorage.removeItem(CACHE_KEY)
+  // Önbellekten gösterilirken son başarılı güncellemenin zamanı; çevrimiçiyken null.
+  let offlineSince = $state<number | null>(null)
+
   let state = $state<'loading' | 'ready' | 'signed-out' | 'disabled' | 'failed'>('loading')
   let tasks = $state<Task[]>([])
   let version = 0
@@ -92,15 +113,51 @@
       tasks = result.tasks
       projects = result.projects ?? []
       version = result.version
+      offlineSince = null
       state = 'ready'
-    } else if (!quiet || state !== 'ready') {
-      state = result.reason
+      writeCache({
+        savedAt: Date.now(),
+        version,
+        tasks: $state.snapshot(tasks),
+        projects: $state.snapshot(projects)
+      })
+      return
+    }
+    if (result.reason !== 'failed') {
+      clearCache()
+      offlineSince = null
+      if (!quiet || state !== 'ready' || result.reason === 'signed-out') state = result.reason
+      return
+    }
+    // Ulaşılamadı: ekranda liste varsa kalır, yoksa son kayıtlı liste gösterilir.
+    if (state === 'ready') {
+      offlineSince ??= readCache()?.savedAt ?? Date.now()
+      return
+    }
+    const cache = readCache()
+    if (cache) {
+      tasks = cache.tasks
+      projects = cache.projects
+      version = cache.version
+      offlineSince = cache.savedAt
+      state = 'ready'
+    } else {
+      state = 'failed'
     }
   }
 
+  const offline = $derived(offlineSince !== null)
+  const offlineLabel = $derived(
+    offlineSince === null
+      ? ''
+      : isSameDay(new Date(offlineSince), now)
+        ? format(new Date(offlineSince), 'HH:mm')
+        : format(new Date(offlineSince), 'd MMM HH:mm', { locale: tr })
+  )
+
   async function toggle(task: Task) {
     const setter = api().nitorelMarksTaskDone
-    if (!setter || busy[task.id]) return
+    if (!setter || busy[task.id] || offline) return
     const done = !task.done
     busy = { ...busy, [task.id]: true }
     task.done = done
@@ -176,9 +233,11 @@
     const timer = setInterval(() => void load(true), REFRESH_MS)
     const onFocus = () => void load(true)
     window.addEventListener('focus', onFocus)
+    window.addEventListener('online', onFocus)
     return () => {
       clearInterval(timer)
       window.removeEventListener('focus', onFocus)
+      window.removeEventListener('online', onFocus)
     }
   })
 </script>
@@ -189,7 +248,8 @@
       class="check"
       aria-label={task.done ? 'Yapılmadı olarak işaretle' : 'Yapıldı olarak işaretle'}
       aria-pressed={task.done}
-      disabled={busy[task.id]}
+      disabled={busy[task.id] || offline}
+      title={offline ? 'Çevrimdışı: bağlantı gelince işaretleyebilirsin' : undefined}
       onclick={() => toggle(task)}
     >
       {#if task.done}<Icon name="check" size="0.8rem" />{/if}
@@ -250,6 +310,12 @@
         <button class="primary" onclick={() => load()}>Tekrar dene</button>
       </div>
     {:else}
+      {#if offline}
+        <div class="offline">
+          <span>Çevrimdışı · son güncelleme {offlineLabel}</span>
+          <button class="link" onclick={() => load(true)}>Tekrar dene</button>
+        </div>
+      {/if}
       {#if overdue.length}
         <div class="day overdue">
           <h3>Gecikmiş <span>{overdue.length}</span></h3>
@@ -266,7 +332,7 @@
           <h3>
             {format(day, 'EEEE', { locale: tr })}
             <span>{format(day, 'd MMMM', { locale: tr })}</span>
-            {#if projects.length && addingDay !== key}
+            {#if projects.length && addingDay !== key && !offline}
               <button
                 class="add"
                 aria-label={`${format(day, 'd MMMM', { locale: tr })} için görev ekle`}
@@ -396,6 +462,19 @@
     &:hover {
       background: light-dark(rgba(27, 23, 18, 0.06), rgba(255, 255, 255, 0.06));
     }
+  }
+
+  .offline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    background: light-dark(#f9eedc, rgba(231, 187, 135, 0.14));
+    border: 1px solid light-dark(rgba(201, 133, 62, 0.35), rgba(231, 187, 135, 0.3));
   }
 
   .week {

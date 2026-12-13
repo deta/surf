@@ -669,7 +669,8 @@ export class BrowserService {
     view.preventUnmountingUntilNextMount()
     view.changePermanentlyActive(true)
 
-    await this.tabsManager.delete(tab.id)
+    // Keep the view alive: a closed view cannot be mounted again and the sidebar stayed blank.
+    await this.tabsManager.delete(tab.id, false, false, { keepView: true })
     this.viewManager.setSidebarState({ open: true, view })
   }
 

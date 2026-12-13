@@ -7,6 +7,7 @@ import { applyCSPToSession } from './csp'
 import { isMac } from '@deta/utils/system'
 import { SettingsWindowTab } from '@deta/types/src/window.types'
 import { SettingsWindowEntrypoint } from './utils'
+import { getUserConfig } from './config'
 
 let settingsWindow: BrowserWindow | undefined
 
@@ -20,11 +21,18 @@ export function createSettingsWindow(tab?: SettingsWindowTab) {
   const settingsWindowSession = session.fromPartition('persist:surf-app-session')
 
   settingsWindow = new BrowserWindow({
-    width: 1000,
-    height: 800,
+    // Resizable with a floor: a fixed-size window on Wayland/Hyprland can be given a
+    // different size by the compositor, which left an unpainted grey strip on the
+    // right and bottom. The page fills whatever size the window ends up with.
+    width: 980,
+    height: 760,
+    minWidth: 760,
+    minHeight: 520,
+    useContentSize: true,
+    backgroundColor: getUserConfig().settings?.app_style === 'dark' ? '#1c1915' : '#fbf6ec',
     fullscreenable: false,
     show: false,
-    resizable: false,
+    resizable: true,
     autoHideMenuBar: true,
     title: 'Ayarlar',
     frame: !isMac(),
@@ -57,19 +65,14 @@ export function createSettingsWindow(tab?: SettingsWindowTab) {
   })
 
   settingsWindow.webContents.on('will-navigate', (event) => {
-    // TODO: should we handle new windows here?
     event.preventDefault()
   })
 
   settingsWindow.webContents.setWindowOpenHandler((details) => {
     const ALLOWED_DOMAINS = [
       'https://nitorel.com',
-      'https://github.com',
-      'https://ollama.com',
-      'https://openrouter.ai',
-      'https://platform.openai.com',
-      'https://console.anthropic.com',
-      'https://aistudio.google.com'
+      'https://surf.nitorel.com',
+      'https://github.com'
     ]
 
     const isAllowedUrl = isAllowedSettingsLink(details.url, ALLOWED_DOMAINS)
