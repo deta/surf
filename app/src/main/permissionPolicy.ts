@@ -28,12 +28,14 @@ export function shouldShortCircuit(permission: string): boolean | null {
     case 'clipboard-sanitized-write':
     case 'mediaKeySystem':
       return true
-    case 'sensors':
-    case 'system-wake-lock':
-    case 'idle-detection':
     case 'pointerLock':
     case 'keyboardLock':
       return null // Explicit site consent via request handler.
+    // Background probes (fingerprinting / analytics) that sites fire on load
+    // with no user intent. Deny silently instead of nagging with a dialog.
+    case 'sensors':
+    case 'system-wake-lock':
+    case 'idle-detection':
     case 'storage-access':
     case 'top-level-storage-access':
     case 'display-capture':
