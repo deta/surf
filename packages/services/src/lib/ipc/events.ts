@@ -196,8 +196,10 @@ export type NitorelAgendaTask = {
   done: boolean
 }
 
+export type NitorelAgendaProject = { id: string; title: string }
+
 export type NitorelAgendaResult =
-  | { ok: true; version: number; tasks: NitorelAgendaTask[] }
+  | { ok: true; version: number; tasks: NitorelAgendaTask[]; projects: NitorelAgendaProject[] }
   | { ok: false; reason: 'signed-out' | 'disabled' | 'failed' }
 
 export interface NitorelMarksAgenda extends IPCEvent {
@@ -207,6 +209,11 @@ export interface NitorelMarksAgenda extends IPCEvent {
 
 export interface NitorelMarksTaskDone extends IPCEvent {
   payload: { version: number; project_id: string; id: string; done: boolean }
+  output: 'ok' | 'conflict' | 'signed-out' | 'failed'
+}
+
+export interface NitorelMarksTaskCreate extends IPCEvent {
+  payload: { version: number; project_id: string; title: string; due_date: string | null }
   output: 'ok' | 'conflict' | 'signed-out' | 'failed'
 }
 
@@ -257,6 +264,7 @@ const IPC_EVENTS = ipcService.registerEvents({
   toggleTabsPosition: ipcService.addEvent<void>('toggle-tabs-position'),
   toggleTheme: ipcService.addEvent<void>('toggle-theme'),
   copyActiveTabUrl: ipcService.addEvent<void>('copy-active-tab-url'),
+  openAgenda: ipcService.addEvent<void>('open-agenda'),
   createNewTab: ipcService.addEvent<void>('create-new-tab'),
   closeActiveTab: ipcService.addEvent<void>('close-active-tab'),
   openOasis: ipcService.addEvent<void>('open-oasis'),
@@ -310,8 +318,10 @@ const IPC_EVENTS = ipcService.registerEvents({
   nitorelCapture: ipcService.addEventWithReturn<NitorelCapture>('nitorel-capture'),
   nitorelOpenApp: ipcService.addEvent<NitorelCaptureTarget>('nitorel-open-app'),
   nitorelMarksAgenda: ipcService.addEventWithReturn<NitorelMarksAgenda>('nitorel-marks-agenda'),
-  nitorelMarksTaskDone: ipcService.addEventWithReturn<NitorelMarksTaskDone>(
-    'nitorel-marks-task-done'
+  nitorelMarksTaskDone:
+    ipcService.addEventWithReturn<NitorelMarksTaskDone>('nitorel-marks-task-done'),
+  nitorelMarksTaskCreate: ipcService.addEventWithReturn<NitorelMarksTaskCreate>(
+    'nitorel-marks-task-create'
   ),
   nitorelClip: ipcService.addEventWithReturn<NitorelClip>('nitorel-clip'),
   nitorelClipperSettingsGet: ipcService.addEventWithReturn<NitorelClipperSettingsGet>(

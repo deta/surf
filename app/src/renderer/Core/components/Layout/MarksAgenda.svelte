@@ -12,15 +12,17 @@
     due_date: string | null
     done: boolean
   }
+  type Project = { id: string; title: string }
   type AgendaResult =
-    | { ok: true; version: number; tasks: Task[] }
+    | { ok: true; version: number; tasks: Task[]; projects: Project[] }
     | { ok: false; reason: 'signed-out' | 'disabled' | 'failed' }
   type DoneInput = { version: number; project_id: string; id: string; done: boolean }
+  type CreateInput = { version: number; project_id: string; title: string; due_date: string | null }
+  type WriteResult = 'ok' | 'conflict' | 'signed-out' | 'failed'
   type Api = {
     nitorelMarksAgenda?: () => Promise<AgendaResult>
-    nitorelMarksTaskDone?: (
-      input: DoneInput
-    ) => Promise<'ok' | 'conflict' | 'signed-out' | 'failed'>
+    nitorelMarksTaskDone?: (input: DoneInput) => Promise<WriteResult>
+    nitorelMarksTaskCreate?: (input: CreateInput) => Promise<WriteResult>
     nitorelOpenApp?: (app: 'dump' | 'marks' | 'day') => void
   }
   const api = () => window.api as unknown as Api
@@ -33,6 +35,16 @@
   let weekOffset = $state(0)
   let showUndated = $state(false)
   let busy = $state<Record<string, boolean>>({})
+  let projects = $state<Project[]>([])
+
+  // Hızlı ekleme: bir günün + düğmesi o güne satır içi bir giriş açar.
+  const LAST_PROJECT_KEY = 'nitorel-agenda-last-project'
+  const TITLE_MAX = 300
+  let addingDay = $state<string | null>(null)
+  let draftTitle = $state('')
+  let draftProject = $state('')
+  let adding = $state(false)
+  let addError = $state('')
 
   const dayKey = (d: Date) => format(d, 'yyyy-MM-dd')
   // Kenar çubuğu günlerce açık kalabilir: "bugün" her yenilemede güncellenir.
@@ -78,6 +90,7 @@
     const result = await fetcher().catch(() => ({ ok: false, reason: 'failed' }) as AgendaResult)
     if (result.ok) {
       tasks = result.tasks
+      projects = result.projects ?? []
       version = result.version
       state = 'ready'
     } else if (!quiet || state !== 'ready') {
@@ -103,6 +116,58 @@
     busy = { ...busy, [task.id]: false }
     void load(true)
   }
+
+  function startAdd(day: string) {
+    addingDay = day
+    draftTitle = ''
+    addError = ''
+    const last = localStorage.getItem(LAST_PROJECT_KEY)
+    draftProject = projects.some((p) => p.id === last) ? last! : (projects[0]?.id ?? '')
+  }
+
+  function cancelAdd() {
+    addingDay = null
+    addError = ''
+  }
+
+  async function submitAdd() {
+    const create = api().nitorelMarksTaskCreate
+    const title = draftTitle.trim()
+    const due = addingDay
+    if (!create || adding || !due || !title || !draftProject) return
+    adding = true
+    addError = ''
+    const send = () => create({ version, project_id: draftProject, title, due_date: due })
+    let result = await send().catch(() => 'failed' as const)
+    if (result === 'conflict') {
+      // Başka bir cihaz Marks'ı değiştirdi: yeni sürümü oku, bir kez daha dene.
+      await load(true)
+      result = await send().catch(() => 'failed' as const)
+    }
+    adding = false
+    if (result === 'ok') {
+      localStorage.setItem(LAST_PROJECT_KEY, draftProject)
+      addingDay = null
+      void load(true)
+    } else if (result === 'signed-out') {
+      addingDay = null
+      state = 'signed-out'
+    } else {
+      addError = 'Görev eklenemedi. Tekrar dene.'
+    }
+  }
+
+  function onAddKey(e: KeyboardEvent) {
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault()
+      void submitAdd()
+    } else if (e.key === 'Escape') {
+      e.stopPropagation()
+      cancelAdd()
+    }
+  }
+
+  const focusOnMount = (node: HTMLElement) => node.focus()
 
   const openMarks = () => api().nitorelOpenApp?.('marks')
 
@@ -195,17 +260,53 @@
       {/if}
 
       {#each days as day (dayKey(day))}
-        {@const list = byDay.get(dayKey(day)) ?? []}
+        {@const key = dayKey(day)}
+        {@const list = byDay.get(key) ?? []}
         <div class="day" class:today={isSameDay(day, today)}>
           <h3>
             {format(day, 'EEEE', { locale: tr })}
             <span>{format(day, 'd MMMM', { locale: tr })}</span>
+            {#if projects.length && addingDay !== key}
+              <button
+                class="add"
+                aria-label={`${format(day, 'd MMMM', { locale: tr })} için görev ekle`}
+                title="Görev ekle"
+                onclick={() => startAdd(key)}
+              >
+                <Icon name="add" size="0.85rem" />
+              </button>
+            {/if}
           </h3>
+          {#if addingDay === key}
+            <div class="quick-add">
+              <input
+                type="text"
+                placeholder="Yeni görev"
+                maxlength={TITLE_MAX}
+                bind:value={draftTitle}
+                onkeydown={onAddKey}
+                disabled={adding}
+                use:focusOnMount
+              />
+              <div class="quick-add-row">
+                <select bind:value={draftProject} disabled={adding} aria-label="Proje">
+                  {#each projects as p (p.id)}
+                    <option value={p.id}>{p.title}</option>
+                  {/each}
+                </select>
+                <button class="primary" onclick={submitAdd} disabled={adding || !draftTitle.trim()}>
+                  {adding ? 'Ekleniyor…' : 'Ekle'}
+                </button>
+                <button class="link" onclick={cancelAdd} disabled={adding}>Vazgeç</button>
+              </div>
+              {#if addError}<p class="add-error">{addError}</p>{/if}
+            </div>
+          {/if}
           {#if list.length}
             <ul>
               {#each list as task (task.id)}{@render taskRow(task)}{/each}
             </ul>
-          {:else}
+          {:else if addingDay !== key}
             <p class="none">Görev yok</p>
           {/if}
         </div>
@@ -353,6 +454,69 @@
     &.overdue h3 {
       color: light-dark(#b91c1c, #f87171);
     }
+  }
+
+  .add {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 6px;
+    opacity: 0.45;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
+      background: light-dark(rgba(27, 23, 18, 0.07), rgba(255, 255, 255, 0.07));
+    }
+  }
+
+  .quick-add {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0.2rem 0 0.4rem;
+
+    input,
+    select {
+      font: inherit;
+      font-size: 0.85rem;
+      color: inherit;
+      background: light-dark(#fff, rgba(255, 255, 255, 0.05));
+      border: 1px solid light-dark(rgba(27, 23, 18, 0.25), rgba(255, 255, 255, 0.18));
+      border-radius: 8px;
+      padding: 0.35rem 0.5rem;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid light-dark(#c2410c, #fb923c);
+      outline-offset: -1px;
+    }
+  }
+
+  .quick-add-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    select {
+      flex: 1;
+      min-width: 0;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  .add-error {
+    margin: 0;
+    font-size: 0.78rem;
+    color: light-dark(#b91c1c, #f87171);
   }
 
   .toggle {

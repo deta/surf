@@ -132,7 +132,10 @@ class AppMenu {
   private getSurfMenu(isMacApp = isMac()): MenuConfig {
     const surfItems = [
       ...(isMacApp
-        ? ([{ label: 'Nitorel Surf Hakkında', role: 'about' }, { type: 'separator' }] as MenuConfig[])
+        ? ([
+            { label: 'Nitorel Surf Hakkında', role: 'about' },
+            { type: 'separator' }
+          ] as MenuConfig[])
         : []),
       {
         label: 'Ayarlar',
@@ -177,7 +180,11 @@ class AppMenu {
     return {
       label: 'Dosya',
       submenu: [
-        ...(isMac() ? ([{ label: 'Pencereyi Kapat', role: 'close', accelerator: 'CmdOrCtrl+Shift+W' }] as MenuConfig[]) : []),
+        ...(isMac()
+          ? ([
+              { label: 'Pencereyi Kapat', role: 'close', accelerator: 'CmdOrCtrl+Shift+W' }
+            ] as MenuConfig[])
+          : []),
         {
           label: 'Yeni Sekme',
           accelerator: 'CmdOrCtrl+T',
@@ -228,6 +235,11 @@ class AppMenu {
           label: 'Adresi Kopyala',
           accelerator: 'CmdOrCtrl+Shift+C',
           click: () => ipcSenders.copyActiveTabURL()
+        },
+        {
+          label: 'Haftalık Ajanda',
+          accelerator: 'CmdOrCtrl+Shift+A',
+          click: () => ipcSenders.openAgenda()
         }
       ]
     }

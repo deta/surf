@@ -212,8 +212,10 @@ export type MarksAgendaTask = {
   done: boolean
 }
 
+export type MarksAgendaProject = { id: string; title: string }
+
 export type MarksAgendaResult =
-  | { ok: true; version: number; tasks: MarksAgendaTask[] }
+  | { ok: true; version: number; tasks: MarksAgendaTask[]; projects: MarksAgendaProject[] }
   | { ok: false; reason: 'signed-out' | 'disabled' | 'failed' }
 
 const isDay = (v: unknown) => v === null || (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v))
@@ -240,8 +242,13 @@ export async function getMarksAgenda(): Promise<MarksAgendaResult> {
       return { ok: false, reason: 'failed' }
 
     const projects = new Map<string, string>()
+    // Projects a task can be added to: the server refuses archived ones, finished ones are skipped.
+    const openProjects: MarksAgendaProject[] = []
     for (const p of body.projects as Array<Record<string, unknown>>) {
-      if (p && typeof p.id === 'string' && typeof p.title === 'string') projects.set(p.id, p.title)
+      if (!p || typeof p.id !== 'string' || typeof p.title !== 'string') continue
+      projects.set(p.id, p.title)
+      if (p.status !== 'archived' && p.status !== 'done')
+        openProjects.push({ id: p.id, title: p.title })
     }
     const tasks: MarksAgendaTask[] = []
     for (const t of body.tasks as Array<Record<string, unknown>>) {
@@ -263,7 +270,7 @@ export async function getMarksAgenda(): Promise<MarksAgendaResult> {
         done: t.done
       })
     }
-    return { ok: true, version: body.version as number, tasks }
+    return { ok: true, version: body.version as number, tasks, projects: openProjects }
   } catch (err) {
     log.error('getMarksAgenda failed', err)
     return { ok: false, reason: 'failed' }
@@ -299,6 +306,41 @@ export async function setMarksTaskDone(input: {
     return answer.status >= 200 && answer.status < 300 && ok ? 'ok' : 'failed'
   } catch (err) {
     log.error('setMarksTaskDone failed', err)
+    return 'failed'
+  }
+}
+
+export const MARKS_TASK_TITLE_MAX = 300
+
+/** Adds a task to a Marks project. A stale version answers 'conflict'. */
+export async function createMarksTask(input: {
+  version: number
+  project_id: string
+  title: string
+  due_date: string | null
+}): Promise<'ok' | 'conflict' | 'signed-out' | 'failed'> {
+  try {
+    const account = await getNitorelAccount()
+    if (!account) return 'signed-out'
+    const answer = await bridgeFetch(
+      `${MARKS_PROJECTS}?${new URLSearchParams({ account: account.id })}`,
+      {
+        method: 'POST',
+        body: {
+          action: 'create_task',
+          project_id: input.project_id,
+          title: input.title,
+          due_date: input.due_date,
+          version: input.version
+        }
+      }
+    )
+    if (answer.status === 409) return 'conflict'
+    if (answer.status === 401) return 'signed-out'
+    const ok = (answer.body as { ok?: unknown } | null)?.ok === true
+    return answer.status >= 200 && answer.status < 300 && ok ? 'ok' : 'failed'
+  } catch (err) {
+    log.error('createMarksTask failed', err)
     return 'failed'
   }
 }
