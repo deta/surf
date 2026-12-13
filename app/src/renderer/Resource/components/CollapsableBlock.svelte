@@ -539,7 +539,7 @@
   }
 
   collapsable-block {
-    border: 1px solid light-dark(oklch(93.1% 0 0), #444);
+    border: 1px solid light-dark(rgb(240, 235, 225), #48443e);
     position: relative;
 
     &[data-resizable='true'] {
@@ -551,7 +551,7 @@
         height: 6px;
         border-radius: 90%;
         cursor: ns-resize;
-        background: light-dark(oklch(93.1% 0 0), oklch(93.1% 0 0));
+        background: light-dark(rgb(240, 235, 225), rgb(240, 235, 225));
         opacity: 0;
         transition: opacity 0.1s ease;
         z-index: 10;
@@ -583,7 +583,7 @@
         right: -1px;
         width: 4px;
         cursor: ew-resize;
-        background: light-dark(#bbb, #444);
+        background: light-dark(#c1bcb3, #48443e);
         opacity: 0;
         transition: opacity 0.1s ease;
         z-index: 10;
@@ -631,24 +631,24 @@
   }
 
   header {
-    background: light-dark(#f3faff, rgb(29 33 44));
+    background: light-dark(#fdfaf5, rgb(40, 36, 31));
   }
 
   footer {
-    background: light-dark(#eaf3fa, rgb(29 33 44));
+    background: light-dark(#f9f4ea, rgb(40, 36, 31));
   }
 
   // Override Tailwind bg-gray classes with light-dark() support
   :global(.collapsable-block.bg-gray-900) {
-    background-color: light-dark(#f9f9f9, #111827) !important;
+    background-color: light-dark(#fdfaf5, #1f1b16) !important;
   }
 
   :global(.collapsable-block .bg-gray-800) {
-    background-color: light-dark(#ffffff, #1f2937) !important;
+    background-color: light-dark(#ffffff, #2f2b26) !important;
   }
 
   :global(.code-container.bg-gray-900) {
-    background-color: light-dark(#f9f9f9, #111827) !important;
+    background-color: light-dark(#fdfaf5, #1f1b16) !important;
   }
 
   // @maxu god forgive me.. who made these resource preview stylings :'(… right… I

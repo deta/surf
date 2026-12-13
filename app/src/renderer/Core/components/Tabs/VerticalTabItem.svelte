@@ -195,19 +195,19 @@
       border: 0.5px solid color(display-p3 1 1 1);
       background: radial-gradient(
         290.88% 100% at 50% 0%,
-        rgba(251, 250, 246, 0.96) 0%,
-        rgba(251, 250, 246, 0.93) 100%
+        rgba(253, 250, 244, 0.96) 0%,
+        rgba(253, 250, 244, 0.93) 100%
       );
       background: radial-gradient(
         290.88% 100% at 50% 0%,
-        rgba(251, 250, 246, 0.96) 0%,
-        rgba(251, 250, 246, 0.93) 100%
+        rgba(253, 250, 244, 0.96) 0%,
+        rgba(253, 250, 244, 0.93) 100%
       );
       box-shadow:
-        0 -0.5px 1px 0 rgba(72, 86, 166, 0.15) inset,
+        0 -0.5px 1px 0 rgba(73, 130, 165, 0.15) inset,
         0 1px 1px 0 #fff inset,
-        0 2px 8px 0 rgba(62, 71, 80, 0.1),
-        0 1px 3px 0 rgba(62, 71, 80, 0.1);
+        0 2px 8px 0 rgba(76, 72, 66, 0.1),
+        0 1px 3px 0 rgba(76, 72, 66, 0.1);
 
       .tab-title {
         color: var(--on-surface-accent);
@@ -221,7 +221,7 @@
       box-shadow:
         inset 0 0 0 0.75px rgba(255, 255, 255, 0.1),
         inset 0 0.5px 0 1px rgba(255, 255, 255, 0.2),
-        inset 0 -0.75px 0 1px rgba(0, 0, 0, 0.01);
+        inset 0 -0.75px 0 1px rgba(27, 23, 18, 0.01);
       transition: none;
     }
 

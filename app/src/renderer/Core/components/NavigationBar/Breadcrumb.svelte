@@ -64,8 +64,8 @@
     &:hover:not(.separator):not(.disabled),
     &.active {
       background: light-dark(
-        var(--overlay-light, rgba(0, 0, 0, 0.04)),
-        var(--overlay-light-dark, rgba(7, 11, 20, 0.22))
+        var(--overlay-light, rgba(27, 23, 18, 0.04)),
+        var(--overlay-light-dark, rgba(27, 23, 18, 0.22))
       );
     }
 

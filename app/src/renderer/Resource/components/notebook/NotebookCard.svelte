@@ -339,7 +339,7 @@
       }
     }
     :global(> .cover-svg) {
-      box-shadow: rgba(99, 99, 99, 0.15) 0px 2px 8px 0px;
+      box-shadow: rgba(105, 101, 94, 0.15) 0px 2px 8px 0px;
       transition: box-shadow 123ms ease-out;
     }
 
@@ -348,7 +348,7 @@
       transform: scale(1.025) rotate3d(1, 2, 4, 1.5deg);
       // NOTE: We shouldnt animate this succer, use ::pseudo element and just animate its opacity instead
       :global(> .cover-svg) {
-        box-shadow: rgba(99, 99, 99, 0.2) 0px 4px 12px 0px;
+        box-shadow: rgba(105, 101, 94, 0.2) 0px 4px 12px 0px;
       }
     }
   }

@@ -7,19 +7,19 @@
 <style lang="scss">
   .loading-box {
     width: 100%;
-    background: light-dark(rgba(255, 255, 255, 0), rgba(7, 11, 20, 0));
+    background: light-dark(rgba(255, 255, 255, 0), rgba(27, 23, 18, 0));
     animation: pulse 1.5s infinite;
   }
 
   @keyframes pulse {
     0% {
-      background: light-dark(rgba(255, 255, 255, 0), rgba(7, 11, 20, 0));
+      background: light-dark(rgba(255, 255, 255, 0), rgba(27, 23, 18, 0));
     }
     50% {
-      background: light-dark(rgba(255, 255, 255, 0.25), rgba(148, 163, 184, 0.2));
+      background: light-dark(rgba(255, 255, 255, 0.25), rgba(173, 168, 160, 0.2));
     }
     100% {
-      background: light-dark(rgba(255, 255, 255, 0), rgba(7, 11, 20, 0));
+      background: light-dark(rgba(255, 255, 255, 0), rgba(27, 23, 18, 0));
     }
   }
 </style>

@@ -371,14 +371,14 @@
 
 <style lang="scss">
   .bubble-menu-wrapper {
-    --color-menu: light-dark(#210e1f, #fff);
-    --color-menu-muted: light-dark(#949494, #949494);
-    --ctx-item-hover: #2497e9;
+    --color-menu: light-dark(#1d1914, #fff);
+    --color-menu-muted: light-dark(#9b968e, #9b968e);
+    --ctx-item-hover: #5092bc;
 
-    background: light-dark(#fff, rgb(29 33 44));
+    background: light-dark(#fff, rgb(40, 36, 31));
     border-radius: 9px;
-    border: 0.5px solid light-dark(rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.15));
-    box-shadow: 0 2px 10px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.5));
+    border: 0.5px solid light-dark(rgba(27, 23, 18, 0.25), rgba(255, 255, 255, 0.15));
+    box-shadow: 0 2px 10px light-dark(rgba(27, 23, 18, 0.12), rgba(27, 23, 18, 0.5));
     user-select: none;
     font-size: 0.95em;
     position: relative;
@@ -387,7 +387,7 @@
     animation: scale-in 125ms cubic-bezier(0.19, 1, 0.22, 1);
 
     &::backdrop {
-      background-color: rgba(0, 0, 0, 0);
+      background-color: rgba(27, 23, 18, 0);
     }
   }
 

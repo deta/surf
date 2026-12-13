@@ -41,7 +41,7 @@
     width: 100%;
     overflow: hidden;
     border-radius: 0.5rem;
-    color: light-dark(var(--color-text), var(--on-surface-dark, #c3c9d8));
+    color: light-dark(var(--color-text), var(--on-surface-dark, #d5d0c7));
   }
 
   .header {
@@ -58,7 +58,7 @@
     h1 {
       font-size: 1.1rem;
       font-weight: 500;
-      color: light-dark(var(--color-text), var(--on-surface-dark, #c3c9d8));
+      color: light-dark(var(--color-text), var(--on-surface-dark, #d5d0c7));
     }
   }
 

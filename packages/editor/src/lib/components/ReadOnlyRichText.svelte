@@ -27,7 +27,7 @@
 
   /* Ensure links are styled properly */
   :global(.readonly-content a) {
-    color: var(--link-color, #0366d6);
+    color: var(--link-color, #447695);
     text-decoration: none;
   }
 
@@ -62,7 +62,7 @@
 
   :global(.readonly-content pre, .readonly-content code) {
     font-family: monospace;
-    background-color: var(--code-bg, rgba(0, 0, 0, 0.05));
+    background-color: var(--code-bg, rgba(27, 23, 18, 0.05));
     border-radius: 3px;
     padding: 0.2em 0.4em;
   }

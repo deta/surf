@@ -759,7 +759,7 @@
     <pre
       bind:this={preElem}
       class="h-full overflow-auto code-wrapper"
-      style="color: #1a1a1a;"
+      style="color: #1f1b16;"
       on:input={handleCodeInput}
       on:click|stopPropagation>
       <slot>{$codeContent}</slot>
@@ -811,11 +811,11 @@
   .code-container pre {
     margin: 0 !important;
     border-radius: 0 0 0.7rem 0.7rem;
-    border: 1px dashed light-dark(#dddddd, #444444);
+    border: 1px dashed light-dark(#e5e0d6, #48443e);
   }
 
   code-block {
-    border: 1px solid light-dark(#bbb, #444);
+    border: 1px solid light-dark(#c1bcb3, #48443e);
     position: relative;
 
     &[data-resizable='true'] {
@@ -826,7 +826,7 @@
         right: 0;
         height: 4px;
         cursor: ns-resize;
-        background: light-dark(#bbb, #444);
+        background: light-dark(#c1bcb3, #48443e);
         opacity: 0;
         transition: opacity 0.1s ease;
 
@@ -871,22 +871,22 @@
   }
 
   header {
-    background: light-dark(#f3faff, rgb(29 33 44));
+    background: light-dark(#fdfaf5, rgb(40, 36, 31));
   }
 
   .preview-group {
     button {
       background: light-dark(
-        color-mix(in srgb, #f3faff, 7% black),
-        color-mix(in srgb, rgb(29 33 44), 8% white)
+        color-mix(in srgb, #fdfaf5, 7% black),
+        color-mix(in srgb, rgb(40, 36, 31), 8% white)
       );
       color: var(--contrast-color);
       border: none;
 
       &.active {
         background: light-dark(
-          color-mix(in srgb, #f3faff, 15% black),
-          color-mix(in srgb, rgb(29 33 44), 15% white)
+          color-mix(in srgb, #fdfaf5, 15% black),
+          color-mix(in srgb, rgb(40, 36, 31), 15% white)
         );
       }
     }
@@ -894,19 +894,19 @@
 
   // Override Tailwind bg classes with light-dark() support
   :global(code-block.bg-gray-900) {
-    background-color: light-dark(#f9f9f9, #111827) !important;
+    background-color: light-dark(#fdfaf5, #1f1b16) !important;
   }
 
   :global(code-block .bg-gray-800) {
-    background-color: light-dark(#ffffff, #1f2937) !important;
+    background-color: light-dark(#ffffff, #2f2b26) !important;
   }
 
   :global(code-block .bg-white) {
-    background-color: light-dark(#ffffff, #1e2433) !important;
+    background-color: light-dark(#ffffff, #2d2923) !important;
   }
 
   // Override inline text color
   :global(code-block .code-wrapper) {
-    color: light-dark(#1a1a1a, #e5e7eb) !important;
+    color: light-dark(#1f1b16, #f0ebe1) !important;
   }
 </style>

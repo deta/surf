@@ -1994,12 +1994,12 @@
     overflow: hidden;
     position: relative;
     padding-bottom: 0;
-    background: light-dark(#fff, #181818);
+    background: light-dark(#fff, #1d1914);
     display: flex;
     justify-content: center;
     align-items: center;
 
-    --text-color: light-dark(#1f163c, #fff);
+    --text-color: light-dark(#2d2923, #fff);
   }
 
   .content {
@@ -2069,8 +2069,8 @@
   }
 
   :global(body .text-resource-wrapper .tiptap ::selection) {
-    color: light-dark(#222, var(--mixed-bg-dark));
-    background: light-dark(rgba(233, 229, 219, 1), var(--contrast-color));
+    color: light-dark(#26221d, var(--mixed-bg-dark));
+    background: light-dark(rgba(233, 228, 219, 1), var(--contrast-color));
   }
 
   :global(.tiptap) {
@@ -2123,7 +2123,7 @@
     }
 
     :global(code:not(pre code)) {
-      background: light-dark(#030712, rgba(255, 255, 255, 0.1));
+      background: light-dark(#1b1712, rgba(255, 255, 255, 0.1));
       padding: 0.2em 0.4em;
       font-size: 0.9em;
     }

@@ -341,7 +341,7 @@
     align-items: center;
     justify-content: center;
     padding: 0.25rem;
-    background-color: light-dark(white, #1e2433);
+    background-color: light-dark(white, #2d2923);
   }
 
   .webview-container {

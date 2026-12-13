@@ -172,9 +172,9 @@
   .tree-node-row {
     --tree-row-height: var(--tree-node-height, 2rem);
     --tree-row-padding: var(--tree-node-padding, 0.25rem);
-    --tree-hover-bg: var(--tree-node-hover-bg, rgba(0, 0, 0, 0.05));
-    --tree-selected-bg: var(--tree-node-selected-bg, rgba(72, 86, 166, 0.1));
-    --tree-selected-border: var(--tree-node-selected-border, rgba(72, 86, 166, 0.3));
+    --tree-hover-bg: var(--tree-node-hover-bg, rgba(27, 23, 18, 0.05));
+    --tree-selected-bg: var(--tree-node-selected-bg, rgba(73, 130, 165, 0.1));
+    --tree-selected-border: var(--tree-node-selected-border, rgba(73, 130, 165, 0.3));
 
     display: flex;
     align-items: center;
@@ -184,7 +184,7 @@
     border-radius: var(--tree-node-border-radius, 0.75rem);
     position: relative;
     user-select: none;
-    color: light-dark(rgba(0, 0, 0, 0.85), rgba(255, 255, 255, 0.85));
+    color: light-dark(rgba(27, 23, 18, 0.85), rgba(255, 255, 255, 0.85));
 
     &:hover:not(.selected) {
       background-color: var(--tree-hover-bg);
@@ -221,10 +221,10 @@
     padding-left: 0.5rem;
     cursor: default;
     flex-shrink: 0;
-    color: light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.6));
+    color: light-dark(rgba(27, 23, 18, 0.6), rgba(255, 255, 255, 0.6));
     
     &:hover:not(.disabled) {
-      color: light-dark(rgba(0, 0, 0, 0.85), rgba(255, 255, 255, 0.85));
+      color: light-dark(rgba(27, 23, 18, 0.85), rgba(255, 255, 255, 0.85));
     }
     
     &.disabled:not(.has-decorator) {
@@ -271,7 +271,7 @@
     align-items: center;
     justify-content: center;
     animation: spin 1s linear infinite;
-    color: light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.6));
+    color: light-dark(rgba(27, 23, 18, 0.6), rgba(255, 255, 255, 0.6));
 
     @media (prefers-reduced-motion: reduce) {
       animation: none;
@@ -287,7 +287,7 @@
 
     &:focus {
       outline: none;
-      background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05));
+      background-color: light-dark(rgba(27, 23, 18, 0.05), rgba(255, 255, 255, 0.05));
     }
   }
 
@@ -298,7 +298,7 @@
     white-space: nowrap;
     font-size: var(--tree-node-font-size, 0.875rem);
     line-height: var(--tree-node-line-height, 1.25rem);
-    color: light-dark(rgba(0, 0, 0, 0.85), rgba(255, 255, 255, 0.85));
+    color: light-dark(rgba(27, 23, 18, 0.85), rgba(255, 255, 255, 0.85));
   }
 
   .tree-node-count {
@@ -321,10 +321,10 @@
     font-size: 0.6rem;
     font-weight: 500;
     line-height: 1;
-    color: light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.7));
+    color: light-dark(rgba(27, 23, 18, 0.6), rgba(255, 255, 255, 0.7));
     background: light-dark(
-      linear-gradient(to bottom, rgba(233, 229, 219, 0.3), rgba(233, 229, 219, 0.45)),
-      linear-gradient(to bottom, rgba(233, 229, 219, 0.08), rgba(233, 229, 219, 0.14))
+      linear-gradient(to bottom, rgba(233, 228, 219, 0.3), rgba(233, 228, 219, 0.45)),
+      linear-gradient(to bottom, rgba(233, 228, 219, 0.08), rgba(233, 228, 219, 0.14))
     );
     border-radius: 0.5rem;
     white-space: nowrap;
@@ -364,16 +364,16 @@
     border: none;
     background: transparent;
     cursor: default;
-    color: light-dark(rgba(0, 0, 0, 0.7), rgba(255, 255, 255, 0.7));
+    color: light-dark(rgba(27, 23, 18, 0.7), rgba(255, 255, 255, 0.7));
 
     &:hover {
       border-radius: 6px;
-      background-color: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
+      background-color: light-dark(rgba(27, 23, 18, 0.1), rgba(255, 255, 255, 0.1));
     }
 
     &:focus {
       outline: none;
-      background-color: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15));
+      background-color: light-dark(rgba(27, 23, 18, 0.15), rgba(255, 255, 255, 0.15));
     }
 
     &:disabled {

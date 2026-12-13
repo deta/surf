@@ -128,7 +128,7 @@
             drop-shadow(calc(-1 * var(--outline-width)) 0 0 white)
             drop-shadow(0 var(--outline-width) 0  white)
             drop-shadow(0 calc(-1 * var(--outline-width)) 0 white)
-            drop-shadow(0px 4px 2px rgba(0,0,0,0.3));
+            drop-shadow(0px 4px 2px rgba(27, 23, 18, 0.3));
         }
       }
     }

@@ -38,7 +38,7 @@
       <Icon
         name="screenshot"
         size="20px"
-        color="light-dark(black, var(--on-app-background-dark, #e9ecf3))"
+        color="light-dark(black, var(--on-app-background-dark, #f4efe5))"
       />
     {/if}
   {/await}

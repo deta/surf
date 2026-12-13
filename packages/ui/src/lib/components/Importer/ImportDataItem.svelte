@@ -48,12 +48,12 @@
     justify-content: space-between;
     padding: 1rem;
     border-radius: 12px;
-    background-color: #f3f4f6;
-    color: #000000;
+    background-color: #fbf7ee;
+    color: #1b1712;
 
     :global(.dark) & {
-      color: #e5e5e5;
-      background-color: #2a2a2a;
+      color: #ebe6dd;
+      background-color: #2f2b26;
     }
 
     &.data-item--disabled {

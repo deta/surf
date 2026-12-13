@@ -150,18 +150,18 @@
     }
     
     &:not(.disabled):hover:not(.editing):not(.tree-node-renamable) {
-      background-color: light-dark(rgba(0, 0, 0, 0.02), rgba(255, 255, 255, 0.05));
+      background-color: light-dark(rgba(27, 23, 18, 0.02), rgba(255, 255, 255, 0.05));
       border-radius: 4px;
     }
     
     &:not(.disabled):focus {
       outline: none;
-      background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
+      background-color: light-dark(rgba(27, 23, 18, 0.05), rgba(255, 255, 255, 0.08));
       border-radius: 4px;
     }
     
     &.editing {
-      background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
+      background-color: light-dark(rgba(27, 23, 18, 0.05), rgba(255, 255, 255, 0.08));
       border-radius: 4px;
     }
   }
@@ -192,23 +192,23 @@
     text-indent: inherit;
     
     &::placeholder {
-      color: light-dark(rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0.4));
+      color: light-dark(rgba(27, 23, 18, 0.4), rgba(255, 255, 255, 0.4));
       opacity: 1;
     }
     
     &::selection {
-      background-color: light-dark(rgba(0, 123, 255, 0.3), rgba(142, 162, 255, 0.35));
+      background-color: light-dark(rgba(77, 138, 178, 0.3), rgba(156, 213, 241, 0.35));
     }
   }
 
   .renamable-content {
     display: inline;
-    color: light-dark(rgba(0, 0, 0, 0.9), rgba(255, 255, 255, 0.95));
+    color: light-dark(rgba(27, 23, 18, 0.9), rgba(255, 255, 255, 0.95));
   }
 
   .renamable-empty {
     display: inline;
-    color: light-dark(rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0.4));
+    color: light-dark(rgba(27, 23, 18, 0.4), rgba(255, 255, 255, 0.4));
     font-style: italic;
   }
 </style>

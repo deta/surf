@@ -90,10 +90,10 @@
   }
 
   .radio-item label:hover {
-    background-color: #eff5ff;
+    background-color: #fcf9f2;
   }
   .radio-item input[type='radio']:checked + label {
-    outline: 4px solid rgba(72, 86, 166, 0.8);
+    outline: 4px solid rgba(73, 130, 165, 0.8);
     color: #fff;
   }
   .radio-item input[type='radio']:checked + label span {
@@ -101,7 +101,7 @@
     font-weight: 600;
   }
   .radio-item span {
-    color: #333;
+    color: #38342e;
   }
 
   img {

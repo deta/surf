@@ -144,8 +144,9 @@
     }
   }
 
-  async function handleAskInSidebar() {
-    await browser.openAskInSidebar()
+  // Kenar çubuğunu ana sayfada açar; AppSidebar orada Marks haftalık ajandasını gösterir.
+  function handleOpenAgenda() {
+    browser.navigateToUrl('surf://surf/notebook', { target: 'sidebar' })
   }
 </script>
 
@@ -242,6 +243,17 @@
       </ResourceLoader>
     {/if}
 
+    {#if !viewManager.sidebarViewOpen}
+      <Button
+        size="md"
+        class="nitorel-agenda"
+        onclick={handleOpenAgenda}
+        style="padding-block: 6px;padding-inline: 8px;"
+      >
+        <Icon name="list-check" size="1.1rem" />
+        <span>Ajanda</span>
+      </Button>
+    {/if}
   </NavigationBarGroup>
 
   <!--{#if false && !hideSearch}
@@ -269,7 +281,7 @@
     background: light-dark(var(--app-background), var(--app-background-dark));
     color: light-dark(var(--on-app-background), var(--on-app-background-dark));
 
-    background: light-dark(#f4f1ea, #0c1220);
+    background: light-dark(#f7f2e8, #1b1712);
     border-top-left-radius: 1rem;
     border-top-right-radius: 1rem;
 
@@ -285,19 +297,19 @@
     //  border-top-left-radius: 1rem;
     //}
 
-    border: 0.5px solid light-dark(#fff, rgba(71, 85, 105, 0.3));
+    border: 0.5px solid light-dark(#fff, rgba(94, 90, 83, 0.3));
     background: radial-gradient(
       290.88% 100% at 50% 0%,
-      light-dark(rgba(244, 241, 234, 0.96), rgba(13, 20, 34, 0.92)) 0%,
-      light-dark(rgba(255, 255, 255, 1), rgba(13, 20, 34, 1)) 100%
+      light-dark(rgba(247, 242, 232, 0.96), rgba(29, 25, 20, 0.92)) 0%,
+      light-dark(rgba(255, 255, 255, 1), rgba(29, 25, 20, 1)) 100%
     );
 
     box-shadow:
-      0 -0.5px 1px 0 light-dark(#ffffff1f, rgba(71, 85, 105, 0.12)) inset,
-      0 1px 1px 0 light-dark(#fff, rgba(71, 85, 105, 0.2)) inset,
-      0 -3px 1px 0 light-dark(rgba(0, 0, 0, 0.025), rgba(0, 0, 0, 0.15)),
-      0 -2px 1px 0 light-dark(rgba(9, 10, 11, 0.01), rgba(0, 0, 0, 0.08)),
-      0 -1px 1px 0 light-dark(rgba(9, 10, 11, 0.03), rgba(0, 0, 0, 0.12));
+      0 -0.5px 1px 0 light-dark(#ffffff1f, rgba(94, 90, 83, 0.12)) inset,
+      0 1px 1px 0 light-dark(#fff, rgba(94, 90, 83, 0.2)) inset,
+      0 -3px 1px 0 light-dark(rgba(27, 23, 18, 0.025), rgba(27, 23, 18, 0.15)),
+      0 -2px 1px 0 light-dark(rgba(27, 23, 18, 0.01), rgba(27, 23, 18, 0.08)),
+      0 -1px 1px 0 light-dark(rgba(27, 23, 18, 0.03), rgba(27, 23, 18, 0.12));
 
     display: flex;
     gap: 0.5rem;
@@ -309,16 +321,16 @@
     &.grey {
       background: radial-gradient(
         290.88% 100% at 50% 0%,
-        light-dark(rgba(244, 241, 234, 0.96), rgba(13, 20, 34, 0.92)) 0%,
-        light-dark(rgba(235, 231, 221, 1), rgba(13, 20, 34, 1)) 100%
+        light-dark(rgba(247, 242, 232, 0.96), rgba(29, 25, 20, 0.92)) 0%,
+        light-dark(rgba(235, 230, 221, 1), rgba(29, 25, 20, 1)) 100%
       );
 
       box-shadow:
-        0 -0.5px 1px 0 light-dark(rgba(235, 231, 221, 1), rgba(71, 85, 105, 0.2)) inset,
-        0 0px 1px 0 light-dark(#fff, rgba(71, 85, 105, 0.15)) inset,
-        0 -3px 1px 0 light-dark(rgba(0, 0, 0, 0.025), rgba(0, 0, 0, 0.15)),
-        0 -2px 1px 0 light-dark(rgba(9, 10, 11, 0.01), rgba(0, 0, 0, 0.08)),
-        0 -1px 1px 0 light-dark(rgba(9, 10, 11, 0.03), rgba(0, 0, 0, 0.12));
+        0 -0.5px 1px 0 light-dark(rgba(235, 230, 221, 1), rgba(94, 90, 83, 0.2)) inset,
+        0 0px 1px 0 light-dark(#fff, rgba(94, 90, 83, 0.15)) inset,
+        0 -3px 1px 0 light-dark(rgba(27, 23, 18, 0.025), rgba(27, 23, 18, 0.15)),
+        0 -2px 1px 0 light-dark(rgba(27, 23, 18, 0.01), rgba(27, 23, 18, 0.08)),
+        0 -1px 1px 0 light-dark(rgba(27, 23, 18, 0.03), rgba(27, 23, 18, 0.12));
     }
 
     .group {

@@ -284,6 +284,6 @@
     white-space: nowrap;
     font-size: var(--tree-node-font-size, 0.875rem);
     line-height: var(--tree-node-line-height, 1.25rem);
-    color: light-dark(rgba(0, 0, 0, 0.85), rgba(255, 255, 255, 0.85));
+    color: light-dark(rgba(27, 23, 18, 0.85), rgba(255, 255, 255, 0.85));
   }
 </style>

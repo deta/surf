@@ -61,15 +61,15 @@
     &.maskTop {
       mask-image: linear-gradient(to bottom,
         transparent 0,
-        #000 var(--mask-size, var(--mask-default)),
-        #000 100%), /* main content */
+        #1b1712 var(--mask-size, var(--mask-default)),
+        #1b1712 100%), /* main content */
     linear-gradient(to left, black 8px, transparent 10px); /* not masked area for scrollbar */
 }
 
     &.maskBottom {
       mask-image: linear-gradient(to bottom,
-        #000 0,
-        #000 calc(100% - var(--mask-size, var(--mask-default))),
+        #1b1712 0,
+        #1b1712 calc(100% - var(--mask-size, var(--mask-default))),
         transparent 100%), /* main content */
         linear-gradient(to left, black 8px, transparent 10px); /* not masked area for scrollbar */
 }
@@ -77,8 +77,8 @@
     &.maskTop.maskBottom {
       mask-image: linear-gradient(to bottom,
         transparent 0,
-        #000 var(--mask-size, var(--mask-default)),
-        #000 calc(100% - var(--mask-size, var(--mask-default))),
+        #1b1712 var(--mask-size, var(--mask-default)),
+        #1b1712 calc(100% - var(--mask-size, var(--mask-default))),
         transparent 100%), /* main content */
         linear-gradient(to left, black 8px, transparent 10px); /* not masked area for scrollbar */
 }

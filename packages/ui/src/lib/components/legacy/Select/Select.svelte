@@ -28,22 +28,22 @@
     padding: 0.5rem;
     position: relative;
     border: 1px solid transparent;
-    color: #55575c;
+    color: #5e5a53;
     font-weight: 500;
-    background-image: linear-gradient(white, white), linear-gradient(180deg, #00376430, #00376460);
+    background-image: linear-gradient(white, white), linear-gradient(180deg, #36322c30, #36322c60);
     background-origin: border-box;
     background-clip: padding-box, border-box;
     box-shadow:
       0px 13px 4px 0px,
-      0px 8px 3px 0px rgba(0, 55, 100, 0.01),
-      0px 5px 3px 0px rgba(0, 55, 100, 0.03),
-      0px 2px 2px 0px rgba(0, 55, 100, 0.05),
-      0px 1px 1px 0px rgba(0, 55, 100, 0.06);
+      0px 8px 3px 0px rgba(54, 50, 44, 0.01),
+      0px 5px 3px 0px rgba(54, 50, 44, 0.03),
+      0px 2px 2px 0px rgba(54, 50, 44, 0.05),
+      0px 1px 1px 0px rgba(54, 50, 44, 0.06);
     box-shadow:
-      0px 13px 4px 0px color(display-p3 0.0078 0.2118 0.3804 / 0),
-      0px 8px 3px 0px color(display-p3 0.0078 0.2118 0.3804 / 0.01),
-      0px 5px 3px 0px color(display-p3 0.0078 0.2118 0.3804 / 0.03),
-      0px 2px 2px 0px color(display-p3 0.0078 0.2118 0.3804 / 0.05),
-      0px 1px 1px 0px color(display-p3 0.0078 0.2118 0.3804 / 0.06);
+      0px 13px 4px 0px rgba(54, 50, 44, 0),
+      0px 8px 3px 0px rgba(54, 50, 44, 0.01),
+      0px 5px 3px 0px rgba(54, 50, 44, 0.03),
+      0px 2px 2px 0px rgba(54, 50, 44, 0.05),
+      0px 1px 1px 0px rgba(54, 50, 44, 0.06);
   }
 </style>

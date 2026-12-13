@@ -421,7 +421,7 @@
       left: anchor(start);
       right: anchor(end);
       height: 100%;
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(27, 23, 18, 0.25);
       clip-path: polygon(0 0, 100% 100%, 100% 0);
 
       //animation: clip 0.1s forwards;
@@ -553,7 +553,7 @@
       margin-inline: 1.2ch;
       margin-block: 0.25rem;
       border-top: 0.07rem solid
-        light-dark(var(--border-subtle, rgba(0, 0, 0, 0.15)), var(--border-subtle-dark, rgba(255, 255, 255, 0.18)));
+        light-dark(var(--border-subtle, rgba(27, 23, 18, 0.15)), var(--border-subtle-dark, rgba(255, 255, 255, 0.18)));
     }
   }
 
@@ -593,7 +593,7 @@
     border-radius: 6px;
     padding: 0.25rem 0.5rem;
     border: 1px solid
-      light-dark(var(--border-subtle, rgba(0, 0, 0, 0.15)), var(--border-subtle-dark, rgba(255, 255, 255, 0.25)));
+      light-dark(var(--border-subtle, rgba(27, 23, 18, 0.15)), var(--border-subtle-dark, rgba(255, 255, 255, 0.25)));
     background: transparent;
     font-size: 0.9em;
     font-weight: 500;
@@ -603,6 +603,6 @@
 
   .search-input:focus {
     border: 1px solid
-      light-dark(var(--overlay-medium, rgba(0, 0, 0, 0.4)), var(--accent-muted-dark, rgba(142, 162, 255, 0.45)));
+      light-dark(var(--overlay-medium, rgba(27, 23, 18, 0.4)), var(--accent-muted-dark, rgba(156, 213, 241, 0.45)));
   }
 </style>

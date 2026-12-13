@@ -148,12 +148,12 @@
     flex-direction: column;
     gap: 0.25em;
 
-    --ctx-background: light-dark(#fff, #1e2433);
-    --ctx-border: light-dark(rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.25));
-    --ctx-shadow-color: light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.5));
+    --ctx-background: light-dark(#fff, #2d2923);
+    --ctx-border: light-dark(rgba(27, 23, 18, 0.25), rgba(255, 255, 255, 0.25));
+    --ctx-shadow-color: light-dark(rgba(27, 23, 18, 0.12), rgba(27, 23, 18, 0.5));
 
-    --ctx-item-hover: #2497e9;
-    --ctx-item-text: light-dark(#210e1f, #fff);
+    --ctx-item-hover: #5092bc;
+    --ctx-item-text: light-dark(#1d1914, #fff);
     --ctx-item-text-hover: #fff;
 
     &:not(.minimal) {
@@ -177,7 +177,7 @@
     animation: scale-in 125ms cubic-bezier(0.19, 1, 0.22, 1);
 
     &::backdrop {
-      background-color: rgba(0, 0, 0, 0);
+      background-color: rgba(27, 23, 18, 0);
     }
   }
 
@@ -187,7 +187,7 @@
     display: flex;
     align-items: center;
     gap: 0.5em;
-    color: light-dark(#55575c, #a8b3c9);
+    color: light-dark(#5e5a53, #bfbab1);
   }
 
   .item-text {
@@ -197,8 +197,8 @@
   }
 
   .active {
-    background-color: light-dark(#e5e9ff, #2a3447);
-    color: light-dark(#55575c, #a8b3c9);
+    background-color: light-dark(#f9f4ea, #3d3833);
+    color: light-dark(#5e5a53, #bfbab1);
   }
 
   .section {

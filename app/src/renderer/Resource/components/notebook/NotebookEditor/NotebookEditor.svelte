@@ -180,7 +180,7 @@
     position: fixed;
     inset: 0;
     z-index: 10000;
-    background: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3));
+    background: light-dark(rgba(27, 23, 18, 0.05), rgba(27, 23, 18, 0.3));
     backdrop-filter: blur(1px);
     max-width: none !important;
   }
@@ -195,9 +195,9 @@
     width: 100%;
     max-width: 70ch;
 
-    background: light-dark(#fff, #0e1524);
-    border: 1px solid light-dark(rgba(0, 0, 0, 0.175), rgba(71, 85, 105, 0.4));
-    box-shadow: light-dark(0 2px 10px rgba(0, 0, 0, 0.05), 0 2px 10px rgba(0, 0, 0, 0.3));
+    background: light-dark(#fff, #1d1914);
+    border: 1px solid light-dark(rgba(27, 23, 18, 0.175), rgba(94, 90, 83, 0.4));
+    box-shadow: light-dark(0 2px 10px rgba(27, 23, 18, 0.05), 0 2px 10px rgba(27, 23, 18, 0.3));
     border-radius: 20px;
     padding: 1rem;
 
@@ -248,7 +248,7 @@
       > p {
         font-size: 0.9rem;
         opacity: 0.5;
-        color: light-dark(rgba(0, 0, 0, 0.7), rgba(255, 255, 255, 0.7));
+        color: light-dark(rgba(27, 23, 18, 0.7), rgba(255, 255, 255, 0.7));
       }
 
       &.main {
@@ -285,22 +285,22 @@
 
     button {
       text-box: trim-both cap alphabetic;
-      background: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05));
+      background: light-dark(rgba(27, 23, 18, 0.05), rgba(255, 255, 255, 0.05));
       border-radius: 1rem;
       font-size: 0.75rem;
       font-weight: 500;
-      color: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.3));
+      color: light-dark(rgba(27, 23, 18, 0.3), rgba(255, 255, 255, 0.3));
       padding: 0.5rem;
 
       &:hover {
-        color: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.5));
-        background: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
+        color: light-dark(rgba(27, 23, 18, 0.5), rgba(255, 255, 255, 0.5));
+        background: light-dark(rgba(27, 23, 18, 0.1), rgba(255, 255, 255, 0.1));
       }
     }
   }
 
   :global(.create-button[data-button-root]) {
-    background: light-dark(#4856a6, #5a68bd);
+    background: light-dark(#4982a5, #5297c4);
     color: #fff;
     border-radius: 12px;
     padding: 0.25rem 0.33rem 0.25rem 0.5rem;
@@ -310,7 +310,7 @@
     align-items: center;
 
     &:hover:not(&:disabled) {
-      background: light-dark(#3d4a93, #3d4a93);
+      background: light-dark(#42728f, #42728f);
       color: #fff;
     }
 

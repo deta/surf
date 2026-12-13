@@ -272,10 +272,10 @@
   svg.riso {
     font-size: 1em;
 
-    --riso-k: light-dark(#000000, #ffffff);
-    --riso-c: light-dark(#00ffff, rgb(100, 255, 218));
-    --riso-m: light-dark(#ff00ff, rgb(255, 110, 199));
-    --riso-y: light-dark(#ffff00, rgb(255, 230, 109));
+    --riso-k: light-dark(#1b1712, #ffffff);
+    --riso-c: light-dark(#4d8ab2, rgb(133, 191, 222));
+    --riso-m: light-dark(#a65a62, rgb(214, 151, 157));
+    --riso-y: light-dark(#c2813c, rgb(229, 186, 134));
 
     rect {
       transform-box: fill-box;

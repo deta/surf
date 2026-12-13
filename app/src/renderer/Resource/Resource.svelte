@@ -213,37 +213,37 @@
 
 <style lang="scss">
   :root {
-    --page-gradient-color: #f7ebff;
-    --page-background: #fbf9f7;
+    --page-gradient-color: #fcf7ee;
+    --page-background: #fdfaf5;
 
     -electron-corner-smoothing: 60%;
     //font-size: 11px;
-    --text: light-dark(#55575c, #dfe4ff);
+    --text: light-dark(#5e5a53, #f7f2e8);
     --text-p3: var(--text);
-    --text-light: #666666;
+    --text-light: #6c6760;
     --background-dark: radial-gradient(
       143.56% 143.56% at 50% -43.39%,
-      #f4f1ea 0%,
-      #f4f1ea 50%,
-      #e9e5db 100%
+      #f7f2e8 0%,
+      #f7f2e8 50%,
+      #e9e4db 100%
     );
     --background-dark-p3: var(--background-dark);
-    --background-accent: #e1e0f0;
-    --background-accent-hover: #ebe7dd;
+    --background-accent: #e2eded;
+    --background-accent-hover: #ebe6dd;
     --background-accent-p3: var(--background-accent);
-    --background-accent-dark: #172038;
+    --background-accent-dark: #2d2923;
     --background-accent-p3-dark: var(--background-accent-dark);
-    --border-color: #e0e0e088;
-    --outline-color: #e0e0e080;
-    --primary: #4856a6;
-    --primary-dark: #8ea2ff;
-    --green: #0ec463;
+    --border-color: #e7e2d888;
+    --outline-color: #e7e2d880;
+    --primary: #4982a5;
+    --primary-dark: #9cd5f1;
+    --green: #42728f;
     --red: #f24441;
-    --orange: #fa870c;
+    --orange: #c7843e;
     --border-width: 0.5px;
-    --color-brand: #b7065c;
-    --color-brand-muted: #b7065cba;
-    --color-brand-dark: #ff4fa4;
+    --color-brand: #794448;
+    --color-brand-muted: #794448ba;
+    --color-brand-dark: #d07e87;
     --border-radius: 18px;
   }
 
@@ -268,7 +268,7 @@
   }
 
   :global(body) {
-    background: light-dark(#f4f1ea, #0c1220);
+    background: light-dark(#f7f2e8, #1b1712);
   }
 
   .resource-container {
@@ -287,9 +287,9 @@
     flex-shrink: 0;
     padding-top: 1rem;
     border-right: 0.5px solid
-      light-dark(var(--border-color, rgba(0, 0, 0, 0.1)), rgba(71, 85, 105, 0.3));
+      light-dark(var(--border-color, rgba(27, 23, 18, 0.1)), rgba(94, 90, 83, 0.3));
     border-top: 0.5px solid
-      light-dark(var(--border-color, rgba(0, 0, 0, 0.1)), rgba(71, 85, 105, 0.3));
+      light-dark(var(--border-color, rgba(27, 23, 18, 0.1)), rgba(94, 90, 83, 0.3));
     background: transparent;
     display: flex;
     flex-direction: column;
@@ -350,7 +350,7 @@
   }
 
   :global(.dragcula-drop-indicator) {
-    --color: #4856a6;
+    --color: #4982a5;
     --dotColor: white;
     --inset: 3%;
     background: var(--color);

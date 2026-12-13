@@ -26,7 +26,7 @@
     font-size: 2.5rem;
     line-height: 1.33;
     font-weight: 400;
-    color: #333;
+    color: #38342e;
     margin-top: 0.75rem;
     margin-bottom: 2rem;
     text-wrap: balance;

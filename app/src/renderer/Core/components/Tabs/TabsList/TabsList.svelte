@@ -129,13 +129,13 @@
     app-region: no-drag;
 
     :global(button) {
-      background: light-dark(rgba(255, 255, 255, 0.5), rgba(23, 32, 56, 0.4));
+      background: light-dark(rgba(255, 255, 255, 0.5), rgba(45, 41, 35, 0.4));
       color: light-dark(var(--on-surface), var(--on-surface-dark));
-      border: 0.5px solid light-dark(rgba(255, 255, 255, 0.3), rgba(71, 85, 105, 0.3));
+      border: 0.5px solid light-dark(rgba(255, 255, 255, 0.3), rgba(94, 90, 83, 0.3));
 
       &:hover {
-        background: light-dark(rgba(255, 255, 255, 0.7), rgba(23, 32, 56, 0.6));
-        border-color: light-dark(rgba(255, 255, 255, 0.5), rgba(71, 85, 105, 0.5));
+        background: light-dark(rgba(255, 255, 255, 0.7), rgba(45, 41, 35, 0.6));
+        border-color: light-dark(rgba(255, 255, 255, 0.5), rgba(94, 90, 83, 0.5));
       }
     }
   }

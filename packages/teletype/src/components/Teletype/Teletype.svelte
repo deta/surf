@@ -97,7 +97,7 @@
 
   .modal {
     &.outer-wrapper {
-      background: light-dark(rgba(123, 123, 123, 0.3), rgba(0, 0, 0, 0.5));
+      background: light-dark(rgba(130, 126, 118, 0.3), rgba(27, 23, 18, 0.5));
     }
 
     & :global(.box) {

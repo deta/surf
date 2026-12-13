@@ -142,19 +142,19 @@
       background: light-dark(
         radial-gradient(
           290.88% 100% at 50% 0%,
-          var(--tab-active-gradient-top, rgba(251, 250, 246, 0.96)) 0%,
-          var(--tab-active-gradient-bottom, rgba(251, 250, 246, 0.93)) 100%
+          var(--tab-active-gradient-top, rgba(253, 250, 244, 0.96)) 0%,
+          var(--tab-active-gradient-bottom, rgba(253, 250, 244, 0.93)) 100%
         ),
         radial-gradient(
           290.88% 100% at 50% 0%,
-          var(--tab-active-gradient-top-dark, rgba(23, 32, 56, 0.92)) 0%,
-          var(--tab-active-gradient-bottom-dark, rgba(13, 20, 34, 0.88)) 100%
+          var(--tab-active-gradient-top-dark, rgba(45, 41, 35, 0.92)) 0%,
+          var(--tab-active-gradient-bottom-dark, rgba(29, 25, 20, 0.88)) 100%
         )
       );
       box-shadow:
         0 -0.5px 1px 0 light-dark(
-            var(--tab-shadow-inset-accent, rgba(72, 86, 166, 0.15)),
-            var(--tab-shadow-inset-accent-dark, rgba(142, 162, 255, 0.22))
+            var(--tab-shadow-inset-accent, rgba(73, 130, 165, 0.15)),
+            var(--tab-shadow-inset-accent-dark, rgba(156, 213, 241, 0.22))
           ) inset,
         0 1px 1px 0
           light-dark(
@@ -163,56 +163,56 @@
           )
           inset,
         0 12px 5px 0
-          light-dark(var(--tab-shadow-base, #3e4750), var(--tab-shadow-base-dark, #111827)),
+          light-dark(var(--tab-shadow-base, #4c4842), var(--tab-shadow-base-dark, #1f1b16)),
         0 7px 4px 0
           light-dark(
-            var(--tab-shadow-surface-soft, rgba(62, 71, 80, 0.01)),
-            var(--tab-shadow-surface-soft-dark, rgba(7, 11, 20, 0.18))
+            var(--tab-shadow-surface-soft, rgba(76, 72, 66, 0.01)),
+            var(--tab-shadow-surface-soft-dark, rgba(27, 23, 18, 0.18))
           ),
         0 3px 3px 0
           light-dark(
-            var(--tab-shadow-surface, rgba(62, 71, 80, 0.02)),
-            var(--tab-shadow-surface-dark, rgba(7, 11, 20, 0.28))
+            var(--tab-shadow-surface, rgba(76, 72, 66, 0.02)),
+            var(--tab-shadow-surface-dark, rgba(27, 23, 18, 0.28))
           ),
         0 1px 2px 0
           light-dark(
-            var(--tab-shadow-surface, rgba(62, 71, 80, 0.02)),
-            var(--tab-shadow-surface-dark, rgba(7, 11, 20, 0.28))
+            var(--tab-shadow-surface, rgba(76, 72, 66, 0.02)),
+            var(--tab-shadow-surface-dark, rgba(27, 23, 18, 0.28))
           ),
         0 1px 1px 0
           light-dark(var(--black), color-mix(in srgb, var(--overlay-medium-dark) 28%, transparent)),
         0 1px 1px 0
           light-dark(
-            var(--tab-shadow-black, rgba(0, 0, 0, 0.01)),
-            var(--tab-shadow-black-dark, rgba(7, 11, 20, 0.12))
+            var(--tab-shadow-black, rgba(27, 23, 18, 0.01)),
+            var(--tab-shadow-black-dark, rgba(27, 23, 18, 0.12))
           ),
         0 1px 1px 0
           light-dark(
-            var(--tab-shadow-black-strong, rgba(0, 0, 0, 0.05)),
-            var(--tab-shadow-black-strong-dark, rgba(7, 11, 20, 0.28))
+            var(--tab-shadow-black-strong, rgba(27, 23, 18, 0.05)),
+            var(--tab-shadow-black-strong-dark, rgba(27, 23, 18, 0.28))
           ),
         0 0 1px 0
           light-dark(
-            var(--tab-shadow-black-heavy, rgba(0, 0, 0, 0.09)),
-            var(--tab-shadow-black-heavy-dark, rgba(7, 11, 20, 0.4))
+            var(--tab-shadow-black-heavy, rgba(27, 23, 18, 0.09)),
+            var(--tab-shadow-black-heavy-dark, rgba(27, 23, 18, 0.4))
           );
       @supports (color(display-p3 1 1 1)) {
         background: light-dark(
           radial-gradient(
             290.88% 100% at 50% 0%,
-            var(--tab-active-gradient-top-p3, rgba(251, 250, 246, 0.96)) 0%,
-            var(--tab-active-gradient-bottom-p3, rgba(251, 250, 246, 0.93)) 100%
+            var(--tab-active-gradient-top-p3, rgba(253, 250, 244, 0.96)) 0%,
+            var(--tab-active-gradient-bottom-p3, rgba(253, 250, 244, 0.93)) 100%
           ),
           radial-gradient(
             290.88% 100% at 50% 0%,
-            var(--tab-active-gradient-top-dark, rgba(23, 32, 56, 0.92)) 0%,
-            var(--tab-active-gradient-bottom-dark, rgba(13, 20, 34, 0.88)) 100%
+            var(--tab-active-gradient-top-dark, rgba(45, 41, 35, 0.92)) 0%,
+            var(--tab-active-gradient-bottom-dark, rgba(29, 25, 20, 0.88)) 100%
           )
         );
         box-shadow:
           0 -0.5px 1px 0 light-dark(
-              var(--tab-shadow-inset-accent-p3, rgba(72, 86, 166, 0.15)),
-              var(--tab-shadow-inset-accent-dark, rgba(142, 162, 255, 0.22))
+              var(--tab-shadow-inset-accent-p3, rgba(73, 130, 165, 0.15)),
+              var(--tab-shadow-inset-accent-dark, rgba(156, 213, 241, 0.22))
             ) inset,
           0 1px 1px 0
             light-dark(
@@ -222,43 +222,43 @@
             inset,
           0 12px 5px 0
             light-dark(
-              var(--tab-shadow-base-p3-0, color(display-p3 0.251 0.2784 0.3098 / 0)),
-              var(--tab-shadow-base-dark, #111827)
+              var(--tab-shadow-base-p3-0, rgba(76, 72, 66, 0)),
+              var(--tab-shadow-base-dark, #1f1b16)
             ),
           0 7px 4px 0
             light-dark(
-              var(--tab-shadow-base-p3-1, color(display-p3 0.251 0.2784 0.3098 / 0.01)),
-              var(--tab-shadow-surface-soft-dark, rgba(7, 11, 20, 0.18))
+              var(--tab-shadow-base-p3-1, rgba(76, 72, 66, 0.01)),
+              var(--tab-shadow-surface-soft-dark, rgba(27, 23, 18, 0.18))
             ),
           0 3px 3px 0
             light-dark(
-              var(--tab-shadow-base-p3-2, color(display-p3 0.251 0.2784 0.3098 / 0.02)),
-              var(--tab-shadow-surface-dark, rgba(7, 11, 20, 0.28))
+              var(--tab-shadow-base-p3-2, rgba(76, 72, 66, 0.02)),
+              var(--tab-shadow-surface-dark, rgba(27, 23, 18, 0.28))
             ),
           0 1px 2px 0
             light-dark(
-              var(--tab-shadow-base-p3-2, color(display-p3 0.251 0.2784 0.3098 / 0.02)),
-              var(--tab-shadow-surface-dark, rgba(7, 11, 20, 0.28))
+              var(--tab-shadow-base-p3-2, rgba(76, 72, 66, 0.02)),
+              var(--tab-shadow-surface-dark, rgba(27, 23, 18, 0.28))
             ),
           0 1px 1px 0
             light-dark(
-              var(--tab-shadow-black-p3-0, color(display-p3 0 0 0 / 0)),
+              var(--tab-shadow-black-p3-0, rgba(27, 23, 18, 0)),
               color-mix(in srgb, var(--overlay-medium-dark) 28%, transparent)
             ),
           0 1px 1px 0
             light-dark(
-              var(--tab-shadow-black-p3-1, color(display-p3 0 0 0 / 0.01)),
+              var(--tab-shadow-black-p3-1, rgba(27, 23, 18, 0.01)),
               color-mix(in srgb, var(--overlay-medium-dark) 24%, transparent)
             ),
           0 1px 1px 0
             light-dark(
-              var(--tab-shadow-black-p3-2, color(display-p3 0 0 0 / 0.05)),
-              var(--tab-shadow-black-strong-dark, rgba(7, 11, 20, 0.28))
+              var(--tab-shadow-black-p3-2, rgba(27, 23, 18, 0.05)),
+              var(--tab-shadow-black-strong-dark, rgba(27, 23, 18, 0.28))
             ),
           0 0 1px 0
             light-dark(
-              var(--tab-shadow-black-p3-3, color(display-p3 0 0 0 / 0.09)),
-              var(--tab-shadow-black-heavy-dark, rgba(7, 11, 20, 0.4))
+              var(--tab-shadow-black-p3-3, rgba(27, 23, 18, 0.09)),
+              var(--tab-shadow-black-heavy-dark, rgba(27, 23, 18, 0.4))
             );
       }
       .tab-title {
@@ -291,7 +291,7 @@
           height: 100%;
           background: light-dark(
             var(--white-60),
-            var(--tab-hover-overlay-dark, rgba(23, 32, 56, 0.45))
+            var(--tab-hover-overlay-dark, rgba(45, 41, 35, 0.45))
           );
           border-radius: 8px;
           outline: 0.5px solid
@@ -329,7 +329,7 @@
     &:hover:not(.active) {
       background: light-dark(
         var(--tab-hover-overlay, rgba(255, 255, 255, 0.6)),
-        var(--tab-hover-overlay-dark, rgba(23, 32, 56, 0.45))
+        var(--tab-hover-overlay-dark, rgba(45, 41, 35, 0.45))
       );
       box-shadow:
         inset 0 0 0 0.75px
@@ -342,7 +342,7 @@
             color-mix(in srgb, var(--white) 20%, transparent),
             color-mix(in srgb, var(--overlay-medium-dark) 45%, transparent)
           ),
-        inset 0 -0.75px 0 1px light-dark(var(--tab-shadow-black, rgba(0, 0, 0, 0.01)), color-mix(in
+        inset 0 -0.75px 0 1px light-dark(var(--tab-shadow-black, rgba(27, 23, 18, 0.01)), color-mix(in
                 srgb, var(--overlay-light-dark) 60%, transparent));
       transition: none;
     }

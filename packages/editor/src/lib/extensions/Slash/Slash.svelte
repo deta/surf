@@ -137,29 +137,29 @@
 <style lang="scss">
   .slash-container {
     --ctx-background: #fff;
-    --ctx-background-muted: #f7f7f7;
-    --ctx-border: rgba(0, 0, 0, 0.25);
-    --ctx-shadow-color: rgba(0, 0, 0, 0.12);
+    --ctx-background-muted: #fcf9f2;
+    --ctx-border: rgba(27, 23, 18, 0.25);
+    --ctx-shadow-color: rgba(27, 23, 18, 0.12);
 
-    --ctx-item-hover: #2497e9;
-    --ctx-item-hover-muted: #1584d4;
-    --ctx-item-text: #161616;
+    --ctx-item-hover: #5092bc;
+    --ctx-item-hover-muted: #487fa1;
+    --ctx-item-text: #1b1712;
     --ctx-item-text-hover: #fff;
-    --ctx-item-text-muted: #818181;
+    --ctx-item-text-muted: #87827b;
 
     :global(.dark) & {
       --color-menu: #fff;
-      --color-menu-muted: #949494;
-      --ctx-background: #1a1a1a;
-      --ctx-background-muted: #2a2a2a;
+      --color-menu-muted: #9b968e;
+      --ctx-background: #1f1b16;
+      --ctx-background-muted: #2f2b26;
       --ctx-border: rgba(255, 255, 255, 0.25);
-      --ctx-shadow-color: rgba(0, 0, 0, 0.5);
+      --ctx-shadow-color: rgba(27, 23, 18, 0.5);
 
-      --ctx-item-hover: #2497e9;
-      --ctx-item-hover-muted: #1584d4;
+      --ctx-item-hover: #5092bc;
+      --ctx-item-hover-muted: #487fa1;
       --ctx-item-text: #fff;
       --ctx-item-text-hover: #fff;
-      --ctx-item-text-muted: #c2c2c2;
+      --ctx-item-text-muted: #cac5bc;
     }
 
     border: 1px solid var(--ctx-border);

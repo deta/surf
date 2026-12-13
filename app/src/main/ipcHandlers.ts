@@ -24,7 +24,15 @@ import { getAppMenu } from './appMenu'
 import fs from 'fs/promises'
 import tokenManager from './token'
 import { getAccount, signIn, signOut, syncRequest } from './nitorelAccount'
-import { getMarksAgenda, saveToMarks, sendToDay, sendToDump, setMarksTaskDone } from './nitorelBridge'
+import {
+  createMarksTask,
+  getMarksAgenda,
+  MARKS_TASK_TITLE_MAX,
+  saveToMarks,
+  sendToDay,
+  sendToDump,
+  setMarksTaskDone
+} from './nitorelBridge'
 import { isNitorelApp, openNitorelApp } from './nitorelApps'
 import {
   clipToMarks,
@@ -35,7 +43,12 @@ import {
 } from './nitorelClipper'
 import { updateCachedSpaces } from './spaces'
 import { useLogScope } from '@deta/utils'
-import { isTopFrame, isResourceDocument, isCoreDocument, isExpectedDocument } from './ipcSenderPolicy'
+import {
+  isTopFrame,
+  isResourceDocument,
+  isCoreDocument,
+  isExpectedDocument
+} from './ipcSenderPolicy'
 import { pathToFileURL } from 'node:url'
 
 const log = useLogScope('IpcHandlers')
@@ -50,20 +63,30 @@ export function setupIpc(backendRootPath: string) {
 export const validateIPCSender = (event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent) => {
   try {
     const frame = event.senderFrame
-    if (!frame || event.sender.isDestroyed() || !isTopFrame(frame, event.sender.mainFrame)) return false
+    if (!frame || event.sender.isDestroyed() || !isTopFrame(frame, event.sender.mainFrame))
+      return false
     const mainWindow = getMainWindow()
     const settingsWindow = getSettingsWindow()
     if (mainWindow && !mainWindow.isDestroyed() && event.sender.id === mainWindow.webContents.id) {
       return isCoreDocument(frame.url)
     }
-    if (settingsWindow && !settingsWindow.isDestroyed() && event.sender.id === settingsWindow.webContents.id) {
-      const expected = import.meta.env.DEV && process.env.ELECTRON_RENDERER_URL
-        ? `${process.env.ELECTRON_RENDERER_URL}/Settings/settings.html`
-        : pathToFileURL(path.join(app.getAppPath(), 'out', 'renderer', 'Settings', 'settings.html')).href
+    if (
+      settingsWindow &&
+      !settingsWindow.isDestroyed() &&
+      event.sender.id === settingsWindow.webContents.id
+    ) {
+      const expected =
+        import.meta.env.DEV && process.env.ELECTRON_RENDERER_URL
+          ? `${process.env.ELECTRON_RENDERER_URL}/Settings/settings.html`
+          : pathToFileURL(
+              path.join(app.getAppPath(), 'out', 'renderer', 'Settings', 'settings.html')
+            ).href
       return isExpectedDocument(frame.url, expected)
     }
     if (isResourceDocument(frame.url)) {
-      return getWebContentsViews().some((view) => !view.webContents.isDestroyed() && view.webContents.id === event.sender.id)
+      return getWebContentsViews().some(
+        (view) => !view.webContents.isDestroyed() && view.webContents.id === event.sender.id
+      )
     }
     return false
   } catch {
@@ -300,7 +323,12 @@ function setupIpcHandlers(backendRootPath: string) {
   // Only the main window runs the notes sync; the request is limited to the vault's Surf folder.
   IPC_EVENTS_MAIN.nitorelSync.handle(async (event, req) => {
     const mainWindow = getMainWindow()
-    if (!validateIPCSender(event) || !mainWindow || mainWindow.isDestroyed() || event.sender.id !== mainWindow.webContents.id) {
+    if (
+      !validateIPCSender(event) ||
+      !mainWindow ||
+      mainWindow.isDestroyed() ||
+      event.sender.id !== mainWindow.webContents.id
+    ) {
       return { status: 403, etag: null, body: '' }
     }
     try {
@@ -396,6 +424,25 @@ function setupIpcHandlers(backendRootPath: string) {
     )
       return 'failed'
     return setMarksTaskDone(input)
+  })
+
+  IPC_EVENTS_MAIN.nitorelMarksTaskCreate.handle(async (event, input) => {
+    if (!validateIPCSender(event)) return 'failed'
+    const title = typeof input?.title === 'string' ? input.title.trim() : ''
+    if (
+      !input ||
+      !Number.isSafeInteger(input.version) ||
+      typeof input.project_id !== 'string' ||
+      !input.project_id ||
+      !title ||
+      title.length > MARKS_TASK_TITLE_MAX ||
+      !(
+        input.due_date === null ||
+        (typeof input.due_date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(input.due_date))
+      )
+    )
+      return 'failed'
+    return createMarksTask({ ...input, title })
   })
 
   IPC_EVENTS_MAIN.isDefaultBrowser.handle((event) => {
@@ -644,6 +691,16 @@ export const ipcSenders = {
     }
 
     IPC_EVENTS_MAIN.toggleTheme.sendToWebContents(window.webContents)
+  },
+
+  openAgenda: () => {
+    const window = getMainWindow()
+    if (!window) {
+      log.error('Main window not found')
+      return
+    }
+
+    IPC_EVENTS_MAIN.openAgenda.sendToWebContents(window.webContents)
   },
 
   copyActiveTabURL: () => {

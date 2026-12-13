@@ -104,7 +104,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: var(--background-image, light-dark(white, #1a1a1a));
+    background: var(--background-image, light-dark(white, #1f1b16));
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

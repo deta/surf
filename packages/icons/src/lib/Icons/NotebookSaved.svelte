@@ -127,18 +127,18 @@
       gradientUnits="userSpaceOnUse"
     >
       <stop
-        stop-color="#7ECEFF"
-        style="stop-color:#7ECEFF;stop-color:color(display-p3 0.4938 0.8060 1.0000);stop-opacity:1;"
+        stop-color="#8ecef0"
+        style="stop-color:#8ecef0;stop-color:rgb(131, 190, 220);stop-opacity:1;"
       />
       <stop
         offset="0.598038"
-        stop-color="#00A5EB"
-        style="stop-color:#00A5EB;stop-color:color(display-p3 0.0000 0.6462 0.9232);stop-opacity:1;"
+        stop-color="#4880a3"
+        style="stop-color:#4880a3;stop-color:rgb(74, 131, 167);stop-opacity:1;"
       />
       <stop
         offset="1"
-        stop-color="#0761FF"
-        style="stop-color:#0761FF;stop-color:color(display-p3 0.0275 0.3804 1.0000);stop-opacity:1;"
+        stop-color="#4f8fb8"
+        style="stop-color:#4f8fb8;stop-color:rgb(77, 138, 178);stop-opacity:1;"
       />
     </radialGradient>
     <linearGradient
@@ -149,11 +149,11 @@
       y2="17"
       gradientUnits="userSpaceOnUse"
     >
-      <stop stop-color="#1FA1E6" stop-opacity="0" style="stop-color:none;stop-opacity:0;" />
+      <stop stop-color="#4e8db6" stop-opacity="0" style="stop-color:none;stop-opacity:0;" />
       <stop
         offset="1"
-        stop-color="#0F89CA"
-        style="stop-color:#0F89CA;stop-color:color(display-p3 0.0571 0.5378 0.7917);stop-opacity:1;"
+        stop-color="#447695"
+        style="stop-color:#447695;stop-color:rgb(66, 114, 143);stop-opacity:1;"
       />
     </linearGradient>
     <linearGradient
@@ -188,12 +188,12 @@
     >
       <stop
         stop-color="#F07C7E"
-        style="stop-color:#F07C7E;stop-color:color(display-p3 0.9398 0.4876 0.4952);stop-opacity:1;"
+        style="stop-color:#F07C7E;stop-color:rgb(217, 153, 159);stop-opacity:1;"
       />
       <stop
         offset="1"
         stop-color="#ED2227"
-        style="stop-color:#ED2227;stop-color:color(display-p3 0.9300 0.1351 0.1516);stop-opacity:1;"
+        style="stop-color:#ED2227;stop-color:rgb(255, 0, 13);stop-opacity:1;"
       />
     </linearGradient>
     <linearGradient
@@ -207,13 +207,13 @@
       <stop stop-opacity="0" style="stop-color:none;stop-opacity:0;" />
       <stop
         offset="0.058645"
-        stop-color="#0D0D0D"
-        style="stop-color:#0D0D0D;stop-color:color(display-p3 0.0508 0.0508 0.0508);stop-opacity:1;"
+        stop-color="#1b1712"
+        style="stop-color:#1b1712;stop-color:rgb(27, 23, 18);stop-opacity:1;"
       />
       <stop
         offset="1"
-        stop-color="#666666"
-        style="stop-color:#666666;stop-color:color(display-p3 0.4000 0.4000 0.4000);stop-opacity:1;"
+        stop-color="#6c6760"
+        style="stop-color:#6c6760;stop-color:rgb(108, 103, 96);stop-opacity:1;"
       />
     </linearGradient>
   </defs>

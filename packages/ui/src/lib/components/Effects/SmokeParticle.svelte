@@ -264,7 +264,7 @@
   <path
     d={combinedPath}
     fill="light-dark(white, rgba(255, 255, 255, 0.85))"
-    stroke="light-dark(black, rgba(7, 11, 20, 0.6))"
+    stroke="light-dark(black, rgba(27, 23, 18, 0.6))"
     stroke-width="5"
   />
 </svg>

@@ -328,6 +328,16 @@ const eventHandlers = {
     })
   },
 
+  onOpenAgenda: (callback: () => void) => {
+    return IPC_EVENTS_RENDERER.openAgenda.on((_) => {
+      try {
+        callback()
+      } catch (error) {
+        // noop
+      }
+    })
+  },
+
   onCopyActiveTabURL: (callback: () => void) => {
     return IPC_EVENTS_RENDERER.copyActiveTabUrl.on((_) => {
       try {
@@ -709,8 +719,18 @@ const api = {
     IPC_EVENTS_RENDERER.nitorelCapture.invoke({ target, text }),
   nitorelOpenApp: (app: 'dump' | 'marks' | 'day') => IPC_EVENTS_RENDERER.nitorelOpenApp.send(app),
   nitorelMarksAgenda: () => IPC_EVENTS_RENDERER.nitorelMarksAgenda.invoke(),
-  nitorelMarksTaskDone: (input: { version: number; project_id: string; id: string; done: boolean }) =>
-    IPC_EVENTS_RENDERER.nitorelMarksTaskDone.invoke(input),
+  nitorelMarksTaskDone: (input: {
+    version: number
+    project_id: string
+    id: string
+    done: boolean
+  }) => IPC_EVENTS_RENDERER.nitorelMarksTaskDone.invoke(input),
+  nitorelMarksTaskCreate: (input: {
+    version: number
+    project_id: string
+    title: string
+    due_date: string | null
+  }) => IPC_EVENTS_RENDERER.nitorelMarksTaskCreate.invoke(input),
   nitorelSignIn: () => IPC_EVENTS_RENDERER.nitorelSignIn.invoke(),
   nitorelSignOut: () => IPC_EVENTS_RENDERER.nitorelSignOut.invoke(),
   nitorelSync: (req: NitorelSyncRequestPayload) => IPC_EVENTS_RENDERER.nitorelSync.invoke(req),

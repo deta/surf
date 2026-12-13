@@ -349,7 +349,7 @@
 
 <div
   class="absolute inset-0 flex flex-col pdfSlick"
-  style="background: light-dark(rgba(226, 232, 240, 0.7), rgba(13, 20, 34, 0.7));"
+  style="background: light-dark(rgba(228, 238, 237, 0.7), rgba(29, 25, 20, 0.7));"
 >
   <Toolbar />
   <div class="flex-1 flex">
@@ -394,7 +394,7 @@
 <dialog
   id="printServiceDialog"
   class="min-w-[200px]"
-  style="background: light-dark(#ffffff, #0d1422); color: light-dark(rgba(0, 0, 0, 0.9), rgba(255, 255, 255, 0.9));"
+  style="background: light-dark(#ffffff, #1d1914); color: light-dark(rgba(27, 23, 18, 0.9), rgba(255, 255, 255, 0.9));"
 >
   <div class="row">
     <span data-l10n-id="print_progress_message">Belge yazdırmaya hazırlanıyor…</span>
@@ -411,7 +411,7 @@
     <button
       id="printCancel"
       class="dialogButton"
-      style="background: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.1)); color: light-dark(rgba(0, 0, 0, 0.85), rgba(255, 255, 255, 0.9));"
+      style="background: light-dark(rgba(27, 23, 18, 0.05), rgba(255, 255, 255, 0.1)); color: light-dark(rgba(27, 23, 18, 0.85), rgba(255, 255, 255, 0.9));"
       ><span data-l10n-id="print_progress_close">İptal</span></button
     >
   </div>

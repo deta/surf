@@ -349,16 +349,16 @@
     font-size: 0.95rem;
     animation: slideIn 234ms ease-out;
 
-    --background: light-dark(rgba(255, 255, 255), rgb(7, 11, 20));
+    --background: light-dark(rgba(255, 255, 255), rgb(27, 23, 18));
     background: var(--background);
-    color: light-dark(rgb(37, 99, 235), rgb(147, 197, 253));
+    color: light-dark(rgb(81, 147, 190), rgb(159, 214, 241));
     backdrop-filter: blur(12px);
 
     border: 1px solid color-mix(in srgb, var(--background), transparent 50%);
 
     &.error {
       --background: light-dark(rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.15));
-      color: light-dark(rgb(220, 38, 38), rgb(252, 165, 165));
+      color: light-dark(rgb(220, 38, 38), rgb(241, 176, 181));
     }
 
     .status-content {
@@ -378,8 +378,8 @@
       font-weight: var(--medium);
       font-size: 0.9rem;
 
-      --status-shimmer: light-dark(#aae5ff, rgba(147, 197, 253, 0.65));
-      --status-base: light-dark(#399bf1, var(--accent-dark, #8ea2ff));
+      --status-shimmer: light-dark(#b9dff0, rgba(159, 214, 241, 0.65));
+      --status-base: light-dark(#57a3d4, var(--accent-dark, #9cd5f1));
 
       background: linear-gradient(
           90deg,
@@ -394,7 +394,7 @@
           90deg,
           transparent 0%,
           transparent 40%,
-          light-dark(#ffffff, rgba(226, 232, 240, 0.7)) 45%,
+          light-dark(#ffffff, rgba(228, 238, 237, 0.7)) 45%,
           transparent 50%,
           transparent 100%
         ),
@@ -464,7 +464,7 @@
 
       &:hover {
         opacity: 1;
-        background: light-dark(rgba(0, 0, 0, 0.075), rgba(255, 255, 255, 0.1));
+        background: light-dark(rgba(27, 23, 18, 0.075), rgba(255, 255, 255, 0.1));
       }
     }
 
@@ -562,15 +562,15 @@
       background:
         radial-gradient(
           ellipse 400px 60px at 50% 100%,
-          rgba(40, 87, 247, 0.15) 0%,
+          rgba(84, 156, 202, 0.15) 0%,
           transparent 70%
         ),
         radial-gradient(
           ellipse 300px 45px at 50% 100%,
-          rgba(40, 87, 247, 0.12) 0%,
+          rgba(84, 156, 202, 0.12) 0%,
           transparent 80%
         ),
-        radial-gradient(ellipse 200px 30px at 50% 100%, rgba(40, 87, 247, 0.08) 0%, transparent 90%);
+        radial-gradient(ellipse 200px 30px at 50% 100%, rgba(84, 156, 202, 0.08) 0%, transparent 90%);
       background-size: 100% 100%;
       background-repeat: no-repeat;
       background-position: center bottom;
@@ -614,8 +614,8 @@
             content: '';
             background: linear-gradient(
               to right,
-              light-dark(rgba(255, 255, 255, 0), rgba(24, 24, 24, 0)) 0%,
-              light-dark(#fff, rgb(24, 24, 24)) 25%
+              light-dark(rgba(255, 255, 255, 0), rgba(29, 25, 20, 0)) 0%,
+              light-dark(#fff, rgb(29, 25, 20)) 25%
             );
             pointer-events: none;
             position: absolute;
@@ -636,7 +636,7 @@
       cursor: pointer;
       border-radius: 9px;
       background: transparent;
-      color: light-dark(#4856a6, var(--accent-dark, #8ea2ff));
+      color: light-dark(#4982a5, var(--accent-dark, #9cd5f1));
       font-size: 13px;
       cursor: pointer;
       border: none;
@@ -647,11 +647,11 @@
         opacity 150ms ease-out;
 
       &:hover:not(:disabled) {
-        background: light-dark(#e1e0f0, var(--accent-background-dark, #172038));
+        background: light-dark(#e2eded, var(--accent-background-dark, #2d2923));
       }
 
       &:disabled {
-        color: light-dark(#808794, var(--on-surface-muted-dark, #94a3b8));
+        color: light-dark(#8f8b83, var(--on-surface-muted-dark, #ada8a0));
         opacity: 0.4;
         cursor: not-allowed !important;
       }
@@ -720,11 +720,11 @@
       //visibility: hidden;
       background: linear-gradient(
         to top,
-        light-dark(#fff, rgb(24, 24, 24)) 80%,
-        light-dark(rgba(255, 255, 255, 0), rgba(24, 24, 24, 0)) 100%
+        light-dark(#fff, rgb(29, 25, 20)) 80%,
+        light-dark(rgba(255, 255, 255, 0), rgba(29, 25, 20, 0)) 100%
       );
       backdrop-filter: blur(2px);
-      mask: linear-gradient(to top, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0)) 100%;
+      mask: linear-gradient(to top, rgba(27, 23, 18, 1) 75%, rgba(27, 23, 18, 0)) 100%;
     }
     &:has(> .prompts)::before,
     &:has(> .status-message)::before {

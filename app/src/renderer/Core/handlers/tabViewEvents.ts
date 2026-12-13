@@ -16,6 +16,11 @@ export const setupTabViewEvents = (events: PreloadEvents) => {
     browser.handleOpenURLRequest(details)
   })
 
+  // Ctrl/Cmd+Shift+A: kenar çubuğunu ana sayfada açar, AppSidebar orada ajandayı gösterir.
+  events.onOpenAgenda(() => {
+    browser.navigateToUrl('surf://surf/notebook', { target: 'sidebar' })
+  })
+
   events.onCopyActiveTabURL(() => {
     const activeTab = tabsManager.activeTabValue
     if (activeTab) {

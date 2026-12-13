@@ -47,13 +47,13 @@
 
 <style lang="scss">
   :root {
-    --usage-good: light-dark(#10b981, #34d399);
-    --usage-warning: light-dark(#f59e0b, #fbbf24);
+    --usage-good: light-dark(#406d89, #4f8fb8);
+    --usage-warning: light-dark(#c4823d, #ce9151);
     --usage-danger: light-dark(#ef4444, #f87171);
-    --usage-bg: light-dark(#e5e7eb, rgba(51, 65, 85, 0.5));
-    --usage-text: light-dark(#374151, #c3c9d8);
-    --usage-text-muted: light-dark(#6b7280, #94a3b8);
-    --usage-white: light-dark(#ffffff, #e9ecf3);
+    --usage-bg: light-dark(#f0ebe1, rgba(72, 68, 62, 0.5));
+    --usage-text: light-dark(#48443e, #d5d0c7);
+    --usage-text-muted: light-dark(#7b7770, #ada8a0);
+    --usage-white: light-dark(#ffffff, #f4efe5);
   }
 
   .usage-bar {
@@ -131,7 +131,7 @@
     border-radius: 9999px;
     overflow: hidden;
     position: relative;
-    box-shadow: inset 0 1px 3px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
+    box-shadow: inset 0 1px 3px light-dark(rgba(27, 23, 18, 0.1), rgba(27, 23, 18, 0.3));
   }
 
   .bar-fill {
@@ -142,11 +142,11 @@
     overflow: hidden;
 
     &.status-good {
-      background: linear-gradient(90deg, var(--usage-good), #059669);
+      background: linear-gradient(90deg, var(--usage-good), #534f48);
     }
 
     &.status-warning {
-      background: linear-gradient(90deg, var(--usage-warning), #d97706);
+      background: linear-gradient(90deg, var(--usage-warning), #a87036);
     }
 
     &.status-danger {

@@ -13,6 +13,8 @@ export default {
 
   theme: {
     extend: {
+      // Nitorel palette for every Tailwind colour scale except red (see nitorel-colors.cjs).
+      colors: require('../packages/ui/nitorel-colors.cjs'),
       fontFamily: {
         gambarino: ['Gambarino-Display', 'serif'],
         sn: ['SN Pro', 'sans-serif']

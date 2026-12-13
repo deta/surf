@@ -155,7 +155,7 @@
       >
         <div class="cursor-container">
           <div class="cursor">
-            <Icon name="cursor" fill="light-dark(#ff6426, #ff8a4c)" size={position.height} />
+            <Icon name="cursor" fill="light-dark(#d09455, #d2aa7b)" size={position.height} />
           </div>
 
           <div bind:this={pillElement} class="pill" class:visible={isHovering}>
@@ -225,7 +225,7 @@
   .pill {
     margin-top: -2px;
     margin-left: 2px;
-    color: light-dark(#ffffff, var(--on-app-background-dark, #e9ecf3));
+    color: light-dark(#ffffff, var(--on-app-background-dark, #f4efe5));
     border-radius: 12px;
     padding: 2px 8px;
     font-size: 11px;
@@ -240,7 +240,7 @@
     background: paint(squircle) !important;
     --squircle-radius: 11px;
     --squircle-smooth: 0.28;
-    --squircle-fill: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.35));
+    --squircle-fill: light-dark(rgba(27, 23, 18, 0.5), rgba(255, 255, 255, 0.35));
   }
 
   .pill.visible {

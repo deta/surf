@@ -485,6 +485,6 @@
     margin: 0;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #2f6a3d;
+    color: #534f48;
   }
 </style>

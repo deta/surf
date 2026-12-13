@@ -40,7 +40,7 @@
         90deg,
         transparent 0%,
         transparent 40%,
-        #aae5ff 45%,
+        #b9dff0 45%,
         45%,
         transparent 50%,
         transparent 100%
@@ -57,7 +57,7 @@
         90deg,
         transparent 0%,
         transparent 40%,
-        #aae5ff 45%,
+        #b9dff0 45%,
         transparent 50%,
         transparent 100%
       ),
@@ -65,7 +65,7 @@
         90deg,
         transparent 0%,
         transparent 40%,
-        #aae5ff 45%,
+        #b9dff0 45%,
         transparent 50%,
         transparent 100%
       ),
@@ -73,7 +73,7 @@
         90deg,
         transparent 0%,
         transparent 40%,
-        #aae5ff 45%,
+        #b9dff0 45%,
         transparent 50%,
         transparent 100%
       ),
@@ -85,7 +85,7 @@
         transparent 50%,
         transparent 100%
       ),
-      #399bf1;
+      #57a3d4;
     background-size:
       200% 100%,
       200% 100%,

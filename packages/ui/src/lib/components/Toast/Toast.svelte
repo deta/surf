@@ -69,21 +69,21 @@
     @include utils.light-dark-custom(
       'background-fill-mix',
       rgba(255, 255, 255, 1),
-      rgba(0, 0, 0, 1),
+      rgba(27, 23, 18, 1),
       rgba(255, 255, 255, 1),
-      rgba(0, 0, 0, 1)
+      rgba(27, 23, 18, 1)
     );
     @include utils.light-dark-custom(
       'background-fill-mix-inverted',
-      rgba(0, 0, 0, 1),
+      rgba(27, 23, 18, 1),
       rgba(255, 255, 255, 1),
-      rgba(0, 0, 0, 1),
+      rgba(27, 23, 18, 1),
       rgba(255, 255, 255, 1)
     );
     @include utils.light-dark-custom(
       'fill',
-      #fbf5ef,
-      rgba(0, 0, 0, 1),
+      #fcf7ee,
+      rgba(27, 23, 18, 1),
       color-mix(in srgb, var(--base-color), 55% var(--background-fill-mix))
     );
 
@@ -95,9 +95,9 @@
     padding: 0.5rem 0.5rem;
     //padding-right: 1.25rem;
     box-shadow:
-      0 0 0 1px rgba(50, 50, 93, 0.06),
-      0 2px 5px 0 rgba(50, 50, 93, 0.04),
-      0 1px 1.5px 0 rgba(0, 0, 0, 0.01);
+      0 0 0 1px rgba(76, 72, 66, 0.06),
+      0 2px 5px 0 rgba(76, 72, 66, 0.04),
+      0 1px 1.5px 0 rgba(27, 23, 18, 0.01);
 
     color: var(--contrast-color);
     background: var(--fill);
@@ -385,19 +385,19 @@
 
   .success {
     .icon {
-      color: light-dark(MediumSeaGreen, var(--success-dark, #4ade80));
+      color: light-dark(MediumSeaGreen, var(--success-dark, #57a2d2));
     }
   }
 
   .warning {
     .icon {
-      color: light-dark(DarkOrange, var(--warning-dark, #fbbf24));
+      color: light-dark(DarkOrange, var(--warning-dark, #ce9151));
     }
   }
 
   .info {
     .icon {
-      color: light-dark(SkyBlue, var(--brand-info-dark, #8ea2ff));
+      color: light-dark(SkyBlue, var(--brand-info-dark, #9cd5f1));
     }
   }
 
@@ -414,8 +414,8 @@
     background: var(--fill);
     border: 1px solid color-mix(in srgb, var(--fill), 25% var(--background-fill-mix-inverted));
     box-shadow:
-      0 0 0 1px rgba(50, 50, 93, 0.06),
-      0 2px 5px 0 rgba(50, 50, 93, 0.04),
-      0 1px 1.5px 0 rgba(0, 0, 0, 0.01);
+      0 0 0 1px rgba(76, 72, 66, 0.06),
+      0 2px 5px 0 rgba(76, 72, 66, 0.04),
+      0 1px 1.5px 0 rgba(27, 23, 18, 0.01);
   }
 </style>

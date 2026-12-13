@@ -140,18 +140,18 @@
       -webkit-mask-image: linear-gradient(
         to right,
         transparent 0%,
-        #000 2%,
-        #000 98%,
+        #1b1712 2%,
+        #1b1712 98%,
         transparent 100%
       );
     }
 
     &.has-right-overflow:not(.has-left-overflow) .horizontal-list {
-      -webkit-mask-image: linear-gradient(to right, #000 98%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, #1b1712 98%, transparent 100%);
     }
 
     &.has-left-overflow:not(.has-right-overflow) .horizontal-list {
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #1b1712 2%);
     }
   }
 

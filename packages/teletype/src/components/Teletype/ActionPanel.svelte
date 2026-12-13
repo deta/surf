@@ -61,7 +61,7 @@
     top: -0.45rem;
     right: 0;
     border-radius: var(--border-radius);
-    outline: 1px solid rgba(126, 168, 240, 0.05);
+    outline: 1px solid rgba(136, 197, 229, 0.05);
     padding: 0.25rem;
     min-width: 340px;
     background: rgba(255, 255, 255, 0.95);
@@ -72,18 +72,18 @@
       inset 0px 1px 1px -1px white,
       inset 0px -1px 1px -1px white,
       inset 0px 30px 20px -20px rgba(255, 255, 255, 0.15),
-      0px 0px 10px 0px rgba(0, 0, 0, 0.08),
-      0px 2px 8px 0px rgba(0, 0, 0, 0.08),
-      0px 1px 1px 0px rgba(126, 168, 240, 0.2),
-      0px 2px 2px 0px rgba(126, 168, 240, 0.1);
+      0px 0px 10px 0px rgba(27, 23, 18, 0.08),
+      0px 2px 8px 0px rgba(27, 23, 18, 0.08),
+      0px 1px 1px 0px rgba(136, 197, 229, 0.2),
+      0px 2px 2px 0px rgba(136, 197, 229, 0.1);
     box-shadow:
       inset 0px 1px 4px -1px white,
       inset 0px -1px 1p2 0 white,
       inset 0px 30px 20px -20px color(display-p3 1 1 1 / 0.15),
-      0px 0px 40px 0px color(display-p3 0 0 0 / 0.08),
-      0px 2px 8px 0px color(display-p3 0 0 0 / 0.08),
-      0px 1px 1px 0px rgba(72, 86, 166, 0.2),
-      0px 2px 2px 0px rgba(72, 86, 166, 0.1);
+      0px 0px 40px 0px rgba(27, 23, 18, 0.08),
+      0px 2px 8px 0px rgba(27, 23, 18, 0.08),
+      0px 1px 1px 0px rgba(73, 130, 165, 0.2),
+      0px 2px 2px 0px rgba(73, 130, 165, 0.1);
   }
 
   .title {

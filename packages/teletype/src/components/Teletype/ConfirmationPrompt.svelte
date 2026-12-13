@@ -61,7 +61,7 @@
 
   .modal {
     &.outer-wrapper {
-      background: rgba(123, 123, 123, 0.3);
+      background: rgba(130, 126, 118, 0.3);
     }
 
     & :global(.box) {
@@ -95,7 +95,7 @@
     outline: 4px solid var(--outline-color);
     display: flex;
     flex-direction: column;
-    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    box-shadow: 0 1px 2px 0 rgba(27, 23, 18, 0.05);
   }
 
   .confirmation {
@@ -126,22 +126,22 @@
       }
 
       & .primary {
-        background-color: rgb(242 109 170);
-        color: rgb(247 245 242);
-        outline-color: #f7b6d0;
-        border: solid 4px rgb(247 182 208 / 0.7);
+        background-color: rgb(212, 139, 145);
+        color: rgb(251, 247, 238);
+        outline-color: #f3bbbe;
+        border: solid 4px rgba(243, 187, 190, 0.7);
       }
 
       & .secondary {
         color: var(--text);
-        outline-color: #bcb6b1;
+        outline-color: #bcb8af;
         border: solid 4px var(--border-color);
       }
 
       & .danger-button {
         background-color: var(--red);
-        border-color: rgb(255 167 167 / 0.7);
-        color: rgb(247 245 242);
+        border-color: rgba(242, 180, 184, 0.7);
+        color: rgb(251, 247, 238);
       }
     }
 

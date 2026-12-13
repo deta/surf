@@ -88,12 +88,7 @@
       const results = await searchAPI.search(searchQuery, limit)
       log.debug('Search results:', results)
       if (!results || results.length === 0) {
-        setError(
-          'search_error',
-          'Sonuç bulunamadı',
-          'Arama sorgun için sonuç bulunamadı.',
-          true
-        )
+        setError('search_error', 'Sonuç bulunamadı', 'Arama sorgun için sonuç bulunamadı.', true)
         return
       }
 
@@ -306,14 +301,14 @@
   }
 
   .websearch-container.expanded {
-    border: 1px solid light-dark(rgba(0, 0, 0, 0.1), rgba(71, 85, 105, 0.4));
+    border: 1px solid light-dark(rgba(27, 23, 18, 0.1), rgba(94, 90, 83, 0.4));
     border-radius: var(--t-3);
-    background: light-dark(var(--white), var(--surface-elevated-dark, #0d1422));
-    box-shadow: 0 2px 8px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.3));
+    background: light-dark(var(--white), var(--surface-elevated-dark, #1d1914));
+    box-shadow: 0 2px 8px light-dark(rgba(27, 23, 18, 0.06), rgba(27, 23, 18, 0.3));
   }
 
   .websearch-container.expanded:hover {
-    box-shadow: 0 4px 16px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
+    box-shadow: 0 4px 16px light-dark(rgba(27, 23, 18, 0.1), rgba(27, 23, 18, 0.4));
   }
 
   .websearch-header {
@@ -324,12 +319,12 @@
 
   .websearch-container.expanded .websearch-header {
     padding: var(--t-2) var(--t-3);
-    background: light-dark(var(--accent-background), var(--accent-background-dark, #172038));
-    border-bottom: 1px solid light-dark(rgba(0, 0, 0, 0.1), rgba(71, 85, 105, 0.4));
+    background: light-dark(var(--accent-background), var(--accent-background-dark, #2d2923));
+    border-bottom: 1px solid light-dark(rgba(27, 23, 18, 0.1), rgba(94, 90, 83, 0.4));
   }
 
   .websearch-container.expanded .websearch-header:hover {
-    background: light-dark(rgba(72, 86, 166, 0.15), rgba(142, 162, 255, 0.2));
+    background: light-dark(rgba(73, 130, 165, 0.15), rgba(156, 213, 241, 0.2));
   }
 
   .websearch-simple-row {
@@ -352,7 +347,7 @@
     font-family: var(--default);
     font-size: var(--t-13);
     font-weight: var(--medium);
-    color: light-dark(var(--on-surface, #374151), var(--on-surface-dark, #c3c9d8));
+    color: light-dark(var(--on-surface, #48443e), var(--on-surface-dark, #d5d0c7));
     transition: color 0.2s ease;
   }
 
@@ -373,7 +368,7 @@
         90deg,
         transparent 0%,
         transparent 40%,
-        #aae5ff 45%,
+        #b9dff0 45%,
         45%,
         transparent 50%,
         transparent 100%
@@ -382,7 +377,7 @@
         90deg,
         transparent 0%,
         transparent 40%,
-        #d6d4ea 45%,
+        #d0e7ee 45%,
         transparent 50%,
         transparent 100%
       ),
@@ -390,7 +385,7 @@
         90deg,
         transparent 0%,
         transparent 40%,
-        #aae5ff 45%,
+        #b9dff0 45%,
         transparent 50%,
         transparent 100%
       ),
@@ -398,7 +393,7 @@
         90deg,
         transparent 0%,
         transparent 40%,
-        #aae5ff 45%,
+        #b9dff0 45%,
         transparent 50%,
         transparent 100%
       ),
@@ -406,7 +401,7 @@
         90deg,
         transparent 0%,
         transparent 40%,
-        #aae5ff 45%,
+        #b9dff0 45%,
         transparent 50%,
         transparent 100%
       ),
@@ -442,14 +437,14 @@
     border: none;
     cursor: pointer;
     padding: var(--t-1);
-    color: light-dark(var(--on-surface, #374151), var(--on-surface-dark, #c3c9d8));
+    color: light-dark(var(--on-surface, #48443e), var(--on-surface-dark, #d5d0c7));
     transition: all 0.2s ease;
     border-radius: var(--t-1);
   }
 
   .websearch-collapse-button:hover {
-    background: light-dark(var(--accent-background), var(--accent-background-dark, #172038));
-    color: light-dark(var(--accent), var(--accent-dark, #8ea2ff));
+    background: light-dark(var(--accent-background), var(--accent-background-dark, #2d2923));
+    color: light-dark(var(--accent), var(--accent-dark, #9cd5f1));
   }
 
   .websearch-collapse-button.rotated {
@@ -458,7 +453,7 @@
 
   .websearch-query-section {
     padding: var(--t-3) var(--t-4);
-    border-bottom: 1px solid light-dark(rgba(0, 0, 0, 0.1), rgba(71, 85, 105, 0.4));
+    border-bottom: 1px solid light-dark(rgba(27, 23, 18, 0.1), rgba(94, 90, 83, 0.4));
     display: flex;
     align-items: center;
     gap: var(--t-2);
@@ -471,9 +466,9 @@
   }
 
   .websearch-query-text {
-    color: light-dark(var(--on-surface-accent), var(--accent-dark, #8ea2ff));
+    color: light-dark(var(--on-surface-accent), var(--accent-dark, #9cd5f1));
     font-weight: var(--medium);
-    background: light-dark(var(--accent-background), var(--accent-background-dark, #172038));
+    background: light-dark(var(--accent-background), var(--accent-background-dark, #2d2923));
     padding: var(--t-1) var(--t-2);
     border-radius: var(--t-2);
   }
@@ -555,11 +550,11 @@
   .websearch-no-results {
     padding: var(--t-8) var(--t-4);
     text-align: center;
-    color: light-dark(var(--on-surface, #374151), var(--on-surface-dark, #c3c9d8));
+    color: light-dark(var(--on-surface, #48443e), var(--on-surface-dark, #d5d0c7));
   }
 
   .websearch-no-results-icon {
-    color: light-dark(var(--on-surface-muted, #94a3b8), var(--on-surface-muted-dark, #94a3b8));
+    color: light-dark(var(--on-surface-muted, #ada8a0), var(--on-surface-muted-dark, #ada8a0));
     margin-bottom: var(--t-3);
     opacity: var(--muted);
   }
@@ -576,8 +571,8 @@
     justify-content: center;
     min-height: 150px;
     padding: var(--t-4);
-    background: light-dark(#fef2f2, rgba(220, 38, 38, 0.15));
-    border: 1px solid light-dark(#fecaca, rgba(220, 38, 38, 0.4));
+    background: light-dark(#fdf9f3, rgba(220, 38, 38, 0.15));
+    border: 1px solid light-dark(#f6d4d2, rgba(220, 38, 38, 0.4));
     border-radius: var(--t-3);
   }
 
@@ -602,7 +597,7 @@
   }
 
   .websearch-error-message {
-    color: light-dark(#7f1d1d, #fca5a5);
+    color: light-dark(#7f1d1d, #f1b0b5);
     margin: 0 0 var(--t-4) 0;
     line-height: 1.5;
     font-size: var(--t-13);
@@ -610,8 +605,8 @@
   }
 
   .websearch-retry-button {
-    background: light-dark(var(--accent), var(--accent-dark, #8ea2ff));
-    color: light-dark(var(--white), var(--on-app-background-dark, #e9ecf3));
+    background: light-dark(var(--accent), var(--accent-dark, #9cd5f1));
+    color: light-dark(var(--white), var(--on-app-background-dark, #f4efe5));
     border: none;
     padding: var(--t-2) var(--t-4);
     border-radius: var(--t-1);
@@ -626,7 +621,7 @@
   }
 
   .websearch-retry-button:hover {
-    background: light-dark(rgba(72, 86, 166, 0.8), rgba(142, 162, 255, 0.9));
+    background: light-dark(rgba(73, 130, 165, 0.8), rgba(156, 213, 241, 0.9));
     transform: translateY(-1px);
   }
 </style>

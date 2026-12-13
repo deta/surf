@@ -31,7 +31,7 @@
     <path
       clip-path="url(#SVGID_2_)"
       fill="none"
-      stroke="#000000"
+      stroke="#1b1712"
       stroke-width="0.75"
       stroke-linejoin="round"
       d="M12.6,13
@@ -48,7 +48,7 @@
     <line
       clip-path="url(#SVGID_2_)"
       fill="none"
-      stroke="#000000"
+      stroke="#1b1712"
       stroke-width="0.75"
       stroke-linecap="round"
       x1="19.6"
@@ -60,7 +60,7 @@
     <line
       clip-path="url(#SVGID_2_)"
       fill="none"
-      stroke="#000000"
+      stroke="#1b1712"
       stroke-width="0.75"
       stroke-linecap="round"
       x1="17.6"
@@ -72,7 +72,7 @@
     <line
       clip-path="url(#SVGID_2_)"
       fill="none"
-      stroke="#000000"
+      stroke="#1b1712"
       stroke-width="0.75"
       stroke-linecap="round"
       x1="15.6"

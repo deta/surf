@@ -206,14 +206,14 @@
 
     // Visual feedback for drag over state
     &:global([data-drag-target]) {
-      background-color: var(--tree-drag-over-bg, rgba(72, 86, 166, 0.1));
+      background-color: var(--tree-drag-over-bg, rgba(73, 130, 165, 0.1));
       border-radius: var(--tree-node-border-radius, 0.375rem);
     }
   }
 
   // Drop indicator styling
   :global(.dragcula-drop-indicator) {
-    background-color: var(--tree-drop-indicator-color, #4856a6);
+    background-color: var(--tree-drop-indicator-color, #4982a5);
     border-radius: var(--tree-drop-indicator-radius, 2px);
 
     &.dragcula-axis-vertical {
@@ -232,7 +232,7 @@
       width: var(--tree-drop-indicator-width, 2px);
       height: var(--tree-drop-indicator-height, 2px);
       border-radius: 50%;
-      background-color: var(--tree-drop-indicator-color, #4856a6);
+      background-color: var(--tree-drop-indicator-color, #4982a5);
     }
   }
 </style>

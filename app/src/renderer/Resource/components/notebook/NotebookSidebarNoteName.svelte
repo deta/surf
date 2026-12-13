@@ -221,7 +221,8 @@
       <Icon name={fallbackIcon} size="1em" />
     </div>
     <div class="details">
-      <span style="color: light-dark(rgba(0,0,0,0.75), rgba(255,255,255,0.8));">{fallbackText}</span
+      <span style="color: light-dark(rgba(27, 23, 18, 0.75), rgba(255,255,255,0.8));"
+        >{fallbackText}</span
       >
     </div>
   {/if}
@@ -238,7 +239,7 @@
 
     &:hover,
     &:global([data-context-menu-anchor]) {
-      background: light-dark(rgba(0, 0, 0, 0.03), rgba(255, 255, 255, 0.05));
+      background: light-dark(rgba(27, 23, 18, 0.03), rgba(255, 255, 255, 0.05));
     }
 
     .details {
@@ -258,7 +259,7 @@
       font-style: normal;
       font-weight: 400;
       line-height: 0.9355rem; /* 106.916% */
-      color: light-dark(rgba(0, 0, 0, 0.9), rgba(255, 255, 255, 0.9));
+      color: light-dark(rgba(27, 23, 18, 0.9), rgba(255, 255, 255, 0.9));
 
       overflow: hidden;
       display: -webkit-box;
@@ -277,7 +278,7 @@
     }
 
     .note.empty {
-      --color: light-dark(rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.3));
+      --color: light-dark(rgba(27, 23, 18, 0.25), rgba(255, 255, 255, 0.3));
       border: 1px dashed var(--color);
       rotate: -2deg;
       width: 34px;
@@ -292,15 +293,15 @@
   }
 
   :global(.note-bg) {
-    fill: light-dark(#f9f9f9, #1e2433);
+    fill: light-dark(#fdfaf5, #2d2923);
   }
 
   :global(.note-border) {
-    stroke: light-dark(rgba(232, 232, 232, 0.52), rgba(255, 255, 255, 0.15));
+    stroke: light-dark(rgba(240, 235, 225, 0.52), rgba(255, 255, 255, 0.15));
     fill: none;
   }
 
   :global(.note-line) {
-    stroke: light-dark(rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.3));
+    stroke: light-dark(rgba(27, 23, 18, 0.25), rgba(255, 255, 255, 0.3));
   }
 </style>

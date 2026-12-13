@@ -60,7 +60,7 @@
       font-weight: 500;
       line-height: 1.25rem;
       text-decoration: none;
-      color: #281b53;
+      color: #3d3833;
     }
   }
 </style>

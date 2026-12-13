@@ -81,6 +81,12 @@
     handleNotebookClick(id, e)
   }
 
+  // Pop-up body'ye taşınır: üst öğelerden biri position: fixed'i sütuna hapsediyordu.
+  const portal = (node: HTMLElement) => {
+    document.body.appendChild(node)
+    return { destroy: () => node.remove() }
+  }
+
   const onPopupKey = (e: KeyboardEvent) => {
     if (popupNotebook && e.key === 'Escape') popupNotebook = null
   }
@@ -322,14 +328,10 @@
           <h1>Nitorel Surf Notları nedir?</h1>
 
           <p style="max-width: 50ch;">
-            Nitorel Surf notları, elle oluşturabileceğin ya da kişisel medyandan Nitorel Surf’ün
-            yapay zekâsıyla üretebileceğin zengin metin belgeleridir.<br />
+            Nitorel Surf notları, bu deftere yazdığın zengin metin belgeleridir.
           </p>
 
-          <p style="max-width: 48ch;">
-            Yukarıdaki kutuya Nitorel Surf’ün yapay zekâsına bir şey sorarak yeni bir nota hızlıca başla
-            ya da düğmeyle boş bir not oluştur.
-          </p>
+          <p style="max-width: 48ch;">Yeni bir not için yukarıdaki + düğmesini kullan.</p>
         </section>
       </div>
     {/if}
@@ -373,8 +375,8 @@
         </p>
 
         <p style="max-width: 57ch;">
-          Gezinirken "Kaydet" düğmesiyle web sayfalarını kaydet, yerel dosyaları içe aktar ya da diğer
-          defterlerdeki medyaya sağ tıklayarak ekle.
+          Gezinirken "Kaydet" düğmesiyle web sayfalarını kaydet, yerel dosyaları içe aktar ya da
+          diğer defterlerdeki medyaya sağ tıklayarak ekle.
         </p>
       </div>
     </div>
@@ -441,7 +443,7 @@
 
 {#if popupNotebook}
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-  <div class="notebook-popup-backdrop" onclick={() => (popupNotebook = null)}>
+  <div class="notebook-popup-backdrop" use:portal onclick={() => (popupNotebook = null)}>
     <div
       class="notebook-popup"
       role="dialog"
@@ -646,7 +648,7 @@
     transition: all 0.2s ease;
 
     &:hover {
-      background: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05));
+      background: light-dark(rgba(27, 23, 18, 0.05), rgba(255, 255, 255, 0.05));
     }
 
     :global([data-icon]) {
@@ -665,7 +667,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: thin;
-    scrollbar-color: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2)) transparent;
+    scrollbar-color: light-dark(rgba(27, 23, 18, 0.2), rgba(255, 255, 255, 0.2)) transparent;
     scroll-behavior: smooth;
 
     &::-webkit-scrollbar {
@@ -677,13 +679,13 @@
     }
 
     &::-webkit-scrollbar-thumb {
-      background-color: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2));
+      background-color: light-dark(rgba(27, 23, 18, 0.2), rgba(255, 255, 255, 0.2));
       border-radius: 4px;
       transition: background-color 0.2s ease;
     }
 
     &::-webkit-scrollbar-thumb:hover {
-      background-color: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.3));
+      background-color: light-dark(rgba(27, 23, 18, 0.3), rgba(255, 255, 255, 0.3));
     }
   }
 
@@ -716,12 +718,12 @@
     border-radius: 8px;
     font-size: 0.95rem;
     font-weight: 500;
-    color: light-dark(rgba(0, 0, 0, 0.8), rgba(255, 255, 255, 0.8));
+    color: light-dark(rgba(27, 23, 18, 0.8), rgba(255, 255, 255, 0.8));
     cursor: pointer;
     transition: all 0.2s ease;
 
     &:hover {
-      background: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05));
+      background: light-dark(rgba(27, 23, 18, 0.05), rgba(255, 255, 255, 0.05));
     }
 
     :global([data-icon]) {
@@ -745,7 +747,7 @@
     transform-origin: top;
     scroll-behavior: smooth;
     scrollbar-width: thin;
-    scrollbar-color: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15)) transparent;
+    scrollbar-color: light-dark(rgba(27, 23, 18, 0.15), rgba(255, 255, 255, 0.15)) transparent;
 
     &::-webkit-scrollbar {
       width: 6px;
@@ -756,13 +758,13 @@
     }
 
     &::-webkit-scrollbar-thumb {
-      background-color: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15));
+      background-color: light-dark(rgba(27, 23, 18, 0.15), rgba(255, 255, 255, 0.15));
       border-radius: 3px;
       transition: background-color 0.2s ease;
     }
 
     &::-webkit-scrollbar-thumb:hover {
-      background-color: light-dark(rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.25));
+      background-color: light-dark(rgba(27, 23, 18, 0.25), rgba(255, 255, 255, 0.25));
     }
 
     @media screen and (min-width: 1440px) {
@@ -799,16 +801,16 @@
     justify-content: center;
     align-items: center;
     gap: 0.5rem;
-    color: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.5));
+    color: light-dark(rgba(27, 23, 18, 0.5), rgba(255, 255, 255, 0.5));
   }
 
   .empty {
     width: 100%;
-    border: 1px dashed light-dark(rgba(0, 0, 0, 0.2), rgba(71, 85, 105, 0.4));
+    border: 1px dashed light-dark(rgba(27, 23, 18, 0.2), rgba(94, 90, 83, 0.4));
     padding: 0.75rem 0.75rem;
     border-radius: 10px;
     gap: 0.5rem;
-    color: light-dark(rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.3));
+    color: light-dark(rgba(27, 23, 18, 0.25), rgba(255, 255, 255, 0.3));
     text-align: center;
     text-wrap: pretty;
     display: flex;
@@ -817,7 +819,7 @@
     align-items: center;
 
     h3 {
-      color: light-dark(rgba(0, 0, 0, 0.75), rgba(255, 255, 255, 0.8));
+      color: light-dark(rgba(27, 23, 18, 0.75), rgba(255, 255, 255, 0.8));
     }
 
     p {
@@ -825,7 +827,7 @@
       line-height: var(--title-sm-lineHeight);
       letter-spacing: 0.015em;
       font-weight: 400;
-      color: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.5));
+      color: light-dark(rgba(27, 23, 18, 0.5), rgba(255, 255, 255, 0.5));
       max-width: 60ch;
     }
   }
@@ -847,10 +849,10 @@
     max-height: 100%;
     display: flex;
     flex-direction: column;
-    background: light-dark(#fbf6ec, #14161c);
-    border: 1.5px solid light-dark(#1b1712, #3a3c42);
+    background: light-dark(#fbf6ec, #1d1914);
+    border: 1.5px solid light-dark(#1b1712, #433f39);
     border-radius: 16px;
-    box-shadow: 6px 6px 0 light-dark(#1b1712, #000);
+    box-shadow: 6px 6px 0 light-dark(#1b1712, #1b1712);
     overflow: hidden;
   }
 

@@ -62,7 +62,7 @@
       <p>Eski sohbet arayüzü yerine kenar çubuğunda Nitorel Surf notları oluştur ve görüntüle.</p>
     </div>
 
-    <Switch color="#ff4eed" bind:checked={localUseSidebar} on:update={handleToggleNotesSidebar} />
+    <Switch color="#d07d85" bind:checked={localUseSidebar} on:update={handleToggleNotesSidebar} />
   </section>
 
   {#if userConfigSettings.experimental_notes_chat_sidebar}
@@ -76,7 +76,7 @@
       </div>
 
       <Switch
-        color="#ff4eed"
+        color="#d07d85"
         bind:checked={userConfigSettings.experimental_notes_chat_input}
         on:update
       />

@@ -40,12 +40,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgb(130, 130, 130);
+  background-color: rgb(135, 130, 123);
   border-radius: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: #f5f5f5;
+  background-color: #fcf7ee;
 }
 
 ::-webkit-scrollbar-button {
@@ -59,17 +59,17 @@
    */
   ::-webkit-scrollbar {
     width: 6px;
-    background: rgba(0, 0, 0, 0.04);
+    background: rgba(27, 23, 18, 0.04);
   }
 
   /* Dark scrollbar handle that turns brighter on hover */
   ::-webkit-scrollbar-thumb {
-    background: rgba(0, 0, 0, 0.1);
+    background: rgba(27, 23, 18, 0.1);
     border-radius: 12px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 0, 0, 0.2);
+    background: rgba(27, 23, 18, 0.2);
   }
 
   ::-webkit-scrollbar-button {
@@ -120,9 +120,9 @@
 .tooltip {
   /* Styling for @svelte-plugins/tooltips */
   --tooltip-arrow-size: 6px;
-  --tooltip-background-color: rgba(0, 0, 0, 0.9);
+  --tooltip-background-color: rgba(27, 23, 18, 0.9);
   --tooltip-border-radius: 8px;
-  --tooltip-box-shadow: 0 1px 20px rgba(0, 0, 0, 0.25);
+  --tooltip-box-shadow: 0 1px 20px rgba(27, 23, 18, 0.25);
   --tooltip-font-family: inherit;
   --tooltip-font-size: 12px;
   --tooltip-font-weight: 400;
@@ -148,9 +148,9 @@
   position: relative;
 
   --tooltip-arrow-size: 6px;
-  --tooltip-background-color: rgba(0, 0, 0, 0.95);
+  --tooltip-background-color: rgba(27, 23, 18, 0.95);
   --tooltip-border-radius: 8px;
-  --tooltip-box-shadow: 0 1px 20px rgba(0, 0, 0, 0.25);
+  --tooltip-box-shadow: 0 1px 20px rgba(27, 23, 18, 0.25);
   --tooltip-font-family: inherit;
   --tooltip-font-size: 14px;
   --tooltip-font-weight: 400;

@@ -48,7 +48,7 @@
 
 <style>
   :root {
-    --gray: #ccc;
+    --gray: #d3cec5;
   }
 
   /* Slider Design Option */

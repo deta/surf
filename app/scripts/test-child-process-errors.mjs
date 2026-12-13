@@ -96,7 +96,7 @@ test('simultaneous network and audio SIGTERMs produce one dialog and two persist
   assert.equal(records[0].quitting, false)
   assert.equal(records[0].exitCode, 15)
   assert.equal(records[0].appVersion, '0.0.1-test')
-  assert.match(state.dialogs[0].detail, /Diagnostic log:/)
+  assert.match(state.dialogs[0].detail, /Tanılama günlüğü:/)
   assert.equal(Object.hasOwn(records[0], 'url'), false)
 })
 

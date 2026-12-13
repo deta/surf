@@ -10,7 +10,7 @@
     position: relative;
     margin-bottom: 2rem !important;
     width: 100%;
-    border: 1px solid light-dark(rgba(0, 0, 0, 0.1), rgba(71, 85, 105, 0.3));
+    border: 1px solid light-dark(rgba(27, 23, 18, 0.1), rgba(94, 90, 83, 0.3));
     border-radius: 12px;
     padding: 0.75rem 1rem;
     display: flex;
@@ -18,7 +18,7 @@
     gap: 0.5rem;
     opacity: 0.5;
     transition: opacity 223ms ease-out;
-    color: light-dark(rgba(0, 0, 0, 0.75), rgba(255, 255, 255, 0.8));
+    color: light-dark(rgba(27, 23, 18, 0.75), rgba(255, 255, 255, 0.8));
 
     &:hover {
       opacity: 1;
