@@ -9,9 +9,18 @@ test('device permissions fail closed even if a previous setting allowed them', (
   }
 })
 
-test('privacy-sensitive features no longer receive blanket permission', () => {
+test('background probe permissions are denied without a prompt, even if previously allowed', () => {
   const origin = 'https://example.com'
-  for (const permission of ['sensors', 'system-wake-lock', 'idle-detection', 'pointerLock', 'keyboardLock']) {
+  for (const permission of ['sensors', 'system-wake-lock', 'idle-detection']) {
+    assert.equal(shouldShortCircuit(permission), false)
+    assert.equal(checkPermission(permission, origin, {}, undefined), false)
+    assert.equal(checkPermission(permission, origin, {}, { [origin]: { [permission]: true } }), false)
+  }
+})
+
+test('user-gesture features require explicit per-origin consent', () => {
+  const origin = 'https://example.com'
+  for (const permission of ['pointerLock', 'keyboardLock']) {
     assert.equal(shouldShortCircuit(permission), null)
     assert.equal(checkPermission(permission, origin, {}, undefined), false)
     assert.equal(checkPermission(permission, origin, {}, { [origin]: { [permission]: true } }), true)
