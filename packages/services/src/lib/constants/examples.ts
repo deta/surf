@@ -1,7 +1,7 @@
 import type { NotebookCustomization } from '@deta/types'
 
 export const onboardingNotebook = {
-  name: 'Intro to Nitorel Surf',
+  name: "Nitorel Surf'e giriş",
   customization: {
     coverColor: [
       ['#FFDFBA', '#FFDFBA'],

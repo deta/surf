@@ -7,6 +7,8 @@
 
   const log = useLogScope('Favicon')
 
+  $: isInternal = /^surf(-internal)?:/.test(url ?? '')
+
   let error = false
   let loaded = false
 
@@ -53,8 +55,9 @@
 {#if loaded && !error && url}
   <img bind:this={currentImg} src={url} alt={title} draggable="false" />
 {:else}
-  <div class="favicon-fallback">
-    <Icon name="squircle" size="16px" />
+  <div class="favicon-fallback" class:internal={isInternal}>
+    <!-- Surf's own pages show the Nitorel Surf mascot; other sites a neutral paper tile. -->
+    <Icon name={isInternal ? 'face' : 'squircle'} size="16px" />
   </div>
 {/if}
 
@@ -76,5 +79,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .favicon-fallback.internal {
+    color: var(--nt-ink, #1b1712);
   }
 </style>

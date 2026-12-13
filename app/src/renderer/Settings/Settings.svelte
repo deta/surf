@@ -7,7 +7,7 @@
   import { type SettingsWindowTab, type UserSettings } from '@deta/types'
   import { prepareContextMenu } from '@deta/ui'
 
-  import appIcon from '../assets/icon_512.png'
+  import appIcon from '../assets/icon.png'
   import NitorelSettings from './components/NitorelSettings.svelte'
 
   type License = { name: string; version: string; license: string; text: string }
