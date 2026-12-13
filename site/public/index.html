@@ -154,7 +154,7 @@ h2{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.04;margin-top:16px}
 .hero h1{margin-top:26px;font:420 clamp(3.1rem,9.4vw,8rem)/.96 var(--display);letter-spacing:-.045em}
 .hero h1 .w{display:inline-block;animation:wordin 1.1s var(--ease) both;animation-delay:calc(var(--d) * 120ms + 150ms)}
 @keyframes wordin{from{opacity:0;transform:translateY(.5em) rotate(4deg);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
-.shimmer{font-style:italic;padding-right:.08em;background:linear-gradient(100deg,var(--sky),var(--violet) 28%,var(--amber) 52%,var(--sky) 76%,var(--violet));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wordin 1.1s var(--ease) both,sh 7s linear infinite!important;animation-delay:390ms,0s!important}
+.shimmer{font-style:italic;display:inline-block;line-height:1.2;padding:0 .1em .18em .04em;margin:-.06em 0 -.24em;background:linear-gradient(100deg,var(--sky),var(--violet) 28%,var(--amber) 52%,var(--sky) 76%,var(--violet));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wordin 1.1s var(--ease) both,sh 7s linear infinite!important;animation-delay:390ms,0s!important}
 @keyframes sh{to{background-position:-250% 0}}
 .swap{position:relative;display:inline-grid;margin:30px auto 0;font:500 clamp(1rem,2.3vw,1.35rem)/1 var(--sans);height:2.2em;min-width:min(100%,460px)}
 .swap>span{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:14px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .7s var(--ease)}
