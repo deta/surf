@@ -385,19 +385,21 @@
       {#each searchResults ?? resources as resource, i (typeof resource === 'string' ? resource : resource.id + i)}
         <ResourceLoader {resource}>
           {#snippet children(resource: Resource)}
-            <SourceCard
-              --width={'34px'}
-              --height={'41px'}
-              --max-width={''}
-              {resource}
-              text
-              {onDeleteResource}
-              onclick={(e) => handleResourceClick(resource.id, e)}
-              {@attach contextMenu({
-                canOpen: true,
-                items: getSourceCardCtxItems(resource, notebookId)
-              })}
-            />
+            <div class="source-tile">
+              <SourceCard
+                --width={'34px'}
+                --height={'41px'}
+                --max-width={''}
+                {resource}
+                text
+                {onDeleteResource}
+                onclick={(e) => handleResourceClick(resource.id, e)}
+                {@attach contextMenu({
+                  canOpen: true,
+                  items: getSourceCardCtxItems(resource, notebookId)
+                })}
+              />
+            </div>
           {/snippet}
         </ResourceLoader>
       {/each}
@@ -657,9 +659,10 @@
   }
 
   .library-title {
-    color: light-dark(var(--on-app-background), var(--on-app-background-dark));
-    font-size: 1.2rem;
-    font-weight: 600;
+    color: var(--nt-ink, #1b1712);
+    font-family: 'Fraunces', 'Gambarino', Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 700;
     margin: 0;
   }
 
@@ -717,8 +720,8 @@
     border: none;
     border-radius: 8px;
     font-size: 0.95rem;
-    font-weight: 500;
-    color: light-dark(rgba(27, 23, 18, 0.8), rgba(255, 255, 255, 0.8));
+    font-weight: 600;
+    color: var(--nt-ink, #1b1712);
     cursor: pointer;
     transition: all 0.2s ease;
 
@@ -785,8 +788,33 @@
   .sources-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-    grid-auto-rows: 60px;
+    gap: 0.6rem;
+    grid-auto-rows: 64px;
+    padding: 2px 6px 6px 2px;
+  }
+
+  // Nitorel card: ink outline, offset shadow on hover.
+  .source-tile {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 0 0.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--nt-line, #1b1712);
+    background: light-dark(#fff, var(--nt-card, #26221c));
+    transition:
+      transform 120ms ease-out,
+      box-shadow 120ms ease-out;
+
+    > :global(*) {
+      flex: 1;
+      min-width: 0;
+    }
+
+    &:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--nt-shadow, #1b1712);
+    }
   }
 
   .load-more-trigger {
@@ -806,9 +834,9 @@
 
   .empty {
     width: 100%;
-    border: 1px dashed light-dark(rgba(27, 23, 18, 0.2), rgba(94, 90, 83, 0.4));
+    border: 2px dashed light-dark(rgba(27, 23, 18, 0.35), rgba(251, 246, 236, 0.3));
     padding: 0.75rem 0.75rem;
-    border-radius: 10px;
+    border-radius: 12px;
     gap: 0.5rem;
     color: light-dark(rgba(27, 23, 18, 0.25), rgba(255, 255, 255, 0.3));
     text-align: center;

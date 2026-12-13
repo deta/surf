@@ -3,8 +3,8 @@
 
   /*
    * New-tab greeting and shortcuts to the Nitorel apps. No counts: those would need extra
-   * read scopes on the Surf token; the apps open in their own window with the shared
-   * .nitorel.com session.
+   * read scopes on the Surf token; the apps open in the side panel (mobile layout) with the
+   * shared .nitorel.com session.
    */
 
   type Account = { signedIn: false } | { signedIn: true; email: string; name: string }
@@ -51,7 +51,7 @@
     } catch {}
   })
 
-  // Each app opens in its own window, like an installed app; a tab only as a fallback.
+  // Each app opens in the side panel, like the agenda; a tab only as a fallback.
   const open = (id: string, url: string) => {
     const api = window.api as unknown as { nitorelOpenApp?: (app: string) => void }
     if (api.nitorelOpenApp) api.nitorelOpenApp(id)
@@ -62,11 +62,26 @@
 <section class="nitorel-strip">
   <h2 class="hello">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-      <rect x="6" y="9" width="52" height="52" rx="14" fill="#fbf6ec" stroke="#1b1712" stroke-width="3" />
+      <rect
+        x="6"
+        y="9"
+        width="52"
+        height="52"
+        rx="14"
+        fill="#fbf6ec"
+        stroke="#1b1712"
+        stroke-width="3"
+      />
       <path d="M42 9v15l3.6-2.9 3.6 2.9V9z" fill="#f2c48d" stroke="#1b1712" stroke-width="2" />
       <ellipse cx="22.5" cy="35" rx="4.4" ry="5" fill="#1b1712" />
       <ellipse cx="41.5" cy="35" rx="4.4" ry="5" fill="#1b1712" />
-      <path d="M27 44.5c2.8 3.4 7.2 3.4 10 0" stroke="#1b1712" stroke-width="2.6" fill="none" stroke-linecap="round" />
+      <path
+        d="M27 44.5c2.8 3.4 7.2 3.4 10 0"
+        stroke="#1b1712"
+        stroke-width="2.6"
+        fill="none"
+        stroke-linecap="round"
+      />
     </svg>
     {greeting()}{firstName ? ` ${firstName}` : ''}
   </h2>
@@ -118,7 +133,9 @@
     color: var(--nt-ink, #1b1712);
     cursor: pointer;
     font: inherit;
-    transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    transition:
+      transform 120ms ease-out,
+      box-shadow 120ms ease-out;
 
     b {
       display: block;

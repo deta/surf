@@ -44,13 +44,25 @@
   let lastSidebarViewId: string | null = null
   const showAgenda = $derived(agendaOverride ?? isDefaultSidebarPage($activeSidebarLocation))
 
+  let lastSidebarLocation: string | null = null
   $effect(() => {
     const id = viewManager.activeSidebarView?.id ?? null
-    if (id !== lastSidebarViewId) {
+    const location = $activeSidebarLocation ?? null
+    if (id !== lastSidebarViewId || location !== lastSidebarLocation) {
       lastSidebarViewId = id
+      lastSidebarLocation = location
       agendaOverride = null
     }
   })
+
+  // Dump, Marks, Day ve nitorel.com girişi kenar çubuğunda telefon genişliğinde açılır,
+  // böylece uygulamalar mobil düzenlerini gösterir. Bu genişlik ayrı tutulur ve saklanmaz.
+  const APP_WIDTH_MIN = 360
+  const APP_WIDTH_MAX = 600
+  const isNitorelPage = (url: string | null | undefined) =>
+    !!url && /^https:\/\/([a-z0-9-]+\.)*nitorel\.com(\/|[?#]|$)/i.test(url)
+  const appMode = $derived(!showAgenda && isNitorelPage($activeSidebarLocation))
+  let appWidth = $state(420)
 
   let isResizing = $state(false)
   let targetSidebarWidth = 670
@@ -74,6 +86,13 @@
   }
   const handleResizingMouseMove = (e: MouseEvent) => {
     e.preventDefault()
+    if (appMode) {
+      appWidth = Math.max(
+        APP_WIDTH_MIN,
+        Math.min(appWidth - e.movementX, APP_WIDTH_MAX, window.innerWidth - 500)
+      )
+      return
+    }
     targetSidebarWidth = Math.max(
       500,
       Math.min(targetSidebarWidth - e.movementX, window.innerWidth - 500)
@@ -86,7 +105,7 @@
     isResizing = false
     document.body.style.userSelect = ''
     document.body.style.cursor = ''
-    sidebarStore.update('cfg', { siderbar_width: targetSidebarWidth })
+    if (!appMode) sidebarStore.update('cfg', { siderbar_width: targetSidebarWidth })
   }
 
   const handleNewNote = async () => {
@@ -141,7 +160,7 @@
 </script>
 
 {#if viewManager.sidebarViewOpen && viewManager.activeSidebarView}
-  <div class="container" style:--sidebarWidth={sidebarWidth + 'px'}>
+  <div class="container" style:--sidebarWidth={(appMode ? appWidth : sidebarWidth) + 'px'}>
     <div class="resize-handle" onmousedown={handleResizeMouseDown} data-resizing={isResizing}></div>
     <aside class:open={viewManager.sidebarViewOpen}>
       <div class="sidebar-content">

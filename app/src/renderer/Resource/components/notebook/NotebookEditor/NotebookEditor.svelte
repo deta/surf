@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Icon } from '@deta/icons'
-  import { Button, NotebookCover } from '@deta/ui'
+  import { Button, NotebookCover, NITOREL_COVER_LIST, toNitorelCover } from '@deta/ui'
   import ColorPicker from './ColorPicker.svelte'
   import { Notebook, type NotebookCoverColor } from '@deta/services/notebooks'
 
@@ -18,58 +18,8 @@
 
   // Selectable colors for the notebook
   // See notebook.types.ts for explanation
-  const colors: NotebookCoverColor[] = [
-    [
-      ['#636161', '#636161'],
-      ['#424141', '#424141'],
-      ['#fff', '#fff']
-    ],
-    [
-      ['#ffffff', '#ffffff'],
-      ['#edebeb', '#edebeb'],
-      ['#404043', '#404043']
-    ],
-    [
-      ['#FFDFBA', '#FFDFBA'],
-      ['#e1c3a2', '#e1c3a2'],
-      ['#71593f', '#71593f']
-    ],
-    [
-      ['color(display-p3 0.33 0.59 1)', '#78a2ff'],
-      ['color(display-p3 0.09 0.38 0.82)', '#5e85dc'],
-      ['#fff', '#fff']
-    ],
-    [
-      ['color(display-p3 0.92 0.21 0.11)', '#c92837'],
-      ['color(display-p3 0.73 0.16 0.08)', '#ca3240'],
-      ['#fff', '#fff']
-    ],
-    [
-      ['color(display-p3 0.15 0.4 0.1)', '#2d783d'],
-      ['color(display-p3 0.15 0.4 0.1)', '#2b703a'],
-      ['#fff', '#fff']
-    ],
-    [
-      ['color(display-p3 0.78 0.12 0.95)', '#9f31f8'],
-      ['color(display-p3 0.59 0.02 0.59)', '#7220b3'],
-      ['#fff', '#fff']
-    ],
-    [
-      ['color(display-p3 0.96 0.56 0.15)', '#ff9e23'],
-      ['color(display-p3 0.96 0.56 0.15)', '#eb8c10'],
-      ['#fff', '#fff']
-    ],
-    [
-      ['color(display-p3 1 0.81 0.08)', '#f9c922'],
-      ['color(display-p3 0.88 0.67 0.05)', '#e1af1c'],
-      ['color(display-p3 0.38 0.37 0.07)', '#85600b']
-    ],
-    [
-      ['color(display-p3 0.69 1 0.05)', '#a6ff3a'],
-      ['color(display-p3 0.69 1 0.05)', '#74c80e'],
-      ['ccolor(display-p3 0.29 0.4 0.03)', '#2d7205']
-    ]
-  ]
+  // Nitorel palette (packages/ui nitorelCovers.ts)
+  const colors: NotebookCoverColor[] = NITOREL_COVER_LIST
   //let selectedColor: [string, string] = $state(['#4a7be8', '#fff'])
 
   const colorValue = $derived(
@@ -128,7 +78,7 @@
       <header><span class="typo-title-sm">Renk</span></header>
       <ColorPicker
         colors={colors.map((e) => [e[0][0], e[0][1]])}
-        selected={notebook.colorValue[0][0]}
+        selected={toNitorelCover(notebook.colorValue)[0][0]}
         onpick={(c) => {
           const color = colors.find((e) => e[0][0] === c[0])
           notebook.updateData({
