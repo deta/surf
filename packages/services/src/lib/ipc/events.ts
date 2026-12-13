@@ -265,6 +265,7 @@ const IPC_EVENTS = ipcService.registerEvents({
   toggleTheme: ipcService.addEvent<void>('toggle-theme'),
   copyActiveTabUrl: ipcService.addEvent<void>('copy-active-tab-url'),
   openAgenda: ipcService.addEvent<void>('open-agenda'),
+  openInSidebar: ipcService.addEvent<string>('open-in-sidebar'),
   createNewTab: ipcService.addEvent<void>('create-new-tab'),
   closeActiveTab: ipcService.addEvent<void>('close-active-tab'),
   openOasis: ipcService.addEvent<void>('open-oasis'),

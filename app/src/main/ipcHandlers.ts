@@ -404,7 +404,7 @@ function setupIpcHandlers(backendRootPath: string) {
 
   IPC_EVENTS_MAIN.nitorelOpenApp.on((event, app) => {
     if (!validateIPCSender(event) || !isNitorelApp(app)) return
-    openNitorelApp(app, (url) => ipcSenders.openURL(url, true))
+    void openNitorelApp(app, (url) => ipcSenders.openInSidebar(url))
   })
 
   // Sidebar agenda: the week's Marks tasks.
@@ -701,6 +701,16 @@ export const ipcSenders = {
     }
 
     IPC_EVENTS_MAIN.openAgenda.sendToWebContents(window.webContents)
+  },
+
+  openInSidebar: (url: string) => {
+    const window = getMainWindow()
+    if (!window) {
+      log.error('Main window not found')
+      return
+    }
+
+    IPC_EVENTS_MAIN.openInSidebar.sendToWebContents(window.webContents, url)
   },
 
   copyActiveTabURL: () => {

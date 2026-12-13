@@ -3,6 +3,7 @@
   import { clickOutside, generateID } from '@deta/utils'
   import { type Fn } from '@deta/types'
   import NotebookCoverSticker from './NotebookCoverSticker.svelte'
+  import { toNitorelCover } from './nitorelCovers'
   import LeatherOverlay from './leather_overlay.jpg?url'
   import { signature } from '@deta/ui'
 
@@ -53,14 +54,8 @@
 
   const scribbleValue = $derived(scribble ?? notebook?.data?.customization?.coverScribble)
 
-  const colorValue = $derived(
-    notebook?.colorValue ??
-      color ?? [
-        ['color(display-p3 0.24 0.67 0.98 / 0.74)', '#7ECEFF'],
-        ['color(display-p3 0.13 0.55 0.86 / 0.82)', '#00A5EB'],
-        ['#fff', '#fff']
-      ]
-  )
+  // Covers are always drawn in the Nitorel palette (older saved colors map to a swatch).
+  const colorValue = $derived(toNitorelCover(notebook?.colorValue ?? color))
   let editing = $state(false)
 
   let ref: HTMLElement
@@ -315,6 +310,7 @@
     border-top-right-radius: var(--rounded-base);
     border-bottom-right-radius: var(--rounded-base);
     overflow: hidden;
+    border: 2px solid var(--nt-line, #1b1712);
     transition:
       transform 123ms ease-out,
       box-shadow 123ms ease-out;
@@ -322,12 +318,13 @@
     &.canClick {
       &:hover,
       &:global([data-context-menu-anchor]) {
-        transform: scale(1.01) rotate3d(1, 2, 4, 0.5deg);
-        box-shadow: rgba(105, 101, 94, 0.2) 0px 4px 12px 0px;
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 4px 0 var(--nt-shadow, #1b1712);
       }
 
       &:active {
-        transform: scale(0.99) rotate3d(1, 2, 4, 0.2deg);
+        transform: translate(0, 0);
+        box-shadow: 1px 1px 0 var(--nt-shadow, #1b1712);
       }
     }
 
@@ -364,9 +361,9 @@
         right: 0.5ch;
 
         font-size: var(--font-size);
-        font-family: 'Inter';
-        font-weight: 500;
-        letter-spacing: 0.01em;
+        font-family: 'Fraunces', 'Gambarino', Georgia, serif;
+        font-weight: 700;
+        letter-spacing: 0.005em;
         line-height: 120%;
         text-wrap: pretty;
 
@@ -488,7 +485,7 @@
         content: '';
         background: var(--leather-overlay);
         background-size: 85%;
-        opacity: 0.15;
+        opacity: 0.06;
       }
     }
   }

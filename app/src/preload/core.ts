@@ -328,6 +328,16 @@ const eventHandlers = {
     })
   },
 
+  onOpenInSidebar: (callback: (url: string) => void) => {
+    return IPC_EVENTS_RENDERER.openInSidebar.on((_, url) => {
+      try {
+        callback(url)
+      } catch (error) {
+        // noop
+      }
+    })
+  },
+
   onOpenAgenda: (callback: () => void) => {
     return IPC_EVENTS_RENDERER.openAgenda.on((_) => {
       try {

@@ -21,6 +21,12 @@ export const setupTabViewEvents = (events: PreloadEvents) => {
     browser.navigateToUrl('surf://surf/notebook', { target: 'sidebar' })
   })
 
+  // Dump, Marks, Day: main sends only https://*.nitorel.com URLs here.
+  events.onOpenInSidebar((url) => {
+    if (!/^https:\/\/([a-z0-9-]+\.)*nitorel\.com(\/|$)/i.test(url)) return
+    browser.navigateToUrl(url, { target: 'sidebar' })
+  })
+
   events.onCopyActiveTabURL(() => {
     const activeTab = tabsManager.activeTabValue
     if (activeTab) {
